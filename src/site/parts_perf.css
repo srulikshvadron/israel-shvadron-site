@@ -1,0 +1,72 @@
+/* ===== v4: performance pass (overrides) ===== */
+/* background: transform-only motion, no filters, no blend modes */
+.bg{contain:strict}
+.bg .grid{animation:none;will-change:auto}
+.bg .aurora,.bg .aurora2,.bg .aurora3{filter:none!important;will-change:transform}
+.bg .aurora{background:radial-gradient(closest-side,var(--acc-glow),hsl(var(--acc-h) 95% 55% / .12) 45%,transparent 72%)}
+.bg .noise{mix-blend-mode:normal;opacity:.025}
+.stage::before{filter:none;opacity:.35;background:radial-gradient(closest-side,var(--acc-glow),transparent 70%)}
+.cursor-glow{left:0;top:0;transform:translate3d(var(--mx,-999px),var(--my,-999px),0) translate(-50%,-50%);will-change:transform}
+/* no backdrop-filter over animated content */
+.demo-in,.btn-ghost,.toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.demo-in{background:linear-gradient(180deg,#0d121d,#080b12)}
+.toast{background:#101622}
+/* rotating border beam: transform on a pseudo layer instead of repainting a conic gradient each frame */
+.demo{background:rgba(255,255,255,.07);animation:none;overflow:hidden;isolation:isolate}
+.demo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;
+  background:conic-gradient(transparent 0 250deg,var(--acc) 300deg,#fff 315deg,var(--acc) 330deg,transparent 360deg);animation:rot 5s linear infinite;will-change:transform}
+@keyframes rot{to{transform:rotate(360deg)}}
+.card.beam::before{display:none}
+/* text shimmer: one element only (H1), others static gradient */
+.why .big .g,h2 .g{animation:none;background-size:100% 100%}
+/* shine sweeps via transform */
+.btn-wa,.fab{overflow:hidden}
+.btn-wa::after,.fab::after{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:100% 100%;width:60%;inset:0 auto 0 0;animation:shine2 3.6s ease-in-out infinite;transform:translateX(-120%)}
+@keyframes shine2{0%,60%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+.v-don .pb i::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);background-size:100% 100%;width:40%;animation:shine2 1.8s linear infinite}
+.plugdots i{background:hsl(var(--h) 90% 65% / .2);position:relative;overflow:hidden;animation:none}
+.plugdots i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,hsl(var(--h) 90% 65%),transparent);animation:shine2 1.6s linear infinite}
+.viz.forge .post{animation:breath2 3s ease-in-out infinite}
+@keyframes breath2{50%{transform:scale(1.06)}}
+.tl .row.now i{animation:none;box-shadow:0 0 14px var(--acc)}
+.sec-head h2,.about h2,.contact h2{filter:none;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in h2{opacity:1;transform:none}
+/* pause everything that is offscreen */
+.paused,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+/* ===== header: original-site behaviour (big logo, shrinks smoothly, always on top) ===== */
+:root{--hdr:124px}
+body{padding-top:var(--hdr)}
+.site-header{position:fixed;top:0;right:0;left:0;z-index:40;height:var(--hdr);pointer-events:none;--hp:0}
+.site-header .hb{position:absolute;inset:0;transform-origin:top;transform:scaleY(calc(1 - var(--hp) * .48));
+  background:rgba(3,9,22,.92);border-bottom:1px solid rgba(255,255,255,.08);opacity:var(--hp);will-change:transform,opacity}
+.site-header .hin{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;transform:translateY(calc(var(--hp) * -32px));will-change:transform}
+.site-header .hin>*{pointer-events:auto}
+.logo-slot{height:100%;display:flex;align-items:center}
+.logo-scale{display:block;transform-origin:100% 50%;transform:scale(calc(1 - var(--hp) * .52));will-change:transform}
+.logo-scale .logo-tile{padding:4px 10px;border-radius:18px}
+.logo-scale .logo-tile img{height:86px}
+nav.links-nav{display:flex;align-items:center;gap:30px}
+@media (max-width:900px){
+  :root{--hdr:104px}
+  .site-header .hb{transform:scaleY(calc(1 - var(--hp) * .42))}
+  .site-header .hin{transform:translateY(calc(var(--hp) * -22px))}
+  .logo-scale{transform:scale(calc(1 - var(--hp) * .45))}
+  .logo-scale .logo-tile img{height:72px}
+  .hero{padding-top:6px}
+}
+/* hero spacing now that header is fixed */
+.hero{padding-top:20px}
+/* ===== floating WhatsApp: small icon-only circle ===== */
+.fab{display:grid!important;place-items:center;position:fixed;z-index:30;left:auto;right:auto;inset-inline-end:auto;
+  left:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;font-size:0;
+  background:#25d366;color:#fff;box-shadow:0 8px 24px -6px rgba(37,211,102,.55),0 0 0 1px rgba(255,255,255,.15) inset}
+.fab svg{width:28px;height:28px}
+.fab::after{display:none}
+@media (max-width:900px){ .fab{width:50px;height:50px;left:16px;bottom:calc(16px + env(safe-area-inset-bottom))} .fab svg{width:26px;height:26px} }
+@media (prefers-reduced-motion: reduce){ .demo::before{animation:none} .sec-head h2,.about h2,.contact h2{opacity:1;transform:none} }
+/* CLS: typing indicator overlays instead of pushing the bubble */
+.msgs{position:relative}
+.typing{position:absolute;top:0;inset-inline-start:0;z-index:2}
+/* CLS: reserve the demo's height before JS renders the panels */
+#track{min-height:590px}
+@media (max-width:900px){#track{min-height:596px}}

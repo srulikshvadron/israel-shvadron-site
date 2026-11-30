@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: srulikshvadron.com
+Sitemap: https://srulikshvadron.com/sitemap.xml
