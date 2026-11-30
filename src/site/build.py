@@ -1,0 +1,82 @@
+"""Builds the static site into ../../public. Run from anywhere:  python3 src/site/build.py
+Edit copy in copy_v8.py (Hebrew + English), legal texts in legal_content.py, layout in body_v8.py and parts_*."""
+import os, sys
+HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+ROOT=os.path.abspath(os.path.join(HERE,'..','..')); PUB=os.path.join(ROOT,'public')
+SITE='https://srulikshvadron.com'
+sys.path.insert(0,os.path.join(ROOT,'src','badge'))
+import re
+I=lambda d:f'<svg viewBox="0 0 24 24">{d}</svg>'
+icons={
+'I_BIZ':I('<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>'),
+'I_ORG':I('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>'),
+'I_IDEA':I('<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>'),
+'I_RADAR':I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>'),
+'I_SPARK':I('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/>'),
+'I_SHARE':I('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>'),
+'I_AI':I('<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M2 13h3M19 13h3"/>'),
+'I_LOCK':I('<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+'I_PLUG':I('<path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>'),
+'I_CLOUD':I('<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/>'),
+'I_ARCH':I('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>'),
+'I_USER':I('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+'I_KEY':I('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'),
+'I_EYE':I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+}
+src=open('index.v1.html').read()
+WA=re.search(r'(<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8\.6 15\.1L2 22l5-1\.3A10 10 0 1 0 12 2Zm0.*?</svg>)',src).group(1)
+head=open('parts_head.html').read().replace('fonts/heebo-latin.woff2','/fonts/heebo-latin.woff2'); css=open('parts_css.css').read()+'\n'+open('parts_views.css').read()+'\n'+open('parts_perf.css').read()+'\n'+open('parts_cols.css').read()+'\n'+open('parts_a11y.css').read()
+js=open('parts_js.js').read()
+import base64
+rep={'LOGO_B64':base64.b64encode(open('assets/srulik-en-transparent.png','rb').read()).decode(),'WA':WA,'FITBAR':'<i></i>'*10,
+ 'SCAN':''.join(f'<i class="{"hit" if i in (1,4) else ""}" style="top:{12+i*12}px;width:{[62,40,70,48,55,35][i]}%"></i>' for i in range(6)),
+ 'UPTIME':'<i></i>'*30, **icons}
+
+# ================= v8 build =================
+import tr_en, body_v8, legal_content
+from copy_v8 import T
+import badge_src, json as _json
+css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()
+FAV=('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">\n'
+ '<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">\n<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">\n'
+ '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">\n'
+ '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">\n')
+ALT='<link rel="alternate" hreflang="he" href="'+SITE+'/">\n<link rel="alternate" hreflang="en" href="'+SITE+'/en">\n'
+def mkhead(l):
+    h=head.replace('<link rel="icon" href="data:,">',ALT+FAV)
+    h=re.sub(r'<title>.*?</title>',f'<title>{T[l]["title"]}</title>',h,count=1)
+    h=re.sub(r'(<meta name="description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
+    h=re.sub(r'(<meta property="og:title" content=")[^"]*"',lambda m:m.group(1)+T[l]['title']+'"',h,count=1)
+    h=re.sub(r'(<meta property="og:description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
+    if l=='en': h=h.replace('<html lang="he" dir="rtl">','<html lang="en" dir="ltr">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
+    assert 'data:,' not in h
+    return h
+def fill(b):
+    for k,v in rep.items(): b=b.replace('{{'+k+'}}',v)
+    assert '{{' not in b, re.findall(r'\{\{\w+\}\}',b)
+    return b
+JS_EXTRA=[('<div class="m">נרשמים היום <b class="count" data-c>12</b></div><div class="m">תשלומים <b>אשראי · ביט</b></div>','<div class="m">Sign-ups today <b class="count" data-c>12</b></div><div class="m">Payments <b>Card · Bit</b></div>'),('<b>מרעיון לגרסה ראשונה</b>','<b>From idea to first version</b>'),("'תוכנית מאושרת'","'Approved plan'"),("תוכנית מאושרת","Approved plan"),('אישור <b>אוטומטי</b>','Confirmation <b>automatic</b>'),('אוטומטית, מיד עם קבלת ההודעה','Automatically, as soon as the message arrives')]
+def tr_js(j):
+    for a,b in JS_EXTRA+tr_en.JS:
+        j=j.replace(a,b)
+    return j
+out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js
+assert 'אופס' not in out and 'logo-gears' not in out
+open(os.path.join(PUB,'index.html'),'w').write(out); print('he',len(out))
+jE=tr_js(js)
+outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE
+chk=outE.replace('content:"היום"','').replace(T['en']['lang_aria'],'').replace(f'>{T["en"]["lang_short"]}<','').replace(f'<span>{T["en"]["lang_long"]}</span>','').replace('<b>עב</b>','')
+left=sorted(set(re.findall(r'[^<>"\'`]{0,40}[\u0590-\u05FF]+[^<>"\'`]{0,40}',chk)))
+assert not left, left[:20]
+open(os.path.join(PUB,'en.html'),'w').write(outE); print('en',len(outE))
+# ---- legal pages ----
+LOGO=rep['LOGO_B64']
+def doc(lang,key,d):
+    secs=''.join(f'<section><h2>{t}</h2>'+''.join(f'<p>{p}</p>' for p in ps)+(('<ul>'+''.join(f'<li>{x}</li>' for x in bl)+'</ul>') if bl else '')+'</section>' for t,ps,bl in d['blocks'])
+    return f'<article class="doc" data-l="{lang}" data-k="{key}" hidden><div class="kicker">{"שרוליק שוודרון" if lang=="he" else "Srulik Shvadron"}</div><h1>{d["title"]}</h1><p class="intro">{d["intro"]}</p>{secs}<p class="upd">{d["updated"]}</p></article>'
+docs=''.join(doc(l,k,d) for l,ds in legal_content.DOCS.items() for k,d in ds.items())
+lt=open('parts_legal.html').read().replace('{{A11Y}}',body_v8.a11y_html(T['he'])).replace('{{A11YJS}}',open('parts_a11y.js').read()).replace('{{DOCS}}',docs).replace('{{LOGO_B64}}',LOGO).replace('{{BADGE_HE}}',badge_src.markup('he','dark','full',img_id='flogo')).replace('{{BADGE_EN_JSON}}',_json.dumps(badge_src.markup('en','dark','full',img_id='flogo'),ensure_ascii=False))
+hl=mkhead('he').replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
+lt=hl+css+'\n'+open('parts_legal.css').read()+'\n</style>\n'+lt
+assert '{{' not in lt and 'אופס' not in lt
+open(os.path.join(PUB,'legal.html'),'w').write(lt); print('legal',len(lt))
