@@ -1,0 +1,50 @@
+/* v9.7: float colors + hide-on-scroll + footer clearance.
+   Do not reintroduce side gutters; content stays full width. */
+
+.fab{
+  background:var(--warm);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 0 0 2px var(--bg), 0 10px 24px -12px rgba(155,68,36,.55);
+}
+.fab:hover{ background:var(--warm-d); color:#fff; }
+.fab svg{ fill:currentColor; color:#fff; }
+
+/* accessibility stays navy */
+.a11y-btn,
+.site-header .a11y-btn{
+  background:var(--navy);
+  color:#fff;
+}
+
+.fab, .a11y{
+  transition:opacity .25s ease, visibility .25s ease;
+}
+html.a11y-float-off .a11y{
+  opacity:0 !important;
+  visibility:hidden;
+  pointer-events:none !important;
+}
+
+/* enough bottom space so the a11y button never sits on the footer links
+   (badge + gap + button). No side padding. */
+footer{
+  padding-bottom: calc(var(--float-gap, 16px) + var(--fab-size, 48px) + 72px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html[lang="en"] .v-road .today::before{ content:"Today"; }
+
+/* shifts sit-demo: the 292px .view was too short once the toast sat in-flow,
+   so the last row and the banner were clipped together. Grow the board so
+   "the swap-approved toast" sits fully below the grid, not over a row. */
+.view:has(.v-shifts){
+  height:auto;
+  min-height:292px;
+}
+.v-shifts .banner{
+  position:static !important;
+  right:auto; left:auto; bottom:auto;
+  margin-top:10px;
+  transform:none;
+}
+.v-shifts .banner.on{ opacity:1; transform:none; }

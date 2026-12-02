@@ -15,8 +15,8 @@
 {{DOCS}}
 </div></main>
 <footer><div class="wrap">
-  <span class="ftag" data-t="tag">השותף הטכנולוגי שלכם, מהשיחה הראשונה ועד מערכת שעובדת.</span>
-  <span data-t="copy">© שרוליק שוודרון · גרסת תצוגה מקדימה</span>
+  <span class="ftag" data-t="tag">השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.</span>
+  <span data-t="copy">© שרוליק שוודרון</span>
   <nav class="legal" id="legalnav" aria-label="מידע"><a data-k="accessibility" href="/accessibility">הצהרת נגישות</a><a data-k="privacy" href="/privacy">מדיניות פרטיות</a><a data-k="terms" href="/terms">תנאי שימוש</a></nav>
   <div class="fbadge" id="fbadge">{{BADGE_HE}}</div>
 </div></footer>
@@ -26,8 +26,8 @@ const $=id=>document.getElementById(id);
 (()=>{ const P=location.pathname.replace(/\/+$/,''), qs=new URLSearchParams(location.search);
   const en=P.startsWith('/en')||qs.get('l')==='en', L=en?'en':'he';
   let k=(P.split('/').pop()||'').replace(/\.html$/,''); if(!['accessibility','privacy','terms'].includes(k)) k=qs.get('p')||'accessibility';
-  const T={he:{skip:'דילוג לתוכן',back:'חזרה לדף הבית',tag:'השותף הטכנולוגי שלכם, מהשיחה הראשונה ועד מערכת שעובדת.',copy:'© שרוליק שוודרון · גרסת תצוגה מקדימה',accessibility:'הצהרת נגישות',privacy:'מדיניות פרטיות',terms:'תנאי שימוש',info:'מידע',site:'שרוליק שוודרון'},
-           en:{skip:'Skip to content',back:'Back to home',tag:'Your technology partner, from the first conversation to a system that works.',copy:'© Srulik Shvadron · Preview version',accessibility:'Accessibility statement',privacy:'Privacy policy',terms:'Terms of use',info:'Information',site:'Srulik Shvadron'}}[L];
+  const T={he:{skip:'דילוג לתוכן',back:'חזרה לדף הבית',tag:'השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.',copy:'© שרוליק שוודרון',accessibility:'הצהרת נגישות',privacy:'מדיניות פרטיות',terms:'תנאי שימוש',info:'מידע',site:'שרוליק שוודרון'},
+           en:{skip:'Skip to content',back:'Back to home',tag:'Your technology partner. Planning, development, rollout and support.',copy:'© Srulik Shvadron',accessibility:'Accessibility statement',privacy:'Privacy policy',terms:'Terms of use',info:'Information',site:'Srulik Shvadron'}}[L];
   const A11={he:['אפשרויות נגישות','נגישות','הגדלת טקסט','ניגודיות גבוהה','עצירת אנימציות','הדגשת קישורים','איפוס הגדרות','הצהרת נגישות'],en:['Accessibility options','Accessibility','Larger text','High contrast','Stop animations','Highlight links','Reset settings','Accessibility statement']}[L];
   const r=document.documentElement; r.lang=L; r.dir=en?'ltr':'rtl';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);

@@ -1,0 +1,92 @@
+/* v9.3: FAB almost always visible; safe spacing; a11y in the header, opposite the WhatsApp float */
+:root{ --fab-safe: calc(64px + env(safe-area-inset-bottom, 0px)); }
+html{ scroll-padding-bottom: var(--fab-safe); }
+
+html.fab-off .fab{opacity:0!important;visibility:hidden;pointer-events:none!important}
+
+/* a11y lives in the header so it never sits on the hero demo or on the WhatsApp float */
+.site-header .a11y,
+.hact .a11y{
+  position:relative;
+  inset:auto;
+  top:auto;bottom:auto;left:auto;right:auto;
+  height:auto;
+  padding:0;
+  pointer-events:auto;
+  z-index:6;
+  display:block;
+}
+.site-header .a11y-btn{
+  width:44px;height:44px;
+  background:rgb(255 255 255 / .08);
+  border:1px solid rgb(255 255 255 / .28);
+  color:#fff;
+  box-shadow:none;
+}
+.site-header .a11y-panel{
+  position:absolute!important;
+  top:calc(100% + 10px)!important;
+  bottom:auto!important;
+  left:auto!important;
+  right:auto!important;
+  inset-inline-end:0!important;
+  inset-inline-start:auto!important;
+  z-index:80;
+}
+@media (max-width:900px){
+  .site-header .a11y-btn{width:42px;height:42px}
+  .site-header .a11y-panel{
+    position:fixed!important;
+    top:calc(var(--hdr) + 8px)!important;
+    inset-inline-end:auto!important;
+    inset-inline-start:16px!important;
+    left:16px!important;
+    right:auto!important;
+  }
+}
+
+/* reserved space so the float never covers content (stock row, footer links, etc.) */
+.hero{ padding-bottom: calc(28px + var(--fab-safe)); }
+footer{ padding-bottom: calc(48px + var(--fab-safe)); }
+@media (max-width:900px){
+  body{ padding-bottom: var(--fab-safe); }
+  footer{ padding-bottom: calc(36px + var(--fab-safe)); }
+  footer .wrap{ padding-bottom: 8px; }
+  /* tighten the first fold slightly so the demo and the sample caption sit above the FAB */
+  .hero{ padding-top:12px; padding-bottom: calc(16px + var(--fab-safe)); gap:20px; }
+  .hero h1{ margin:12px 0 10px; }
+  .hero .cta-row{ margin-top:16px; }
+  .hero .trust{ margin-top:14px; }
+  .dtabs{ margin-bottom:10px; }
+}
+@media (min-width:901px){
+  footer .wrap{ padding-inline-end: 84px; }
+}
+
+
+/* mobile: keep a full-height demo; leave a cream gutter on the physical right (FAB side)
+   plus bottom padding so the stock row and sample caption clear the button when scrolled into view */
+@media (max-width:900px){
+  body{ padding-bottom: 0; }
+  .hero{
+    display:grid;
+    height:auto;
+    max-height:none;
+    overflow:visible;
+    padding-top:16px;
+    padding-bottom:var(--fab-safe);
+    box-sizing:border-box;
+    gap:20px;
+  }
+  .hero .stage{display:block;overflow:visible;min-height:0}
+  .hero .dash, .hero .sample{ margin-right:var(--fab-safe); }
+}
+
+/* skip layout of off-screen sections to cut mobile Style & Layout cost */
+#services, #how, #tech, #about, .photo{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 1100px;
+}
+/* v9.4: do not use content-visibility on faq/contact/footer — it packed them
+   too high and made the WhatsApp float hide while the FAQ was still on screen. */
+

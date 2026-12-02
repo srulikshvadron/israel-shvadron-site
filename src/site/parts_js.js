@@ -71,24 +71,8 @@ const VIEWS={
   up:(v,T)=>{ qa(v,'.tr2 i').forEach((b,i)=>T(()=>{b.style.width=b.dataset.w+'%'},i*380)); }}
 };
 
-/* ---------- doors: 4 examples each, each a different screen ---------- */
-const D={
- biz:{hue:188, desc:'הזמנות, משמרות, מלאי ותשלומים: כל הודעה בוואטסאפ מעדכנת את המערכת הנכונה.', ex:[
-  {v:'orders',n:'יוסי כהן',t:'09:41',m:'שלום, אפשר <mark>3</mark> <mark>מגשי בורקס</mark> ל<mark>יום שלישי</mark>? <mark>יוסי כהן</mark>',chips:['לקוח','פריט','כמות','תאריך'],ai:'מזהה הזמנה בהודעה…',done:'הזמנה נרשמה במערכת',toast:'אישור נשלח ליוסי בוואטסאפ'},
-  {v:'shifts',n:'משה (עובד)',t:'07:12',m:'היי, ביום <mark>רביעי</mark> ב<mark>ערב</mark> אני לא יכול. <mark>דני</mark> מוכן להחליף אותי. <mark>משה</mark>',chips:['עובד','יום','משמרת','מחליף'],ai:'מזהה בקשת החלפה…',done:'הסידור עודכן',toast:'דני ומשה קיבלו את הסידור המעודכן'},
-  {v:'inventory',n:'רפי (מחסן)',t:'11:30',m:'עדכון מהמחסן: נשארו רק <mark>2</mark> שקי <mark>קמח</mark>. <mark>רפי</mark>',chips:['פריט','כמות','מדווח'],ai:'מעדכן מלאי…',done:'מלאי עודכן, נוצרה הזמנה',toast:'הזמנה נשלחה לספק הקמח'},
-  {v:'debts',n:'גולדברג',t:'14:05',m:'העברתי עכשיו <mark>1,200 ₪</mark> על <mark>חשבון מרץ</mark>. <mark>גולדברג</mark>',chips:['לקוח','סכום','חשבון'],ai:'מתאים תשלום לחשבון…',done:'התשלום נרשם',toast:'קבלה נשלחה לגולדברג'}]},
- org:{hue:262, desc:'גמ"ח, תרומות, מתנדבים וחלוקות: כל פנייה נכנסת למקום שלה, בלי אקסלים.', ex:[
-  {v:'donations',n:'משה לוי',t:'10:15',m:'שלום, רציתי לתרום <mark>500 ₪</mark> ל<mark>חלוקת הסלים</mark> לפסח. <mark>משה לוי</mark>',chips:['תורם','סכום','ייעוד'],ai:'מזהה תרומה…',done:'התרומה נרשמה, קבלה הופקה',toast:'קבלה נשלחה למשה בוואטסאפ'},
-  {v:'gemach',n:'יעקב רוזן',t:'13:20',m:'שלום, אפשר לבקש <mark>הלוואה</mark> מהגמ"ח? <mark>4,000 ₪</mark> להחזר ב<mark>10 תשלומים</mark>. <mark>יעקב רוזן</mark>',chips:['לווה','סכום','תשלומים'],ai:'פותח בקשת הלוואה…',done:'הבקשה נפתחה',toast:'טופס ערבים נשלח ליעקב'},
-  {v:'volunteers',n:'אסתר גרין',t:'16:48',m:'היי, אני רוצה <mark>להתנדב</mark> בחלוקה ביום <mark>חמישי</mark>, יש לי <mark>רכב</mark>. <mark>אסתר גרין</mark>',chips:['מתנדבת','יום','תפקיד'],ai:'מחפש משבצת פנויה…',done:'אסתר שובצה',toast:'פרטי השיבוץ נשלחו לאסתר'},
-  {v:'dist',n:'משפחת אדלר',t:'18:42',m:'קיבלנו את <mark>הסל</mark> עכשיו, תודה רבה לכולם! <mark>משפחת אדלר</mark>, <mark>חזון איש</mark>',chips:['משפחה','כתובת','סטטוס'],ai:'מעדכן מסלול חלוקה…',done:'המסירה אושרה',toast:'הנהג קיבל אישור מסירה'}]},
- idea:{hue:38, desc:'מאפיון, דרך סקיצה ותוכנית עבודה, ועד אפליקציה שעובדת באמת.', ex:[
-  {v:'spec',n:'אבי ש.',t:'21:07',m:'יש לי רעיון ל<mark>אפליקציה</mark> ל<mark>תיאום הסעות</mark> לתלמוד תורה. אפשר לדבר? <mark>אבי</mark>',chips:['סוג','תחום','שלב'],ai:'מנסח טיוטת אפיון…',done:'טיוטת אפיון מוכנה',toast:'טיוטת האפיון נשלחה לאבי'},
-  {v:'wire',n:'נתן ה.',t:'08:55',m:'קראתי את האפיון של <mark>שיבוץ השיעורים</mark>. אפשר לראות <mark>סקיצה</mark>? <mark>נתן</mark>',chips:['פרויקט','שלב'],ai:'בונה סקיצה…',done:'הסקיצה מוכנה',toast:'קישור לסקיצה נשלח לנתן'},
-  {v:'road',n:'שלמה ד.',t:'17:25',m:'יש לי רעיון ל<mark>אפליקציה</mark> ל<mark>תורים</mark> במספרה. <mark>כמה זמן</mark> זה לוקח? <mark>שלמה</mark>',chips:['סוג','תחום','שאלה'],ai:'בונה תוכנית עבודה…',done:'התוכנית מוכנה',toast:'תוכנית העבודה נשלחה לשלמה'},
-  {v:'app',n:'מירי ל.',t:'14:40',m:'ראיתי את <mark>אתר החוגים</mark>, מעולה! אפשר כבר <mark>לנסות</mark>? <mark>מירי</mark>',chips:['פרויקט','בקשה'],ai:'מכין גרסת ניסיון…',done:'גרסת הניסיון באוויר',toast:'קישור לגרסת הניסיון נשלח למירי'}]}
-};
+/* v9.1: the old hero chat examples were removed with the hero chat demo */
+const D={};
 const KEYS=['biz','org','idea'], HUE={biz:188,org:262,idea:398};
 const SHUE={biz:188,org:262,idea:38};
 const SEQ=[]; for(let i=0;i<4;i++) KEYS.forEach(k=>SEQ.push([k,i]));
@@ -98,7 +82,7 @@ const stage=document.querySelector('.stage');
 function panelHTML(k){ return `
 <div class="panel" data-k="${k}">
  <div class="demo"><div class="demo-in"><div class="spot"></div>
-  <div class="bar"><div class="ttl"><span data-r="sys"></span> · הדגמה</div><span class="live"><i></i>LIVE</span><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="bar"><div class="ttl"><span data-r="sys"></span> · הדגמה</div><div class="dots"><i></i><i></i><i></i></div></div>
   <div class="chat">
    <div class="chat-head"><div class="ava" data-r="ava"></div><div><b data-r="cname"></b><small data-r="cstat">מחובר</small></div><div class="wa-badge">${WA_SM}</div></div>
    <div class="msgs"><div class="typing" data-r="typing"><i></i><i></i><i></i></div>
@@ -109,8 +93,11 @@ function panelHTML(k){ return `
  </div></div>
  <div class="toast" data-r="toast"><span class="ck">✓</span><div><b data-r="toastt"></b><small>אוטומטית, מיד עם קבלת ההודעה</small></div></div>
 </div>`; }
-const track=$('track'); track.innerHTML=panelHTML('hero');
-const P={}; { const el=track.querySelector('.panel'); el.classList.add('active'); const r={el}; el.querySelectorAll('[data-r]').forEach(n=>r[n.dataset.r]=n); P.hero=r; }
+const track=$('track'); const P={};
+if(track && !document.getElementById('dashset')){
+  track.innerHTML=panelHTML('hero');
+  const el=track.querySelector('.panel'); el.classList.add('active'); const r={el}; el.querySelectorAll('[data-r]').forEach(n=>r[n.dataset.r]=n); P.hero=r;
+}
 const seq=k=>SEQ[st[k].i % SEQ.length];
 const ex=k=>{ const [kk,i]=seq(k); return D[kk].ex[i]; };
 
@@ -198,7 +185,7 @@ document.querySelectorAll('.archgrid i').forEach((b,i)=>b.style.transitionDelay=
 if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
   const g=$('glow');
   let pe=null, pr=0; addEventListener('pointermove',e=>{ pe=e; if(pr) return; pr=requestAnimationFrame(()=>{ pr=0; g.style.setProperty('--mx',pe.clientX+'px'); g.style.setProperty('--my',pe.clientY+'px');
-    const dm=P[cur].el.querySelector('.demo'), r=dm.getBoundingClientRect(); dm.style.setProperty('--sx',(pe.clientX-r.left)+'px'); dm.style.setProperty('--sy',(pe.clientY-r.top)+'px'); }); },{passive:true});
+    const host=P[cur]&&P[cur].el, dm=host&&host.querySelector('.demo'); if(!dm) return; const r=dm.getBoundingClientRect(); dm.style.setProperty('--sx',(pe.clientX-r.left)+'px'); dm.style.setProperty('--sy',(pe.clientY-r.top)+'px'); }); },{passive:true});
   document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--cx',(e.clientX-r.left)+'px');c.style.setProperty('--cy',(e.clientY-r.top)+'px')}));
   document.querySelectorAll('.magnetic').forEach(el=>{
     el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(); el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
@@ -208,10 +195,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
 /* ---------- boot ---------- */
 if($('flogo')) $('flogo').src=$('hlogo').src;
 const qs=new URLSearchParams(location.search); const q0=KEYS.indexOf(qs.get('door')); if(q0>0) st.hero.i=q0;
-showStatic('hero'); clear('hero'); reveal();
-const go=()=>{ if(started) return; started=true; play(cur); };
-const io0=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io0.disconnect(); go(); } },{threshold:.15}); io0.observe(track);
-setTimeout(go,2500);
+reveal();
+/* v9: hero is a static dashboard demo, the old chat loop is not started */
 
 /* ---------- v8: situations (tabs on desktop, swipe on mobile; fixed height, no vertical jump) ---------- */
 (()=>{ const box=$('sit'); if(!box) return; const tabs=[...box.querySelectorAll('[role=tab]')], cards=[...box.querySelectorAll('.sit-card')], track=$('sitTrack');
@@ -221,7 +206,11 @@ setTimeout(go,2500);
     const T=(f,ms)=>tm.get(c).push(setTimeout(f,ms));
     if(!anim||reduce){ v.classList.add('static'); V.up(v,f=>f()); return; }
     requestAnimationFrame(()=>v.classList.add('enter')); T(()=>V.up(v,(f,ms)=>T(f,ms)),900); T(()=>run(c,true),6800); };
-  cards.forEach(c=>run(c,false));
+  const bootCard=c=>run(c,false);
+  if(cards[0]) bootCard(cards[0]);
+  const rest=()=>cards.forEach((c,i)=>{ if(i) bootCard(c); });
+  const idle=f=>'requestIdleCallback' in window?requestIdleCallback(f,{timeout:2500}):setTimeout(f,900);
+  idle(rest);
   const desk=()=>!mq.matches;
   const activate=i=>{ cur=i; tabs.forEach((t,j)=>{ t.setAttribute('aria-selected',j===i); t.tabIndex=j===i?0:-1; }); cards.forEach((c,j)=>{ c.classList.toggle('on',j===i); if(j!==i) stop(c); }); if(inView) run(cards[i],true); };
   tabs.forEach((t,i)=>{ t.addEventListener('click',()=>{ user=true; activate(i); });

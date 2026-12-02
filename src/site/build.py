@@ -26,7 +26,8 @@ icons={
 src=open('index.v1.html').read()
 WA=re.search(r'(<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8\.6 15\.1L2 22l5-1\.3A10 10 0 1 0 12 2Zm0.*?</svg>)',src).group(1)
 head=open('parts_head.html').read().replace('fonts/heebo-latin.woff2','/fonts/heebo-latin.woff2'); css=open('parts_css.css').read()+'\n'+open('parts_views.css').read()+'\n'+open('parts_perf.css').read()+'\n'+open('parts_cols.css').read()+'\n'+open('parts_a11y.css').read()
-js=open('parts_js.js').read()
+js=open('parts_core.js').read()
+workjs=open('parts_work.js').read()
 import base64
 rep={'LOGO_B64':base64.b64encode(open('assets/srulik-en-transparent.png','rb').read()).decode(),'WA':WA,'FITBAR':'<i></i>'*10,
  'SCAN':''.join(f'<i class="{"hit" if i in (1,4) else ""}" style="top:{12+i*12}px;width:{[62,40,70,48,55,35][i]}%"></i>' for i in range(6)),
@@ -36,14 +37,16 @@ rep={'LOGO_B64':base64.b64encode(open('assets/srulik-en-transparent.png','rb').r
 import tr_en, body_v8, legal_content
 from copy_v8 import T
 import badge_src, json as _json
-css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()
+css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()+'\n'+open('parts_v9.css').read()+'\n'+open('parts_v92.css').read()+'\n'+open('parts_v93.css').read()+'\n'+open('parts_v95.css').read()+'\n'+open('parts_v96.css').read()+'\n'+open('parts_v97.css').read()+'\n'+open('parts_v98.css').read()+'\n'+open('parts_v99.css').read()+'\n'+open('parts_v100.css').read()
+# v9.2 light theme: translucent whites become theme tint (dark zones reset --tint to white)
+css=css.replace('rgba(255,255,255,','rgba(var(--tint),'); head=head.replace('rgba(255,255,255,','rgba(var(--tint),')
 FAV=('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">\n'
  '<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">\n<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">\n'
  '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">\n'
  '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">\n')
 ALT='<link rel="alternate" hreflang="he" href="'+SITE+'/">\n<link rel="alternate" hreflang="en" href="'+SITE+'/en">\n'
 def mkhead(l):
-    h=head.replace('<link rel="icon" href="data:,">',ALT+FAV)
+    h=head.replace('<head>','<head>\n<!-- preview-build v10.1 -->' if os.environ.get('PREVIEW') else '<head>',1).replace('<link rel="icon" href="data:,">',ALT+FAV)
     h=re.sub(r'<title>.*?</title>',f'<title>{T[l]["title"]}</title>',h,count=1)
     h=re.sub(r'(<meta name="description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*"',lambda m:m.group(1)+T[l]['title']+'"',h,count=1)
@@ -56,18 +59,44 @@ def fill(b):
     assert '{{' not in b, re.findall(r'\{\{\w+\}\}',b)
     return b
 JS_EXTRA=[('<div class="m">נרשמים היום <b class="count" data-c>12</b></div><div class="m">תשלומים <b>אשראי · ביט</b></div>','<div class="m">Sign-ups today <b class="count" data-c>12</b></div><div class="m">Payments <b>Card · Bit</b></div>'),('<b>מרעיון לגרסה ראשונה</b>','<b>From idea to first version</b>'),("'תוכנית מאושרת'","'Approved plan'"),("תוכנית מאושרת","Approved plan"),('אישור <b>אוטומטי</b>','Confirmation <b>automatic</b>'),('אוטומטית, מיד עם קבלת ההודעה','Automatically, as soon as the message arrives')]
+
+# v9.1: sample-data names in the card mini-screens are anonymised (no personal/real-looking client names).
+ANON_HE=[("<b>יוסי כהן</b>","<b>מרכז קהילתי</b>"),("'רבקה לוי'","'גן הילדים'"),("'מוישי פרידמן'","'מסעדת השכונה'"),("'לאה שטרן'","'חנות הפינה'"),("'אלי ברק'","'מועדון נוער'"),
+ ("גולדברג · חשבון מרץ","מסעדת השכונה · חשבון מרץ"),("ש. אברהם · חשבון פברואר","חנות הפינה · חשבון פברואר"),("מאפיית הדר · חשבון מרץ","מאפייה · חשבון מרץ"),
+ ("<b>יעקב רוזן</b>","<b>יעקב ר.</b>"),("'חיים פרץ'","'חיים פ.'"),("'רחל אוחיון'","'רחל א.'"),("'מנחם קליין'","'מנחם ק.'"),
+ ("<b>משה לוי</b> · לחלוקת הסלים","<b>משה ל.</b> · לחלוקת הסלים"),("'שרה גולד'","'שרה ג.'"),("'משפחת וקנין'","'משפחת ו.'"),("'דוד פישר'","'דוד פ.'"),
+ ("'משפחת כהן'","'משפחת כ.'"),("'משפחת לוינסון'","'משפחת ל.'"),("'משפחת אדלר'","'משפחת א.'"),("'משפחת פרלמן'","'משפחת פ.'"),("'משפחת עזרא'","'משפחת ע.'")]
+ANON_EN=[("<b>Yossi Cohen</b>","<b>Community center</b>"),("'Rivka Levi'","'Kindergarten'"),("'Moishe Friedman'","'Neighborhood restaurant'"),("'Leah Stern'","'Corner shop'"),("'Eli Barak'","'Youth club'"),
+ ("Goldberg · March invoice","Neighborhood restaurant · March invoice"),("S. Avraham · February invoice","Corner shop · February invoice"),("Hadar Bakery · March invoice","Bakery · March invoice"),
+ ("<b>Yaakov Rosen</b>","<b>Yaakov R.</b>"),("'Chaim Peretz'","'Chaim P.'"),("'Rachel Ohayon'","'Rachel O.'"),("'Menachem Klein'","'Menachem K.'"),
+ ("<b>Moshe Levi</b>","<b>Moshe L.</b>"),("'Sarah Gold'","'Sarah G.'"),("'Vaknin family'","'V. family'"),("'David Fisher'","'David F.'"),
+ ("'Cohen family'","'C. family'"),("'Levinson family'","'L. family'"),("'Adler family'","'A. family'"),("'Perlman family'","'P. family'"),("'Ezra family'","'E. family'")]
+def anon(j,pairs):
+    for a,b in pairs:
+        assert a in j, a
+        j=j.replace(a,b)
+    return j
 def tr_js(j):
     for a,b in JS_EXTRA+tr_en.JS:
         j=j.replace(a,b)
     return j
-out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js
+js_he_raw=js
+# anonymise the deferred work script (sample names in sit-demo views)
+work_he=anon(workjs,ANON_HE)
+work_en=anon(tr_js(workjs),ANON_EN)
+os.makedirs(os.path.join(PUB,'js'),exist_ok=True)
+open(os.path.join(PUB,'js','work-he.js'),'w').write(work_he); print('work-he',len(work_he))
+open(os.path.join(PUB,'js','work-en.js'),'w').write(work_en); print('work-en',len(work_en))
+out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js+open('parts_v9.js').read()+open('parts_v92.js').read()
 assert 'אופס' not in out and 'logo-gears' not in out
+out=out.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1) if os.environ.get('PREVIEW') else out
 open(os.path.join(PUB,'index.html'),'w').write(out); print('he',len(out))
-jE=tr_js(js)
-outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE
+jE=tr_js(js_he_raw)
+outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE+open('parts_v9.js').read()+open('parts_v92.js').read()
 chk=outE.replace('content:"היום"','').replace(T['en']['lang_aria'],'').replace(f'>{T["en"]["lang_short"]}<','').replace(f'<span>{T["en"]["lang_long"]}</span>','').replace('<b>עב</b>','')
 left=sorted(set(re.findall(r'[^<>"\'`]{0,40}[\u0590-\u05FF]+[^<>"\'`]{0,40}',chk)))
 assert not left, left[:20]
+outE=outE.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1) if os.environ.get('PREVIEW') else outE
 open(os.path.join(PUB,'en.html'),'w').write(outE); print('en',len(outE))
 # ---- legal pages ----
 LOGO=rep['LOGO_B64']

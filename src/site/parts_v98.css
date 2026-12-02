@@ -1,0 +1,44 @@
+/* v9.8: hero demo tab switch — short crossfade, stable height, no full-panel blank.
+   Root cause in earlier versions: display:none/block plus a 500ms enter animation
+   from opacity 0 (and row entrance animations restarting when a panel is shown). */
+
+.dash{
+  display:grid;
+}
+.dash .dwin{
+  grid-area:1/1;
+  display:block !important;
+  width:100%;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:0;
+  /* keep outgoing panel visible during the fade; hide only after it ends */
+  transition:opacity .2s ease, visibility 0s linear .2s;
+  animation:none !important;
+}
+.dash .dwin.on{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:1;
+  transition:opacity .2s ease, visibility 0s;
+  animation:none !important;
+}
+
+/* already-visible row/bar fills must not replay when a tab is shown again */
+.dash .dwin:not(.on) .dr,
+.dash .dwin:not(.on) .di u{
+  animation:none !important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dash .dwin,
+  .dash .dwin.on{
+    transition:none !important;
+  }
+}
+html.a11y-st .dash .dwin,
+html.a11y-st .dash .dwin.on{
+  transition:none !important;
+}
