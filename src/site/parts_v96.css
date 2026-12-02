@@ -1,0 +1,49 @@
+/* v9.6: floating buttons may overlap content while scrolling.
+   Remove the side gutters and reserved side/hero space added for the floats.
+   Leave only a little padding at the end of the page so the last footer line is not covered. */
+
+/* restore the normal wrap width (20px mobile, 40px desktop) */
+@media (max-width:900px){
+  #services .wrap,
+  #how .wrap,
+  #tech .wrap,
+  #about .wrap,
+  #faq .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:20px;
+    padding-right:20px;
+  }
+  .hero .copy{ padding-left:0; }
+  .hero .dash, .hero .sample{ margin-right:0; }
+}
+@media (min-width:901px){
+  #how .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:40px;
+    padding-right:40px;
+    padding-inline-end:40px;
+    padding-inline-start:40px;
+  }
+}
+
+/* restore normal hero bottom spacing — no reserved band for the floats */
+.hero{ padding-bottom:76px; }
+@media (max-width:900px){
+  body{ padding-bottom:0 !important; }
+  .hero{ padding-bottom:56px; }
+}
+
+/* only the last footer line needs clearance under the two floating buttons */
+footer{
+  padding-bottom: calc(var(--float-gap, 16px) + var(--fab-size, 48px) + 8px + env(safe-area-inset-bottom, 0px)) !important;
+}
+footer .wrap{ padding-bottom:0; }
+@media (max-width:900px){
+  footer .wrap{ padding-bottom:0; }
+}
+
+html{ scroll-padding-bottom: calc(var(--float-gap, 16px) + var(--fab-size, 48px) + env(safe-area-inset-bottom, 0px)); }

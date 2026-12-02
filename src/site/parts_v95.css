@@ -1,0 +1,156 @@
+/* v9.5: one highlight style, navy float button, a11y bottom-left, demo fixes, side gutters */
+
+/* --- one highlight: the warm marker underline, never the turquoise word --- */
+h2 .g,
+.why .big .g,
+.hero h1 .g,
+.csec h2 .g{
+  background:linear-gradient(transparent 60%,rgba(232,164,76,.42) 60% 92%,transparent 92%) !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  color:inherit !important;
+  animation:none !important;
+  background-size:100% 100% !important;
+  padding:0 .1em;
+  -webkit-text-fill-color:currentColor;
+}
+html.a11y-hc h1 .g,
+html.a11y-hc .csec h2 .g,
+html.a11y-hc h2 .g{
+  color:#fff !important;
+  background:linear-gradient(transparent 60%,rgba(255,255,255,.35) 60% 92%,transparent 92%) !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:#fff;
+}
+
+/* --- donations (and other) demo tables: keep the amount visible --- */
+.dtable .dr{
+  grid-template-columns:52px minmax(9.2em,1.8fr) minmax(0,1fr) minmax(5.4em,1.1fr);
+}
+.dtable .dr .cu{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+}
+@media (max-width:900px){
+  .dtable .dr{
+    grid-template-columns:40px minmax(8.6em,1.7fr) minmax(0,1fr) minmax(4.8em,.95fr);
+    gap:6px;
+    padding:9px 8px;
+    font-size:12px;
+  }
+}
+
+/* --- shifts sit-demo: toast sits below the board, not over row 3 --- */
+.v-shifts .banner{
+  position:static;
+  right:auto;left:auto;bottom:auto;
+  margin-top:10px;
+  transform:none;
+  opacity:0;
+}
+.v-shifts .banner.on{
+  opacity:1;
+  transform:none;
+}
+
+/* --- keep short sentence tails from wrapping alone --- */
+.chg, .sit-card .chg, .sub{
+  text-wrap:balance;
+}
+
+/* --- floating buttons: navy WhatsApp (not bright green), a11y 44px bottom-left --- */
+:root{
+  --fab-size:48px;
+  --a11y-size:44px;
+  --float-gap:16px;
+  --fab-side: calc(var(--fab-size) + var(--float-gap) + 20px + env(safe-area-inset-right, 0px));
+  --a11y-side: calc(var(--a11y-size) + var(--float-gap) + 20px + env(safe-area-inset-left, 0px));
+  --fab-safe: calc(var(--fab-size) + var(--float-gap) + env(safe-area-inset-bottom, 0px));
+}
+
+.fab{
+  position:fixed !important;
+  z-index:30;
+  top:auto !important; bottom:calc(var(--float-gap) + env(safe-area-inset-bottom, 0px)) !important;
+  left:auto !important; right:calc(var(--float-gap) + env(safe-area-inset-right, 0px)) !important;
+  width:var(--fab-size); height:var(--fab-size);
+  padding:0; border-radius:50%;
+  background:var(--navy); color:#fff;
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 0 0 2px var(--bg), 0 10px 24px -12px rgba(14,27,51,.55);
+  display:grid !important; place-items:center;
+}
+.fab svg{width:22px;height:22px}
+.fab::after, .fab::before{display:none !important}
+
+/* a11y leaves the header and floats bottom-left; menu opens upward from the button.
+   direction:ltr on the wrapper so left/right anchors are physical, not RTL-flipped. */
+.a11y,
+.site-header .a11y,
+.hact .a11y{
+  position:fixed !important;
+  z-index:31;
+  direction:ltr;
+  inset:auto !important;
+  bottom:calc(var(--float-gap) + env(safe-area-inset-bottom, 0px)) !important;
+  left:calc(var(--float-gap) + env(safe-area-inset-left, 0px)) !important;
+  right:auto !important;
+  top:auto !important;
+  width:auto; height:auto;
+  padding:0;
+  pointer-events:auto;
+  display:block;
+}
+.a11y-btn,
+.site-header .a11y-btn{
+  width:var(--a11y-size) !important;
+  height:var(--a11y-size) !important;
+  border-radius:50%;
+  background:var(--navy);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:0 0 0 2px var(--bg), 0 10px 24px -12px rgba(14,27,51,.55);
+}
+.a11y-btn svg{width:20px;height:20px}
+.a11y-panel,
+.site-header .a11y-panel{
+  position:absolute !important;
+  direction:rtl;
+  inset:auto auto calc(100% + 10px) 0 !important;
+  width:240px;
+  max-width:calc(100vw - 24px);
+  z-index:80;
+}
+html[lang="en"] .a11y-panel{ direction:ltr; }
+
+/* side gutters so the floats never cover row starts or the "01" circle */
+@media (max-width:900px){
+  #services .wrap,
+  #how .wrap,
+  #tech .wrap,
+  #about .wrap,
+  #faq .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:max(20px, var(--a11y-side));
+    padding-right:max(20px, var(--fab-side));
+  }
+  /* hero demo already reserved the FAB side; also keep a11y clear of text */
+  .hero .copy{ padding-left:max(0px, calc(var(--a11y-side) - 20px)); }
+  .hero .dash, .hero .sample{ margin-right:var(--fab-side); }
+}
+@media (min-width:901px){
+  #how .wrap,
+  #contact .wrap,
+  footer .wrap{
+    padding-right:max(40px, var(--fab-side));
+    padding-left:max(40px, var(--a11y-side));
+  }
+}
+
+/* no stock photo band in v9.5 */
+.photo{display:none !important}

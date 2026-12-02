@@ -1,6 +1,7 @@
 import os, sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','badge'))
 from badge_src import markup as badge_markup, CSS as BADGE_CSS
 from copy_v8 import T, SIT, wa, PHONE, TEL
+import copy_v9  # merges the v9 copy into T
 A11Y_ICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg>'
 def a11y_html(t):
     a=t['a11y']
@@ -42,21 +43,70 @@ def header(t,l,home='#top',navbase=''):
 def footer(t):
     return f'''<footer><div class="wrap">
   <span class="ftag">{t['foot_tag']}</span>
-  <span>{t['foot_copy']}</span>
+  <span>{t['foot_copy']}{(' · ' + t['foot_preview']) if os.environ.get('PREVIEW') else ''}</span>
   <nav class="legal" aria-label="{t['foot_nav']}">{''.join(f'<a href="{h}">{x}</a>' for h,x in t['legal'])}</nav>
   <div class="fbadge">{badge_markup(t['lang_code'] and ('en' if t['lang_code']=='he' else 'he'), 'dark', 'full', img_id='flogo')}</div>
 </div></footer>'''
+
+DI={ # tiny line icons for the demo sidebar
+ 'ov':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ 'or':'<path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M4 7h16M9 11h6"/>',
+ 'cu':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/>',
+ 'st':'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ 'bi':'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+ 're':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'}
+def dash_win(d,i):
+    ic=lambda k:f'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{DI[k]}</svg>'
+    nav=''.join(f'<span class="dn{" on" if j==1 else ""}">{ic(k)}<em>{n}</em></span>' for j,(k,n) in enumerate(zip(['ov','or','cu','st','bi','re'],d['nav'])))
+    kpi=''.join(f'<div class="dk"><b>{v}</b><span>{n}</span></div>' for n,v in d['kpi'])
+    c=d['cols']
+    rows=''.join(f'<div class="dr" style="--i:{j}"><span class="id">{a}</span><span class="cu">{b}</span><span class="pill {s[1]}">{s[0]}</span><span class="pill {p[1]}">{p[0]}</span></div>' for j,(a,b,s,p) in enumerate(d['rows']))
+    items=''.join(f'<div class="di{" low" if tag else ""}"><span>{n}</span><i><u style="--w:{w}%"></u></i>{f"<small>{tag}</small>" if tag else ""}</div>' for n,w,tag in d['items'])
+    import re as _re
+    feed=''.join('<li>'+_re.sub(r'#\d+',lambda m:f'<bdi dir="ltr">{m.group(0)}</bdi>',x)+'</li>' for x in d['feed_items'])
+    return f'''<div class="dwin{" on" if i==0 else ""}" data-i="{i}" aria-hidden="{"false" if i==0 else "true"}">
+  <div class="dbar"><b>{d['title']}</b><span class="dtag">{d['demo']}</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="dbody">
+    <aside class="dside">{nav}</aside>
+    <div class="dmain">
+      <div class="dhead"><h4>{d['h']}</h4><span class="dbtn">+ {d['new']}</span></div>
+      <div class="dkpis">{kpi}</div>
+      <div class="dtable"><div class="dr dth"><span>{c[0]}</span><span>{c[1]}</span><span>{c[2]}</span><span>{c[3]}</span></div>{rows}</div>
+      <div class="dpanels">
+        <div class="dp"><h5>{d['stock']}</h5>{items}</div>
+        <div class="dp dfeed"><h5>{d['feed']}</h5><ul>{feed}</ul></div>
+      </div>
+    </div>
+  </div>
+</div>'''
+def dash(t):
+    first={'title':t['dash_title'],'demo':t['dash_demo'],'h':t['dash_h'],'new':t['dash_new'],'nav':t['dash_nav'],'kpi':t['dash_kpi'],'cols':t['dash_cols'],'rows':t['dash_rows'],'stock':t['dash_stock'],'items':t['dash_items'],'feed':t['dash_feed'],'feed_items':t['dash_feed_items']}
+    ds=[first]+[dict(x,demo=t['dash_demo']) for x in t['dashes']]
+    tabs=''.join(f'<button type="button" class="dtab{" on" if i==0 else ""}" data-i="{i}" aria-pressed="{"true" if i==0 else "false"}">{n}</button>' for i,n in enumerate(t['dtabs']))
+    wins=''.join(dash_win(d,i) for i,d in enumerate(ds))
+    return f'''<div class="dashset" id="dashset" data-n="{len(ds)}">
+  <div class="dtabs" role="group" aria-label="{t['dtabs_label']}">{tabs}</div>
+  <div class="dash" id="dash" role="img" aria-label="{t['dash_aria']}"><div class="dash-track" id="dashTrack">{wins}</div></div>
+</div>'''
+def faq_html(t):
+    out=''
+    for i,(q,ans) in enumerate(t['faq']):
+        out+=f'<details class="qa rv{" d"+str(min(i,3)) if i else ""}" name="faq"{" open" if i==0 else ""}><summary><span>{q}</span><i aria-hidden="true"></i></summary><div class="qa-a">{"".join(f"<p>{a}</p>" for a in ans)}</div></details>'
+    return out
+def how3_html(t):
+    return ''.join(f'    <div class="step rv{" d"+str(i) if i else ""}"><div class="n">0{i+1}</div><span class="who">{w}</span><h3>{a}</h3><p>{b}</p></div>\n' for i,(w,a,b) in enumerate(t['how3']))
 def body(l):
     t=T[l]; S=SIT[l]; W=wa(l); arr='←' if l=='he' else '→'
     tabs=''.join(f'<button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}" style="--h:{h}"><span class="tg">{tg}</span><span class="tt">{tt}</span></button>' for i,(k,v,h,tg,tt,ch) in enumerate(S))
     cards=''.join(f'''<div class="sit-card{" on" if i==0 else ""}" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}" data-v="{v}" style="--h:{h}">
       <div class="tag">{tg}</div><h3>{tt}</h3>
-      <div class="mini"><div class="mbar"><span class="mt"></span><span class="live"><i></i>LIVE</span></div><div class="view"></div></div>
-      <p class="chg"><b>{t['golive']}</b> {ch}</p>
+      <div class="mini"><div class="mbar"><span class="mt"></span></div><div class="view"></div></div>
+      <p class="chg">{ch}</p>
     </div>''' for i,(k,v,h,tg,tt,ch) in enumerate(S))
     pr=t['pr']; st=t['steps']; ct=t['ctrust']
     return f'''</head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg>
 {header(t,l)}
 <div class="bg"><div class="grid"></div><div class="aurora"></div><div class="aurora2"></div><div class="aurora3"></div><div class="noise"></div></div>
 <div class="cursor-glow" id="glow"></div>
@@ -65,8 +115,8 @@ def body(l):
 <div class="wrap">
   <section class="hero">
     <div class="copy">
-      <span class="eyebrow"><span class="dot"><i></i></span>{t['eyebrow']}</span>
-      <h1><span class="l1">{t['h1a']}</span><span class="l2">{t['h1b']}</span></h1>
+      <span class="eyebrow">{t['h1k']}</span>
+      <h1><span class="l1"><span class="g">{t['h1m']}</span> {t['h1r']}</span></h1>
       <p class="sub">{t['sub']}</p>
       <div class="cta-row">
         <a class="btn btn-wa magnetic" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['cta1']}</a>
@@ -75,7 +125,8 @@ def body(l):
       <div class="trust">{''.join(f'<span>{x}</span>' for x in t['trust'])}</div>
     </div>
     <div class="stage">
-      <div class="track" id="track"></div>
+      <div class="track" id="track" hidden></div>
+      {dash(t)}
       <div class="sample">{t['sample']}</div>
     </div>
   </section>
@@ -83,7 +134,7 @@ def body(l):
 
 <!-- 2 -->
 <section class="sec sitsec" id="services"><div class="wrap">
-  <div class="sec-head rv"><div class="kicker">{t['s2k']}</div><h2>{t['s2h']}</h2><p class="lead">{t['s2l']}</p></div>
+  <div class="sec-head rv"><div class="kicker">{t['s2k']}</div><h2>{t['s2h']}</h2>{'<p class="lead">'+t['s2l']+'</p>' if t.get('s2l') else ''}</div>
   <div class="sitbox rv" id="sit">
     <div class="sit-tabs" role="tablist" aria-label="{t['tabs_label']}">{tabs}</div>
     <div class="sit-panel">
@@ -98,45 +149,11 @@ def body(l):
   </div>
 </div></section>
 
-<!-- 3 -->
-<section class="sec why" id="why"><div class="wrap">
-  <div class="kicker rv">{t['whyk']}</div>
-  <p class="big rv">{t['whyh']}</p>
-  <p class="lead rv d1">{t['whyl']}</p>
-  <div class="card fit rv d2" id="fit">
-    <div class="fitbar">{{{{FITBAR}}}}</div>
-    <div class="grow">{''.join(f'<span>{x}</span>' for x in t['grow'])}</div>
-  </div>
-</div></section>
-
-<!-- 4 -->
-<section class="sec" id="products"><div class="wrap">
-  <div class="sec-head rv"><div class="kicker">{t['prk']}</div><h2>{t['prh']}</h2><p class="lead">{t['prl']}</p></div>
-  <div class="grid3 swipe">
-    <article class="card prod rv" style="--h:188">
-      <div class="top"><div class="ic">{{{{I_RADAR}}}}</div></div>
-      <h3>{pr[0][0]}</h3><p>{pr[0][1]}</p>
-      <div class="viz scan">{{{{SCAN}}}}</div>
-    </article>
-    <article class="card prod rv d1" style="--h:262">
-      <div class="top"><div class="ic">{{{{I_SPARK}}}}</div></div>
-      <h3>{pr[1][0]}</h3><p>{pr[1][1]}</p>
-      <div class="viz forge"><div class="raw"></div><div class="arrow"></div><div class="post"></div></div>
-    </article>
-    <article class="card prod rv d2" style="--h:38">
-      <div class="top"><div class="ic">{{{{I_SHARE}}}}</div></div>
-      <h3>{pr[2][0]}</h3><p>{pr[2][1]}</p>
-      <div class="viz fan"><div class="src"></div><div class="outs"><i></i><i></i><i></i><i></i></div></div>
-    </article>
-  </div>
-  <p class="closing rv">{t['prc']}</p>
-</div></section>
-
 <!-- 5 -->
 <section class="sec" id="how"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">{t['howk']}</div><h2>{t['howh']}</h2><p class="lead">{t['howl']}</p></div>
-  <div class="steps rvs" id="steps"><div class="prog"></div>
-{''.join(f'    <div class="step rv{" d"+str(i) if i else ""}"><div class="n">0{i+1}</div><h3>{a}</h3><p>{b}</p></div>'+chr(10) for i,(a,b) in enumerate(st))}  </div>
+  <div class="steps steps3 rvs" id="steps"><div class="prog"></div>
+{how3_html(t)}  </div>
 </div></section>
 
 <!-- 6 -->
@@ -144,12 +161,10 @@ def body(l):
   <div class="sec-head rv"><div class="kicker">{t['techk']}</div><h2>{t['techh']}</h2><p class="lead">{t['techl']}</p></div>
   <div class="bento">
     <div class="card wide aicard rv" style="--h:188"><div class="ic">{{{{I_AI}}}}</div><h3>{t['ai_t']}</h3><p>{t['ai_p']}</p>
-      <ul class="aicaps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in t['ai_caps'])}</ul>
-      <div class="flowline">{('<em>'+arr+'</em>').join(f'<span{" class=\"hot\"" if i else ""}>{x}</span>' for i,x in enumerate(t['flow']))}</div></div>
+      <ul class="aicaps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in t['ai_caps'])}</ul></div>
     <div class="card rv d1 lockscan" style="--h:150"><div class="ic">{{{{I_LOCK}}}}</div><h3>{t['sec_t']}</h3><p>{t['sec_p']}</p></div>
     <div class="card rv" style="--h:262"><div class="ic">{{{{I_PLUG}}}}</div><h3>{t['int_t']}</h3><p>{t['int_p']}</p><div class="plugdots"><span>{t['plug'][0]}</span><i></i><span>{t['plug'][1]}</span><i></i><span>{t['plug'][2]}</span></div></div>
-    <div class="card rv d1" style="--h:200"><div class="ic">{{{{I_CLOUD}}}}</div><h3>{t['cl_t']}</h3><p>{t['cl_p']}</p><div class="uptime">{{{{UPTIME}}}}</div></div>
-    <div class="card arch rv d2" style="--h:38"><div class="ic">{{{{I_ARCH}}}}</div><h3>{t['ar_t']}</h3><p>{t['ar_p']}</p><div class="archgrid">{'<i></i>'*18}</div></div>
+    <div class="card rv d1" style="--h:200"><div class="ic">{{{{I_CLOUD}}}}</div><h3>{t['cl_t']}</h3><p>{t['cl_p']}</p></div>
   </div>
 </div></section>
 
@@ -161,6 +176,12 @@ def body(l):
     <p>{t['ab1']}</p>
     <p>{t['ab2']}</p>
   </div>
+</div></section>
+
+<!-- faq -->
+<section class="sec faqsec" id="faq"><div class="wrap faqwrap">
+  <div class="sec-head rv"><div class="kicker">{t['faqk']}</div><h2>{t['faqh']}</h2></div>
+  <div class="faq">{faq_html(t)}</div>
 </div></section>
 
 <!-- 8 -->
@@ -194,7 +215,7 @@ def body(l):
         <label class="field" for="c-msg"><span>{t['f_msg']}</span><textarea id="c-msg" name="message" rows="6" placeholder="{t['f_msg_ph']}" required></textarea></label>
         <p class="ferr" id="ferr" role="alert" hidden></p>
         <button class="btn btn-wa send" id="fsend" type="submit">{t['f_submit']}</button>
-        <p class="fnote">{t['f_note']}</p>
+        {f'<p class="fnote">{t["f_note"]}</p>' if t['f_note'] else ''}
       </div>
       <div class="fok" id="fok" role="status" hidden><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>{t['ok_t']}</b><p id="fokp"></p></div>
     </form>
@@ -204,7 +225,7 @@ def body(l):
 
 {footer(t)}
 
-<a class="fab" id="fab" href="{W}" target="_blank" rel="noopener" aria-label="{t['fab']}">{{{{WA}}}}</a>
 {a11y_html(t)}
+<a class="fab" id="fab" href="{W}" target="_blank" rel="noopener" aria-label="{t['fab']}">{{{{WA}}}}</a>
 <script>const I18N={{lang:'{l}',sending:{t['f_sending']!r},submit:{t['f_submit']!r},ok:{t['ok']!r},okc:{t['ok_conf']!r},err:{t['err']!r},econtact:{t['err_contact']!r},ename:{t['err_name']!r},emsg:{t['err_msg']!r}}};</script>
 '''

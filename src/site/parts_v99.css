@@ -1,0 +1,41 @@
+/* v9.9: swipe/tap must not blank or re-animate the hero demo.
+   v9.8 set animation:none on hidden screens, then restored drin/ufill
+   when a screen became .on. That restarts the entrance (fill-mode both
+   + a 350ms delay) so the new content flashes, then the numbers and
+   rows go blank, then they fade in again. The same path runs on swipe
+   (touchend -> show()) and on tab tap. */
+
+/* Neutralize that toggle so hidden and visible screens share the same
+   animation property. .dash.settled then freezes them at rest forever. */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.a11y-st) .dash .dwin:not(.on) .dr:not(.dth),
+  html:not(.a11y-st) .dash .dwin.on .dr:not(.dth){
+    animation:drin .7s cubic-bezier(.2,.7,.2,1) both !important;
+    animation-delay:calc(.35s + var(--i) * .09s) !important;
+  }
+  html:not(.a11y-st) .dash .dwin:not(.on) .di u,
+  html:not(.a11y-st) .dash .dwin.on .di u{
+    animation:ufill 1.2s cubic-bezier(.2,.7,.2,1) .7s both !important;
+  }
+}
+.dash.settled .dr,
+.dash.settled .dr:not(.dth),
+.dash.settled .di u,
+.dash.settled .dwin.on .dr,
+.dash.settled .dwin.on .dr:not(.dth),
+.dash.settled .dwin.on .di u,
+.dash.settled .dwin:not(.on) .dr,
+.dash.settled .dwin:not(.on) .di u{
+  animation:none !important;
+}
+
+/* keep the stacked crossfade; JS also pins min-height to the tallest screen */
+.dash{
+  display:grid;
+  align-items:start;
+}
+.dash .dwin{
+  grid-area:1/1;
+  display:block !important;
+  width:100%;
+}

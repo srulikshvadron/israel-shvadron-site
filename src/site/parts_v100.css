@@ -1,0 +1,75 @@
+/* v10.0: hero demos sit on one horizontal track. GPU transform only.
+   No display toggling, no opacity crossfade, no height animation. */
+
+.dash{
+  position:relative;
+  overflow:hidden;
+  direction:ltr; /* predictable viewport edge; RTL order is flex-direction */
+  touch-action:pan-y;
+  display:block;
+}
+.dash-track{
+  display:flex;
+  flex-direction:row;
+  width:300%; /* three 100%-of-viewport slides; keeps RTL row-reverse math valid */
+  will-change:transform;
+  backface-visibility:hidden;
+  transform:translate3d(0,0,0);
+}
+html[dir="rtl"] .dash-track,
+html[lang="he"] .dash-track{
+  flex-direction:row-reverse;
+}
+.dash .dwin,
+.dash .dwin.on,
+.dash .dwin:not(.on){
+  flex:0 0 33.333333%;
+  width:33.333333%;
+  max-width:33.333333%;
+  box-sizing:border-box;
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto;
+  grid-area:auto !important;
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  inset:auto;
+  /* kill the old full-panel enter fade; inner row fills are handled by .settled */
+  animation-name:none !important;
+  transition:transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin:center center;
+}
+.dash.settled .dwin,
+.dash.settled .dwin.on{
+  transition:transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dash-track:not(.is-snapping) .dwin{
+  transition:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .dash-track,
+  .dash .dwin,
+  .dash .dwin.on,
+  .dash.settled .dwin{
+    transition:none !important;
+  }
+}
+html.a11y-st .dash-track,
+html.a11y-st .dash .dwin,
+html.a11y-st .dash .dwin.on{
+  transition:none !important;
+}
+
+/* Keep v9.9 freeze of inner entrance animations after first view */
+.dash.settled .dr,
+.dash.settled .dr:not(.dth),
+.dash.settled .di u,
+.dash.settled .dwin.on .dr,
+.dash.settled .dwin.on .dr:not(.dth),
+.dash.settled .dwin.on .di u,
+.dash.settled .dwin:not(.on) .dr,
+.dash.settled .dwin:not(.on) .di u{
+  animation:none !important;
+}
