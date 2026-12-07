@@ -1,0 +1,16 @@
+/* v10.4: keyboard-only focus ring on mobile scrollable regions.
+   Mouse and touch are unchanged. Mask fade on .dside is cleared only while
+   the region is keyboard-focused, so the ring is not clipped. */
+.dside:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:-3px;
+  border-radius:10px;
+  -webkit-mask-image:none;
+          mask-image:none;
+}
+#sitTrack:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:-3px;
+  border-radius:20px;
+}
+html.a11y-hc #sitTrack:focus-visible{outline-color:#fff}

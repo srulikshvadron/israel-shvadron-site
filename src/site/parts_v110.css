@@ -1,0 +1,104 @@
+/* v10.10: stop horizontal page overflow, and drop leftover float gutters
+   that made 100vw-sized swipe cards wider than their scroller.
+
+   Root cause (measured on v109, then confirmed in CSS/JS):
+   - .dash-track is width:300% with flex-direction:row-reverse in Hebrew,
+     and JS translates it by -2×width at rest, so two demo slides stick
+     out to the LEFT of .dash. overflow:hidden is supposed to clip them,
+     but a transformed + will-change child can still expand the *page*
+     scrollable overflow on Android Chrome in RTL — the document starts
+     to the left of the viewport, the page appears shifted right, a
+     blank band shows on the left, and the right edge (logo) is clipped.
+   - .swipe > * is sized with 100vw (and !important), which is wider
+     than the padded wrap — especially after v10.7 re-added an ~84px
+     right gutter for the floats. Internal scroll is fine; leaking it
+     to the page is not.
+*/
+
+/* Hero demo: keep the 3-slide track, but never let it size the page.
+   Layout is always LTR inside .dash (the demo UI is LTR). No row-reverse. */
+.dash{
+  overflow:hidden;
+  overflow-x:clip;
+  contain:paint;
+  max-width:100%;
+  min-width:0;
+}
+html[dir="rtl"] .dash-track,
+html[lang="he"] .dash-track{
+  flex-direction:row;
+}
+
+/* Services swipe: size cards from the scroller, not the viewport. */
+.sitbox,
+.sit-panel{
+  min-width:0;
+  max-width:100%;
+}
+@media (max-width:900px){
+  .swipe,
+  .sit-track.swipe{
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    max-width:none;
+  }
+  .swipe > *,
+  .sit-track.swipe > *{
+    flex:0 0 100% !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+}
+
+/* Desktop sit grid: 320px min column + gap can exceed a narrow wrap. */
+.sitbox{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+}
+@media (min-width:901px){
+  .sitbox{
+    grid-template-columns:minmax(min(320px,100%),.9fr) minmax(0,1.1fr);
+  }
+}
+
+/* Grey demo pills: may scroll inside the pill row, must not widen the page. */
+.dtabs{
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.dtab{
+  min-width:0;
+  flex:1 1 auto;
+}
+
+/* v10.7 re-introduced a wide right gutter for the floats. The floats are
+   position:fixed and do not need it; it also made 100vw math worse. */
+@media (max-width:900px){
+  #services .wrap,
+  #how .wrap,
+  #tech .wrap,
+  #about .wrap,
+  #faq .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+@media (min-width:901px){
+  #how .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:40px;
+    padding-right:40px;
+  }
+}
+
+/* Footer copyright must be allowed to wrap on a narrow phone. */
+footer .wrap > span:nth-child(2){
+  white-space:normal;
+}

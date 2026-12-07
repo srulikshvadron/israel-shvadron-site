@@ -37,21 +37,21 @@ rep={'LOGO_B64':base64.b64encode(open('assets/srulik-en-transparent.png','rb').r
 import tr_en, body_v8, legal_content
 from copy_v8 import T
 import badge_src, json as _json
-css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()+'\n'+open('parts_v9.css').read()+'\n'+open('parts_v92.css').read()+'\n'+open('parts_v93.css').read()+'\n'+open('parts_v95.css').read()+'\n'+open('parts_v96.css').read()+'\n'+open('parts_v97.css').read()+'\n'+open('parts_v98.css').read()+'\n'+open('parts_v99.css').read()+'\n'+open('parts_v100.css').read()
+css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()+'\n'+open('parts_v9.css').read()+'\n'+open('parts_v92.css').read()+'\n'+open('parts_v93.css').read()+'\n'+open('parts_v95.css').read()+'\n'+open('parts_v96.css').read()+'\n'+open('parts_v97.css').read()+'\n'+open('parts_v98.css').read()+'\n'+open('parts_v99.css').read()+'\n'+open('parts_v100.css').read()+'\n'+open('parts_v102.css').read()+'\n'+open('parts_v103.css').read()+'\n'+open('parts_v105.css').read()+'\n'+open('parts_v106.css').read()+'\n'+open('parts_v107.css').read()+'\n'+open('parts_v108.css').read()+'\n'+open('parts_v109.css').read()+'\n'+open('parts_v110.css').read()+'\n'+open('parts_v111.css').read()+'\n'+open('parts_v112.css').read()
 # v9.2 light theme: translucent whites become theme tint (dark zones reset --tint to white)
 css=css.replace('rgba(255,255,255,','rgba(var(--tint),'); head=head.replace('rgba(255,255,255,','rgba(var(--tint),')
 FAV=('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">\n'
  '<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">\n<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">\n'
  '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">\n'
- '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">\n')
+ '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n')
 ALT='<link rel="alternate" hreflang="he" href="'+SITE+'/">\n<link rel="alternate" hreflang="en" href="'+SITE+'/en">\n'
 def mkhead(l):
-    h=head.replace('<head>','<head>\n<!-- preview-build v10.1 -->' if os.environ.get('PREVIEW') else '<head>',1).replace('<link rel="icon" href="data:,">',ALT+FAV)
+    h=head.replace('<html lang="he" dir="rtl">','<html lang="he" dir="rtl" data-build="v112">',1).replace('<head>',('<head>\n<!-- preview-build v10.12 -->\n<meta name="preview-build" content="v112">' if os.environ.get('PREVIEW') else '<head>'),1).replace('<link rel="icon" href="data:,">',ALT+FAV)
     h=re.sub(r'<title>.*?</title>',f'<title>{T[l]["title"]}</title>',h,count=1)
     h=re.sub(r'(<meta name="description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*"',lambda m:m.group(1)+T[l]['title']+'"',h,count=1)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
-    if l=='en': h=h.replace('<html lang="he" dir="rtl">','<html lang="en" dir="ltr">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
+    if l=='en': h=h.replace('<html lang="he" dir="rtl" data-build="v112">','<html lang="en" dir="ltr" data-build="v112">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
     assert 'data:,' not in h
     return h
 def fill(b):
@@ -87,25 +87,51 @@ work_en=anon(tr_js(workjs),ANON_EN)
 os.makedirs(os.path.join(PUB,'js'),exist_ok=True)
 open(os.path.join(PUB,'js','work-he.js'),'w').write(work_he); print('work-he',len(work_he))
 open(os.path.join(PUB,'js','work-en.js'),'w').write(work_en); print('work-en',len(work_en))
-out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js+open('parts_v9.js').read()+open('parts_v92.js').read()
+out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()
 assert 'אופס' not in out and 'logo-gears' not in out
 out=out.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1) if os.environ.get('PREVIEW') else out
 open(os.path.join(PUB,'index.html'),'w').write(out); print('he',len(out))
 jE=tr_js(js_he_raw)
-outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE+open('parts_v9.js').read()+open('parts_v92.js').read()
+outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()
 chk=outE.replace('content:"היום"','').replace(T['en']['lang_aria'],'').replace(f'>{T["en"]["lang_short"]}<','').replace(f'<span>{T["en"]["lang_long"]}</span>','').replace('<b>עב</b>','')
 left=sorted(set(re.findall(r'[^<>"\'`]{0,40}[\u0590-\u05FF]+[^<>"\'`]{0,40}',chk)))
 assert not left, left[:20]
 outE=outE.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1) if os.environ.get('PREVIEW') else outE
 open(os.path.join(PUB,'en.html'),'w').write(outE); print('en',len(outE))
-# ---- legal pages ----
+# ---- legal pages: one static, fully server-rendered document per URL (v10.3) ----
 LOGO=rep['LOGO_B64']
+LT={'he':dict(skip='דילוג לתוכן',back='חזרה לדף הבית',tag='השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.',copy='© שרוליק שוודרון · גרסת תצוגה מקדימה',accessibility='הצהרת נגישות',privacy='מדיניות פרטיות',terms='תנאי שימוש',info='מידע',site='שרוליק שוודרון',kicker='שרוליק שוודרון'),
+    'en':dict(skip='Skip to content',back='Back to home',tag='Your technology partner. Planning, development, rollout and support.',copy='© Srulik Shvadron · Preview version',accessibility='Accessibility statement',privacy='Privacy policy',terms='Terms of use',info='Information',site='Srulik Shvadron',kicker='Srulik Shvadron')}
 def doc(lang,key,d):
     secs=''.join(f'<section><h2>{t}</h2>'+''.join(f'<p>{p}</p>' for p in ps)+(('<ul>'+''.join(f'<li>{x}</li>' for x in bl)+'</ul>') if bl else '')+'</section>' for t,ps,bl in d['blocks'])
-    return f'<article class="doc" data-l="{lang}" data-k="{key}" hidden><div class="kicker">{"שרוליק שוודרון" if lang=="he" else "Srulik Shvadron"}</div><h1>{d["title"]}</h1><p class="intro">{d["intro"]}</p>{secs}<p class="upd">{d["updated"]}</p></article>'
-docs=''.join(doc(l,k,d) for l,ds in legal_content.DOCS.items() for k,d in ds.items())
-lt=open('parts_legal.html').read().replace('{{A11Y}}',body_v8.a11y_html(T['he'])).replace('{{A11YJS}}',open('parts_a11y.js').read()).replace('{{DOCS}}',docs).replace('{{LOGO_B64}}',LOGO).replace('{{BADGE_HE}}',badge_src.markup('he','dark','full',img_id='flogo')).replace('{{BADGE_EN_JSON}}',_json.dumps(badge_src.markup('en','dark','full',img_id='flogo'),ensure_ascii=False))
-hl=mkhead('he').replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
-lt=hl+css+'\n'+open('parts_legal.css').read()+'\n</style>\n'+lt
-assert '{{' not in lt and 'אופס' not in lt
-open(os.path.join(PUB,'legal.html'),'w').write(lt); print('legal',len(lt))
+    return f'<article class="doc" data-l="{lang}" data-k="{key}"><div class="kicker">{LT[lang]["kicker"]}</div><h1>{d["title"]}</h1><p class="intro">{d["intro"]}</p>{secs}<p class="upd">{d["updated"]}</p></article>'
+os.makedirs(os.path.join(PUB,'legal'),exist_ok=True)
+for old in ('legal.html',):
+    if os.path.exists(os.path.join(PUB,old)): os.remove(os.path.join(PUB,old))
+for lang in ('he','en'):
+    en=lang=='en'; L=LT[lang]; base='/en' if en else ''
+    for k,d in legal_content.DOCS[lang].items():
+        if en: lg=f'<a class="lang" id="lang" href="/{k}" hreflang="he" lang="he" aria-label="עב, גרסה בעברית">עב</a>'
+        else: lg=f'<a class="lang" id="lang" href="/en/{k}" hreflang="en" lang="en" aria-label="EN, English version">EN</a>'
+        nav=''.join(f'<a data-k="{x}" href="{base}/{x}"'+(' aria-current="page"' if x==k else '')+f'>{L[x]}</a>' for x in ('accessibility','privacy','terms'))
+        lt=open('parts_legal.html').read()
+        for ph,val in {'A11Y':body_v8.a11y_html(T[lang]),'A11YJS':open('parts_a11y.js').read(),'DOC':doc(lang,k,d),'LOGO_B64':LOGO,'BADGE':badge_src.markup(lang,'dark','full',img_id='flogo'),
+                       'SKIP':L['skip'],'BACK':L['back'],'HOME':base or '/','LANGLINK':lg,'TAG':L['tag'],'COPY':L['copy'],'INFO':L['info'],'NAV':nav}.items():
+            lt=lt.replace('{{'+ph+'}}',val)
+        hl=mkhead(lang)
+        hl=re.sub(r'<title>.*?</title>',lambda m:f'<title>{d["title"]} | {L["site"]}</title>',hl,count=1)
+        hl=hl.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
+        lt=hl+css+'\n'+open('parts_legal.css').read()+'\n</style>\n'+lt
+        assert '{{' not in lt and 'אופס' not in lt
+        assert f'<html lang="{lang}" dir="{"ltr" if en else "rtl"}" data-build="v112">' in lt and 'hidden>' not in lt.split('<main')[1].split('</main>')[0]
+        open(os.path.join(PUB,'legal',f'{lang}-{k}.html'),'w').write(lt); print('legal',lang,k,len(lt))
+
+# v10.5: conventional /apple-touch-icon.png from the approved 180px icon, as-is (no redraw)
+import shutil
+_icon_src=os.path.join(PUB,'apple-touch-icon-180.png')
+_icon_dst=os.path.join(PUB,'apple-touch-icon.png')
+shutil.copyfile(_icon_src,_icon_dst)
+print('apple-touch-icon.png',os.path.getsize(_icon_dst))
+# robots.txt from source
+open(os.path.join(PUB,'robots.txt'),'w').write(open('robots.txt').read())
+print('robots.txt')

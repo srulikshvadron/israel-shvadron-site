@@ -53,7 +53,7 @@ const VIEWS={
    <div>${[['משפחת כהן','נחל שורק',1],['משפחת לוינסון','רמות ב׳',1],['משפחת אדלר','חזון איש',0],['משפחת פרלמן','הרב מבקשי',0],['משפחת עזרא','נחל לכיש',0]].map((r,i)=>`<div class="ck ${r[2]?'done':''}" ${bi(i+1)} data-ck="${i}"><i>✓</i>${r[0]}<span class="ad">&nbsp;· ${r[1]}</span><small>נמסר 18:42</small></div>`).join('')}</div></div></div>`},
   up:(v,T)=>{ const C=2*Math.PI*45; T(()=>{const c=q(v,'[data-ck="2"]'); c.classList.add('done','just'); q(v,'.ring .fg').style.strokeDashoffset=C*(1-38/50); countTo(q(v,'[data-c]'),37,38,800)},0); }},
  spec:{sys:'אפיון מוצר', html:()=>`<div class="v-spec"><div class="vh" ${bi(0)}><b>מסמך אפיון</b><span class="vtag">טיוטה 1</span></div>
-   <div class="doc" ${bi(1)}><h4>אפליקציית הסעות לתלמוד תורה</h4>
+   <div class="doc" ${bi(1)}><div class="dh4">אפליקציית הסעות לתלמוד תורה</div>
    ${[['מטרה',['תיאום הסעות יומי בין הורים, נהגים והמוסד']],['משתמשים',['הורים · נהגים · מנהל המוסד']],['מסכים לגרסה 1',['מסלול ותחנות · נוכחות ילדים','התראה להורים כשההסעה יוצאת']]].map(s=>`<div class="sec2"><small>${s[0]}</small>${s[1].map(l=>`<div class="ln"><span>${l}</span></div>`).join('')}</div>`).join('')}</div></div>`,
   up:(v,T)=>{ qa(v,'.ln').forEach((l,i)=>T(()=>l.classList.add('on'),i*420)); }},
  wire:{sys:'סקיצה לפני קוד', html:()=>`<div class="v-wire"><div class="vh" ${bi(0)}><b>סקיצה · שיבוץ שיעורים</b><span class="vtag">גרסה א׳</span></div>
@@ -132,9 +132,11 @@ const root=document.documentElement;
 
 /* ---------- sections ---------- */
 document.querySelectorAll('.swipe').forEach(sw=>{
-  const dots=document.createElement('div'); dots.className='sdots'; dots.innerHTML=[...sw.children].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); sw.after(dots);
+  const reals=()=>[...sw.children].filter(el=>!el.hasAttribute('data-clone'));
+  const dots=document.createElement('div'); dots.className='sdots'; dots.innerHTML=reals().map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); sw.after(dots);
   let r2=0; sw.addEventListener('scroll',()=>{ if(r2) return; r2=requestAnimationFrame(()=>{ r2=0; const r=sw.getBoundingClientRect(),c=r.left+r.width/2;let bi=0,bd=1e9;
-    [...sw.children].forEach((el,i)=>{const q=el.getBoundingClientRect();const d=Math.abs(q.left+q.width/2-c);if(d<bd){bd=d;bi=i}});
+    reals().forEach((el,i)=>{const q=el.getBoundingClientRect();const d=Math.abs(q.left+q.width/2-c);if(d<bd){bd=d;bi=i}});
+    [...sw.children].forEach(el=>{ if(!el.hasAttribute('data-clone')) return; const q=el.getBoundingClientRect(); const d=Math.abs(q.left+q.width/2-c); if(d<bd){ bd=d; bi=el.getAttribute('data-clone')==='prev'?reals().length-1:0; } });
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===bi)); }); },{passive:true});
 });
 // reveal by vertical position only (works for cards inside horizontal swipers)
@@ -174,7 +176,7 @@ reveal();
 /* v9: hero is a static dashboard demo, the old chat loop is not started */
 
 /* ---------- v8: situations (tabs on desktop, swipe on mobile; fixed height, no vertical jump) ---------- */
-(()=>{ const box=$('sit'); if(!box) return; const tabs=[...box.querySelectorAll('[role=tab]')], cards=[...box.querySelectorAll('.sit-card')], track=$('sitTrack');
+(()=>{ const box=$('sit'); if(!box) return; const tabs=[...box.querySelectorAll('[role=tab]')], cards=[...box.querySelectorAll('.sit-card:not([data-clone])')], track=$('sitTrack');
   const tm=new Map(); let cur=0, inView=false, user=false, hover=false;
   const stop=c=>{ (tm.get(c)||[]).forEach(clearTimeout); tm.set(c,[]); };
   const run=(c,anim)=>{ stop(c); const V=VIEWS[c.dataset.v], v=c.querySelector('.view'); c.querySelector('.mt').textContent=V.sys; v.className='view'; v.innerHTML=V.html();
@@ -188,15 +190,25 @@ reveal();
   idle(rest);
   const desk=()=>!mq.matches;
   const activate=i=>{ cur=i; tabs.forEach((t,j)=>{ t.setAttribute('aria-selected',j===i); t.tabIndex=j===i?0:-1; }); cards.forEach((c,j)=>{ c.classList.toggle('on',j===i); if(j!==i) stop(c); }); if(inView) run(cards[i],true); };
-  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>{ user=true; activate(i); });
+  let loop=null;
+  const activateAndScroll=i=>{ activate(i); if(loop) loop.go(i,true,true); };
+  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>{ user=true; activateAndScroll(i); });
     t.addEventListener('keydown',e=>{ const rtl=document.dir==='rtl'; let n=null;
       if(e.key==='ArrowDown'||e.key===(rtl?'ArrowLeft':'ArrowRight')) n=(cur+1)%tabs.length;
       if(e.key==='ArrowUp'||e.key===(rtl?'ArrowRight':'ArrowLeft')) n=(cur-1+tabs.length)%tabs.length;
-      if(n!==null){ e.preventDefault(); user=true; activate(n); tabs[n].focus(); } }); });
-  let rq=0; track.addEventListener('scroll',()=>{ if(rq||desk()) return; rq=requestAnimationFrame(()=>{ rq=0; const r=track.getBoundingClientRect(), c=r.left+r.width/2; let bi=0,bd=1e9;
-    cards.forEach((el,i)=>{ const q=el.getBoundingClientRect(), d=Math.abs(q.left+q.width/2-c); if(d<bd){bd=d;bi=i} }); if(bi!==cur) activate(bi); }); },{passive:true});
+      if(n!==null){ e.preventDefault(); user=true; activateAndScroll(n); tabs[n].focus(); } }); });
+  if(typeof window.srulikLoopCarousel==='function' && track){
+    loop=window.srulikLoopCarousel({
+      viewport:track, track, slides:cards, mode:'scroll',
+      enabled:()=>mq.matches, mq, hoverRoot:box,
+      onChange:(i,u)=>{ if(i!==cur){ if(u) user=true; activate(i); } }
+    });
+  }else{
+    let rq=0; track.addEventListener('scroll',()=>{ if(rq||desk()) return; rq=requestAnimationFrame(()=>{ rq=0; const r=track.getBoundingClientRect(), c=r.left+r.width/2; let bi=0,bd=1e9;
+      cards.forEach((el,i)=>{ const q=el.getBoundingClientRect(), d=Math.abs(q.left+q.width/2-c); if(d<bd){bd=d;bi=i} }); if(bi!==cur) activate(bi); }); },{passive:true});
+  }
   box.addEventListener('pointerenter',()=>hover=true); box.addEventListener('pointerleave',()=>hover=false);
-  if(!reduce) setInterval(()=>{ if(desk()&&inView&&!user&&!hover&&!document.hidden) activate((cur+1)%cards.length); },7200);
+  if(!reduce) setInterval(()=>{ if(desk()&&inView&&!user&&!hover&&!document.hidden) activateAndScroll((cur+1)%cards.length); },7200);
   new IntersectionObserver(es=>{ inView=es[0].isIntersecting; if(inView) run(cards[cur],true); else cards.forEach(stop); },{threshold:.25}).observe(box);
 })();
 

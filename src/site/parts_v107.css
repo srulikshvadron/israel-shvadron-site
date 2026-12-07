@@ -1,0 +1,278 @@
+/* v10.7: contact modal, restore the in-page contact section, stack floats, logo → #about */
+
+/* ---- restore #contact after the v10.6 compact-fold rules ---- */
+#contact.sec{
+  padding-top:96px;
+  padding-bottom:96px;
+}
+#contact .sec-head{
+  margin-bottom:52px;
+  max-width:760px;
+}
+#contact .sec-head .kicker{margin-bottom:10px}
+#contact .sec-head h2{
+  font-size:clamp(32px,3.3vw,48px);
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+#contact .sec-head .lead{
+  margin-top:14px;
+  font-size:18px;
+  line-height:1.65;
+}
+#contact .cgrid{
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin:0;
+}
+#contact .ctrust{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin:34px 0 26px;
+  padding:0;
+}
+#contact .ctrust li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:20px;
+  margin:0;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+#contact .ctrust .ic{
+  flex:none;
+  width:42px;
+  height:42px;
+  border-radius:18px;
+  background:var(--warm-soft);
+  border:1px solid rgba(181,83,46,.2);
+  box-shadow:none;
+  color:var(--ink);
+  padding:0;
+}
+#contact .ctrust .ic svg{width:22px;height:22px}
+#contact .ctrust h3{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+#contact .ctrust p{margin-top:4px;color:var(--ink2);font-size:15px;line-height:1.6;display:block;font-weight:400;white-space:normal}
+
+#contact .ccard-wa{padding:26px}
+#contact .ccard-wa .cbtns{margin-top:20px;flex-wrap:wrap}
+#contact .btn-details{
+  margin-top:12px;
+  width:100%;
+  justify-content:center;
+}
+#contact .ccard-wa .btn-tel,
+#cmodal .btn-tel{
+  flex:0 0 auto;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+
+@media (max-width:900px){
+  #contact.sec{
+    padding-top:calc(var(--hdr) + 8px);
+    padding-bottom:68px;
+  }
+  #contact .sec-head{margin-bottom:28px}
+  #contact .ctrust{grid-template-columns:1fr;gap:12px;margin:24px 0 20px}
+  #contact .cgrid{grid-template-columns:1fr;gap:18px}
+  #contact .ccard-wa{padding:22px}
+}
+
+/* no-JS fallback form lives in #cform-wrap; hidden once the modal is wired */
+html.has-cmodal #cform-wrap{display:none!important}
+
+/* ---- contact modal ---- */
+#cmodal{
+  width:min(560px, calc(100vw - 48px));
+  max-height:calc(100vh - 48px);
+  margin:auto;
+  padding:20px 22px 18px;
+  border:0;
+  border-radius:24px;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 24px 64px -16px rgba(14,27,51,.45);
+  overflow:auto;
+}
+#cmodal::backdrop{
+  background:rgba(14,27,51,.55);
+}
+#cmodal-title{
+  font-size:clamp(22px,2.4vw,30px);
+  line-height:1.25;
+  letter-spacing:-.02em;
+  margin:0 0 14px;
+  padding-inline-end:44px;
+}
+#cmodal-close{
+  position:absolute;
+  top:10px;
+  inset-inline-end:10px;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--ink);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+}
+#cmodal-close:hover{background:rgba(14,27,51,.06)}
+#cmodal-close:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+#cmodal .cmodal-btns{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:8px 10px;
+  margin:0 0 16px;
+}
+#cmodal .cmodal-btns .btn{
+  flex:1 1 auto;
+  justify-content:center;
+  white-space:nowrap;
+}
+#cmodal .cmodal-btns .btn-tel{flex:0 0 auto}
+#cmodal .rv,
+#cmodal .form{
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+}
+#cmodal .form{
+  padding:0;
+  border:0;
+  box-shadow:none;
+  background:transparent;
+  border-radius:0;
+}
+#cmodal .field{margin-bottom:8px}
+#cmodal .field span{margin-bottom:4px;font-size:13.5px}
+#cmodal .field input,
+#cmodal .field textarea,
+#cform-wrap .field input,
+#cform-wrap .field textarea{
+  font-size:16px;
+  padding:9px 12px;
+  line-height:1.4;
+  border-radius:12px;
+}
+#cmodal .field textarea,
+#cform-wrap .field textarea{
+  resize:none;
+  min-height:72px;
+  height:72px;
+  max-height:72px;
+}
+#cmodal .form .hint{margin:0 0 8px;font-size:13.5px;line-height:1.35;font-weight:600}
+#cmodal .consent{margin:0 0 8px;column-gap:10px}
+#cmodal .consent-copy label{font-size:14px;line-height:1.35}
+#cmodal .consent-copy .hint{margin:2px 0 0;font-size:13px;font-weight:500}
+#cmodal .form .send{margin-top:0;width:100%;justify-content:center}
+#cmodal .ferr{margin:0 0 8px;padding:8px 12px}
+#cmodal .f-row,
+#cform-wrap .f-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 12px;
+  align-items:start;
+}
+#cmodal .f-row .field{margin-bottom:8px}
+
+@media (max-width:900px){
+  #cmodal{
+    width:100%;
+    max-width:100%;
+    max-height:100dvh;
+    margin:auto 0 0;
+    border-radius:20px 20px 0 0;
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  }
+  #cmodal-title{font-size:24px;margin-bottom:12px}
+  #cmodal .cmodal-btns{margin-bottom:10px;flex-wrap:nowrap}
+  #cmodal .cmodal-btns .btn{flex:1 1 auto;height:46px;padding:0 10px;font-size:15px}
+  #cmodal-title{margin-bottom:8px}
+  #cmodal .field{margin-bottom:6px}
+  #cmodal .f-row{gap:8px}
+  #cmodal .f-row .field{margin-bottom:6px}
+  #cmodal .f-row .field input{padding-inline:6px}
+  #cmodal .field textarea{min-height:64px;height:64px;max-height:64px}
+  #cmodal .form .hint{margin:0 0 6px;font-size:13px}
+  #cmodal .consent{margin:0 0 6px}
+}
+
+html.cmodal-open,
+html.cmodal-open body{overflow:hidden}
+html.cmodal-open .fab,
+html.cmodal-open .a11y{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+/* ---- stacked floats: same corner as the WhatsApp fab (physical right) ---- */
+:root{
+  --float-stack-gap:12px;
+  --a11y-size:var(--fab-size);
+}
+.a11y,
+.site-header .a11y,
+.hact .a11y{
+  left:auto!important;
+  right:calc(var(--float-gap,16px) + env(safe-area-inset-right,0px))!important;
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom,0px) + var(--fab-size,48px) + var(--float-stack-gap,12px))!important;
+}
+body.legal-page .a11y,
+body.legal-page .site-header .a11y{
+  /* no WhatsApp fab on legal pages; sit in the same corner, at the bottom */
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom,0px))!important;
+}
+.a11y-btn,
+.site-header .a11y-btn{
+  width:var(--fab-size,48px)!important;
+  height:var(--fab-size,48px)!important;
+}
+.a11y-panel,
+.site-header .a11y-panel{
+  inset:auto 0 calc(100% + 10px) auto!important;
+  left:auto!important;
+  right:0!important;
+  width:240px;
+  max-width:calc(100vw - 24px);
+}
+
+/* a11y no longer sits on the left, so drop the left float gutter */
+@media (max-width:900px){
+  #services .wrap,
+  #how .wrap,
+  #tech .wrap,
+  #about .wrap,
+  #faq .wrap,
+  #contact .wrap,
+  footer .wrap,
+  .legal-main .wrap{
+    padding-left:20px;
+    padding-right:max(20px, var(--fab-side));
+  }
+  .hero .copy{padding-left:0}
+}
+@media (min-width:901px){
+  #how .wrap,
+  #contact .wrap,
+  footer .wrap{
+    padding-left:40px;
+    padding-right:max(40px, var(--fab-side));
+  }
+}
+footer{
+  padding-bottom:calc(var(--float-gap,16px) + var(--fab-size,48px) + var(--float-stack-gap,12px) + var(--fab-size,48px) + 24px + env(safe-area-inset-bottom,0px))!important;
+}

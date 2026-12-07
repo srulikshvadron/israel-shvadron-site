@@ -1,0 +1,121 @@
+/* v10.11: contact and not-on-the-list block: proportion, equal buttons, solid cards. */
+
+/* ---- not-on-the-list block -------------------------------------------
+   Was a dashed, almost-empty frame with the button on the physical left
+   in RTL (flex space-between). Stack the button under the text at
+   inline-start, size it to the label, and use a normal solid card. */
+.notfound{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:16px;
+  text-align:start;
+  padding:22px 28px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--rc, 22px);
+  box-shadow:var(--shadow);
+}
+.notfound .btn,
+.notfound .btn-sm{
+  align-self:flex-start;
+  width:auto;
+  max-width:100%;
+  flex:none;
+  min-height:44px;
+  height:auto;
+  padding:0 20px;
+  box-shadow:none;
+}
+@media (max-width:900px){
+  .notfound{
+    padding:20px;
+    align-items:flex-start;
+  }
+}
+
+/* ---- first-call card: solid surface, same family as the others */
+#contact .ccard.quiet,
+.ccard.quiet{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--rc, 22px);
+  box-shadow:var(--shadow);
+}
+
+/* ---- WhatsApp + phone: equal 50/50, same height, no shadow difference.
+   Priority stays in the fill (warm WA vs outlined phone). */
+#contact .ccard-wa .cbtns,
+#cmodal .cmodal-btns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 10px;
+  align-items:stretch;
+  flex-wrap:unset;
+}
+#contact .ccard-wa .cbtns .btn,
+#cmodal .cmodal-btns .btn,
+#contact .ccard-wa .cbtns .btn-tel,
+#cmodal .cmodal-btns .btn-tel{
+  flex:none;
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  height:46px;
+  box-sizing:border-box;
+  justify-content:center;
+  align-items:center;
+  white-space:nowrap;
+  box-shadow:none !important;
+  padding:0 12px;
+  font-size:15px;
+  line-height:1.2;
+  gap:8px;
+}
+/* "Leave your details" stays full width under the pair */
+#contact .btn-details{
+  width:100%;
+  justify-content:center;
+  box-shadow:none;
+}
+
+/* If the English WA label cannot sit in half the card at 360, stack
+   rather than wrapping the text or shrinking it. */
+@media (max-width:380px){
+  #contact .ccard-wa .cbtns,
+  #cmodal .cmodal-btns{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ---- Send button: no heavy shadow bleeding into the privacy line */
+#cmodal .form .send,
+#cform .send,
+.form .send{
+  box-shadow:none;
+}
+#cmodal .fnote,
+#cform .fnote,
+.form .fnote{
+  margin-top:10px;
+}
+@media (max-width:900px){
+  #cmodal .fnote{margin-top:8px}
+}
+
+/* ---- Modal chrome: keep the top-end corner (and the close control)
+   inside the rounded frame instead of clipping it. */
+#cmodal{
+  position:relative;
+  overflow:auto;
+  padding-top:22px;
+  padding-inline-end:22px;
+}
+#cmodal-close{
+  top:14px;
+  inset-inline-end:14px;
+  z-index:2;
+  background:#fff;
+}
+#cmodal-close:hover{background:rgba(14,27,51,.06)}

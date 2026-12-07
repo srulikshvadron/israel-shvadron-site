@@ -1,0 +1,9 @@
+/* v10.5: optional marketing-consent checkbox on the contact form */
+.consent{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;margin:8px 0 14px}
+.consent input[type="checkbox"]{width:18px;height:18px;margin:3px 0 0;accent-color:var(--warm);cursor:pointer;flex:none}
+.consent input[type="checkbox"]:focus{outline:none}
+.consent input[type="checkbox"]:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+.consent-copy{min-width:0}
+.consent-copy label{display:block;cursor:pointer;font-size:15px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.consent-copy .hint{margin:6px 0 0}
+html.a11y-hc .consent input[type="checkbox"]{accent-color:currentColor}

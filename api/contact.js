@@ -45,14 +45,46 @@ function shell(title, inner, l) {
 }
 const row = (k, v) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e6eef5;font-weight:700;color:#0b1220;width:38%;vertical-align:top;">${esc(k)}</td><td style="padding:10px 0 10px 12px;border-bottom:1px solid #e6eef5;color:#1c2836;vertical-align:top;">${esc(v)}</td></tr>`;
 const button = (h, t) => `<a href="${esc(h)}" style="display:inline-block;margin-top:8px;background:#0ED1CD;color:#04261f;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;">${esc(t)}</a>`;
-function ownerMail({ name, email, phone, message }) {
+const CONSENT_VERSION = 'tips-v2';
+const CONSENT_LABEL_HE = 'אשמח לקבל משרוליק עדכונים וטיפים';
+const isYes = v => v === true || v === 1 || v === '1' || v === 'true' || v === 'on' || v === 'yes';
+function jerusalemISO(d = new Date()) {
+  const parts = {};
+  for (const p of new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    fractionalSecondDigits: 3, timeZoneName: 'longOffset',
+  }).formatToParts(d)) parts[p.type] = p.value;
+  let off = String(parts.timeZoneName || 'GMT+02:00').replace(/^GMT/i, '').replace('UTC', '');
+  if (/^[+-]\d$/.test(off)) off = off[0] + '0' + off.slice(1) + ':00';
+  else if (/^[+-]\d{2}$/.test(off)) off += ':00';
+  else if (/^[+-]\d{2}:\d{2}$/.test(off)) {}
+  else if (/^[+-]\d{4}$/.test(off)) off = off.slice(0, 3) + ':' + off.slice(3);
+  else off = '+02:00';
+  const ms = (parts.fractionalSecond || '000').padEnd(3, '0').slice(0, 3);
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}.${ms}${off}`;
+}
+function contactRedirect(res) {
+  const raw = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || '').trim();
+  let location = '/#contact';
+  try { if (raw) location = new URL('/#contact', new URL(raw).origin).href; } catch (e) {}
+  res.statusCode = 308;
+  res.setHeader('Location', location);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end();
+}
+function ownerMail({ name, email, phone, message, marketingConsent, consentAt }) {
   const m = MAIL.owner, n = oneLine(name), e = oneLine(email), p = oneLine(phone) || '—', d = phone.replace(/\D/g, '');
   const call = d ? `tel:${d.startsWith('972') ? '+' + d : d.startsWith('0') ? '+972' + d.slice(1) : '+' + d}` : '';
   const reply = e ? `mailto:${e}?subject=${encodeURIComponent(`${m.reply} — ${n}`)}` : call;
-  const html = shell(m.title, `<p style="margin:0 0 16px;">${esc(m.intro)}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="border-collapse:collapse;">${row('שם', n)}${row('טלפון או וואטסאפ', p)}${row('אימייל', e || '—')}</table>
+  const tipsYes = !!marketingConsent;
+  const tipsLine = tipsYes
+    ? `כן. מועד ההסכמה: ${consentAt}. גרסת הנוסח: ${CONSENT_VERSION} — ${CONSENT_LABEL_HE}`
+    : 'לא';
+  const html = shell(m.title, `<p style="margin:0 0 16px;">${esc(m.intro)}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="border-collapse:collapse;">${row('שם', n)}${row('טלפון או וואטסאפ', p)}${row('אימייל', e || '—')}${row('ביקש עדכונים וטיפים', tipsLine)}</table>
 <p style="margin:18px 0 8px;font-weight:700;">הודעה</p><div style="white-space:pre-wrap;background:#f4f8fb;border:1px solid #e1ebf3;border-radius:12px;padding:14px;">${esc(message)}</div>
 ${reply ? `<p style="margin:20px 0 0;">${button(reply, m.reply)}</p>` : ''}<p style="margin:16px 0 0;font-size:13px;color:#5d7084;">${esc(m.site)}: ${esc(siteUrl())}</p>`, 'he');
-  const text = [`שרוליק — ${m.title}`, '', `שם: ${n}`, `טלפון או וואטסאפ: ${p}`, `אימייל: ${e || '—'}`, '', 'הודעה:', message, '', reply ? `מענה: ${reply}` : '', `האתר: ${siteUrl()}`].join('\n');
+  const text = [`שרוליק — ${m.title}`, '', `שם: ${n}`, `טלפון או וואטסאפ: ${p}`, `אימייל: ${e || '—'}`, `ביקש עדכונים וטיפים: ${tipsLine}`, '', 'הודעה:', message, '', reply ? `מענה: ${reply}` : '', `האתר: ${siteUrl()}`].join('\n');
   return { subject: `${m.subject} — ${n}`, html, text };
 }
 function visitorMail({ name, l }) {
@@ -73,6 +105,7 @@ async function readBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null');
 }
 module.exports = async (req, res) => {
+  if (req.method === 'GET' || req.method === 'HEAD') return contactRedirect(res);
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' }, { Allow: 'POST' });
   try {
     if (Number(req.headers['content-length'] || 0) > MAX_BODY) return json(res, 413, { error: API.he.tooLong });
@@ -90,7 +123,9 @@ module.exports = async (req, res) => {
     const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim().slice(0, 80);
     if (!allowSubmission(ip, email || phone)) return json(res, 429, { error: t.rate }, { 'Retry-After': '600' });
     if (!apiKey || !to) return json(res, 500, { error: t.send });
-    const om = ownerMail({ name, email, phone, message });
+    const marketingConsent = isYes(body.marketingConsent);
+    const consentAt = marketingConsent ? jerusalemISO() : '';
+    const om = ownerMail({ name, email, phone, message, marketingConsent, consentAt });
     const ok = await resendSend(apiKey, { from, to: [to], ...(email ? { reply_to: email } : {}), subject: om.subject, html: om.html, text: om.text });
     if (!ok) return json(res, 502, { error: t.send });
     let confirmationSent = false;

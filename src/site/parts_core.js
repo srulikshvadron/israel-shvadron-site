@@ -4,12 +4,20 @@ const mq = matchMedia('(max-width: 900px)');
 const $=id=>document.getElementById(id);
 /* ---------- v8: contact form, same flow as the live site (POST /api/contact) ---------- */
 (()=>{ const f=$('cform'); if(!f) return; const err=$('ferr'), btn=$('fsend');
-  const show=m=>{ err.textContent=m; err.hidden=!m; };
+  const fld={name:$('c-name'),phone:$('c-phone'),email:$('c-email'),message:$('c-msg')};
+  const clear=()=>{ Object.values(fld).forEach(x=>{ x.removeAttribute('aria-invalid'); const d=(x.getAttribute('aria-describedby')||'').split(' ').filter(i=>i&&i!=='ferr').join(' '); if(d) x.setAttribute('aria-describedby',d); else x.removeAttribute('aria-describedby'); }); };
+  const show=(m,bad)=>{ clear(); err.textContent=m; err.hidden=!m;
+    if(m&&bad&&bad.length){ bad.forEach(x=>{ x.setAttribute('aria-invalid','true'); x.setAttribute('aria-describedby',((x.getAttribute('aria-describedby')||'')+' ferr').trim()); }); bad[0].focus(); } };
+  const fix=x=>{ if(x.getAttribute('aria-invalid')!=='true') return; const ph=fld.phone,em=fld.email; const both=(x===ph||x===em)&&ph.getAttribute('aria-invalid')==='true'&&em.getAttribute('aria-invalid')==='true';
+    const un=[x]; if(both) un.push(x===ph?em:ph);
+    un.forEach(y=>{ y.removeAttribute('aria-invalid'); const d=(y.getAttribute('aria-describedby')||'').split(' ').filter(i=>i&&i!=='ferr').join(' '); if(d) y.setAttribute('aria-describedby',d); else y.removeAttribute('aria-describedby'); });
+    if(!Object.values(fld).some(y=>y.getAttribute('aria-invalid')==='true')){ err.textContent=''; err.hidden=true; } };
+  Object.values(fld).forEach(x=>x.addEventListener('input',()=>{ if(x===fld.phone||x===fld.email){ if(String(x.value).trim()) fix(x); } else if(String(x.value).trim().length>=(x===fld.message?5:1)) fix(x); }));
   f.addEventListener('submit',async e=>{ e.preventDefault(); show('');
-    const d=Object.fromEntries(new FormData(f)); d.locale=I18N.lang;
-    if(!String(d.name||'').trim()) return show(I18N.ename);
-    if(!String(d.phone||'').trim()&&!String(d.email||'').trim()) return show(I18N.econtact);
-    if(String(d.message||'').trim().length<5) return show(I18N.emsg);
+    const d=Object.fromEntries(new FormData(f)); d.locale=I18N.lang; d.marketingConsent=d.marketingConsent==='true'||d.marketingConsent==='on';
+    if(!String(d.name||'').trim()) return show(I18N.ename,[fld.name]);
+    if(!String(d.phone||'').trim()&&!String(d.email||'').trim()) return show(I18N.econtact,[fld.phone,fld.email]);
+    if(String(d.message||'').trim().length<5) return show(I18N.emsg,[fld.message]);
     btn.disabled=true; btn.textContent=I18N.sending; f.setAttribute('aria-busy','true');
     try{ const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
       const j=await r.json().catch(()=>null);
@@ -42,7 +50,14 @@ const $=id=>document.getElementById(id);
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(pr)) }catch(e){} };
   const open=v=>{ pnl.hidden=!v; btn.setAttribute('aria-expanded',v); if(v) pnl.querySelector('button').focus(); };
   btn.addEventListener('click',()=>open(pnl.hidden));
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pnl.hidden){ open(false); btn.focus(); } });
+  const foc=()=>[...pnl.querySelectorAll('button,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);
+  document.addEventListener('keydown',e=>{ if(pnl.hidden) return;
+    if(e.key==='Escape'){ open(false); btn.focus(); return; }
+    if(e.key==='Tab'){ const f=foc(); if(!f.length) return; const first=f[0], last=f[f.length-1], a=document.activeElement;
+      if(!pnl.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+      else if(e.shiftKey&&a===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&a===last){ e.preventDefault(); first.focus(); } } });
+  document.addEventListener('focusin',e=>{ if(!pnl.hidden&&!pnl.contains(e.target)&&!btn.contains(e.target)){ const f=foc(); if(f.length) f[0].focus(); } });
   document.addEventListener('pointerdown',e=>{ if(!pnl.hidden && !pnl.contains(e.target) && !btn.contains(e.target)) open(false); });
   pnl.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a, wasStill=!!pr.st;
     if(a==='reset'){ pr={}; ['lg','hc','st','ul'].forEach(k=>root.classList.remove('a11y-'+k)); }

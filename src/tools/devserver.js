@@ -8,7 +8,7 @@ const T={'.html':'text/html; charset=utf-8','.png':'image/png','.ico':'image/x-i
 http.createServer((req,res)=>{ const u=new URL(req.url,'http://x'); let p=u.pathname;
   if(p==='/__sent'){ res.setHeader('Content-Type','application/json'); return res.end(JSON.stringify(sent)); }
   if(p==='/api/contact') return api(req,res);
-  if(p==='/') p='/index.html'; else if(p==='/en') p='/en.html'; else if(/^\/(en\/)?(accessibility|privacy|terms)$/.test(p)) p='/legal.html';
+  if(p==='/') p='/index.html'; else if(p==='/en') p='/en.html'; else if(/^\/(en\/)?(accessibility|privacy|terms)$/.test(p)){ const m=p.match(/^\/(en\/)?(.*)$/); p='/legal/'+(m[1]?'en':'he')+'-'+m[2]+'.html'; }
   const ROOTP=path.join(__dirname,'..','..','public'); const f=path.join(ROOTP,p); if(!f.startsWith(ROOTP)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ res.statusCode=404; return res.end('404'); }
   res.setHeader('Content-Type',T[path.extname(f)]||'application/octet-stream'); fs.createReadStream(f).pipe(res);
 }).listen(+process.env.PORT||8790,'127.0.0.1');
