@@ -1,0 +1,33 @@
+/* v10.12: body pin for the contact modal (do not overflow:hidden the root —
+   that resets scrollY on mobile Chrome). Loop clones for the two carousels. */
+
+html.cmodal-open{
+  /* Override v10.7 overflow:hidden on the root, which resets scrollY. */
+  overflow:visible;
+  overscroll-behavior:none;
+}
+html.cmodal-open body{
+  position:fixed;
+  left:0;
+  right:0;
+  width:100%;
+  overflow:hidden;
+}
+
+/* Hero track width is set in JS from the slide count (reals + 2 clones). */
+.dash-track.is-loop{
+  width:var(--loop-w,300%);
+}
+.dash-track.is-loop .dwin{
+  flex:0 0 var(--loop-slide,33.333%);
+  width:var(--loop-slide,33.333%);
+  max-width:var(--loop-slide,33.333%);
+}
+
+/* Clones are only for the mobile swipe; hide them in the desktop sit grid. */
+@media (min-width:901px){
+  .sit-card[data-clone]{
+    display:none !important;
+  }
+}
+

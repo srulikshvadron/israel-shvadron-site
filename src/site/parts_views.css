@@ -129,7 +129,7 @@ h2 .g{background-image:linear-gradient(100deg,#fff,var(--acc) 30%,hsl(calc(var(-
 .v-dist .ck.just small{opacity:1}
 /* spec doc */
 .v-spec .doc{background:#f4f1ea0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:224px}
-.v-spec .doc h4{font-size:15px;margin-bottom:10px}
+.v-spec .doc h4,.v-spec .doc .dh4{font-size:15px;margin-bottom:10px}
 .v-spec .sec2{margin-bottom:9px}
 .v-spec .sec2 small{display:block;font-size:11px;color:var(--acc);font-family:var(--mono);margin-bottom:3px}
 .v-spec .ln{position:relative;font-size:13px;color:var(--ink2);height:20px;white-space:nowrap;overflow:hidden}

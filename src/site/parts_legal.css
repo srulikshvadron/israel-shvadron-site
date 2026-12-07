@@ -17,3 +17,4 @@ footer nav.legal a[aria-current="page"]{color:var(--ink)}
 html.a11y-lg .doc p,html.a11y-lg .doc li{font-size:19.5px}
 
 .legal-page .site-header .lang{display:inline-grid!important}
+.doc p a{text-decoration:underline;text-underline-offset:3px}

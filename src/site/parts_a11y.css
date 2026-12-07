@@ -32,3 +32,7 @@ html.a11y-st .rv,html.a11y-st .svc li,html.a11y-st .sec-head h2,html.a11y-st .ab
 html.a11y-ul a:not(.btn):not(.fab):not(.brand){text-decoration:underline!important;text-underline-offset:3px}
 html.a11y-ul a:is(.btn){outline:2px dashed rgba(255,255,255,.7);outline-offset:3px}
 :root{--ink3:#838da3}
+
+/* v10.3: visually-hidden "opens in a new window" text; fab landmark wrapper has no box */
+.nw{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.fab-lm{display:contents}

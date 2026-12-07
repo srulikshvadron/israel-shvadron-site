@@ -1,12 +1,19 @@
 import os, sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','badge'))
 from badge_src import markup as badge_markup, CSS as BADGE_CSS
 from copy_v8 import T, SIT, wa, PHONE, TEL
+FABLM={'he':'יצירת קשר','en':'Contact'}
+NW={'he':'(נפתח בחלון חדש)','en':'(opens in a new window)'}
+def nw(l): return f'<span class="nw">{NW[l]}</span>'
+TEL_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.8h2.7l1.1 2.8-1.8 1.1a12.4 12.4 0 0 0 5.7 5.7l1.1-1.8 2.8 1.1v2.7c0 .8-.6 1.5-1.4 1.6A16.2 16.2 0 0 1 5 5.2C5.1 4.4 5.8 3.8 6.6 3.8z"/></svg>'
+def tel_btn(t, extra=''):
+    cls='btn btn-ghost btn-tel' + ((' '+extra) if extra else '')
+    return f'<a class="{cls}" href="tel:{TEL}" aria-label="{t["tel_aria"]}">{TEL_ICON}{t["tel_cta"]}</a>'
 import copy_v9  # merges the v9 copy into T
 A11Y_ICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg>'
 def a11y_html(t):
     a=t['a11y']
     return f'''<div class="a11y" id="a11y">
-  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="{a[0]}" hidden>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-label="{a[0]}" hidden>
     <b>{a[1]}</b>
     <button type="button" data-a="lg" aria-pressed="false">{a[2]}</button>
     <button type="button" data-a="hc" aria-pressed="false">{a[3]}</button>
@@ -17,26 +24,28 @@ def a11y_html(t):
   </div>
   <button class="a11y-btn" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-haspopup="dialog" aria-label="{a[0]}">{A11Y_ICON}</button>
 </div>'''
-def header(t,l,home='#top',navbase=''):
+def header(t,l,home='#about',navbase=''):
     links=''.join(f'<a href="{navbase}{h}">{x}</a>' for h,x in t['nav'])
     W=wa(l)
     return f'''<a class="skip" href="#main">{t['skip']}</a>
+{a11y_html(t)}
+<aside class="fab-lm" aria-label="{FABLM[l]}"><a class="fab" id="fab" href="{W}" target="_blank" rel="noopener" aria-label="{t['fab']} {NW[l]}">{{{{WA}}}}</a></aside>
 <header class="site-header" id="top"><div class="hb"></div>
   <div class="wrap hin">
     <div class="logo-slot"><a class="brand logo-scale" href="{home}" aria-label="{t['brand_aria']}"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{{{LOGO_B64}}}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
     <nav class="links" aria-label="{t['nav_label']}">{links}</nav>
     <div class="hact">
       <a class="lang" href="{t['lang_href']}" hreflang="{t['lang_code']}" lang="{t['lang_code']}" aria-label="{t['lang_aria']}">{t['lang_short']}</a>
-      <a class="nav-cta" href="{W}" target="_blank" rel="noopener"><span class="d" aria-hidden="true"></span>{t['nav_cta']}</a>
+      <a class="nav-cta" href="{W}" target="_blank" rel="noopener"><span class="d" aria-hidden="true"></span>{t['nav_cta']}{nw(l)}</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="{t['menu_open']}" data-open="{t['menu_open']}" data-close="{t['menu_close']}"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <div class="mmenu" id="mmenu" hidden>
-  <nav aria-label="{t['menu_title']}">{''.join(f'<a href="{navbase}{h}">{x}</a>' for h,x in t['nav'])}</nav>
+  <nav aria-label="{t['menu_title']}">{''.join(f'<a href="{navbase}{h}">{x}</a>' for h,x in t['nav'])}<a href="#contact" class="js-open-contact">{FABLM[l]}</a></nav>
   <div class="mm-act">
-    <a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['nav_cta']}</a>
-    <a class="btn btn-ghost" href="tel:{TEL}">{t['menu_call']} · <span dir="ltr">{PHONE}</span></a>
+    <a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['nav_cta']}{nw(l)}</a>
+    {tel_btn(t)}
   </div>
   <a class="mm-lang" href="{t['lang_href']}" hreflang="{t['lang_code']}" lang="{t['lang_code']}"><span>{t['lang_long']}</span><b>{t['lang_short']}</b></a>
 </div>'''
@@ -69,12 +78,12 @@ def dash_win(d,i):
   <div class="dbody">
     <aside class="dside">{nav}</aside>
     <div class="dmain">
-      <div class="dhead"><h4>{d['h']}</h4><span class="dbtn">+ {d['new']}</span></div>
+      <div class="dhead"><div class="dh4">{d['h']}</div><span class="dbtn">+ {d['new']}</span></div>
       <div class="dkpis">{kpi}</div>
       <div class="dtable"><div class="dr dth"><span>{c[0]}</span><span>{c[1]}</span><span>{c[2]}</span><span>{c[3]}</span></div>{rows}</div>
       <div class="dpanels">
-        <div class="dp"><h5>{d['stock']}</h5>{items}</div>
-        <div class="dp dfeed"><h5>{d['feed']}</h5><ul>{feed}</ul></div>
+        <div class="dp"><div class="dh5">{d['stock']}</div>{items}</div>
+        <div class="dp dfeed"><div class="dh5">{d['feed']}</div><ul>{feed}</ul></div>
       </div>
     </div>
   </div>
@@ -104,6 +113,8 @@ def body(l):
       <p class="chg">{ch}</p>
     </div>''' for i,(k,v,h,tg,tt,ch) in enumerate(S))
     pr=t['pr']; st=t['steps']; ct=t['ctrust']
+    leave_cta='השארת פרטים' if l=='he' else 'Leave your details'
+    close_aria='סגירה' if l=='he' else 'Close'
     return f'''</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></svg>
@@ -119,8 +130,7 @@ def body(l):
       <h1><span class="l1"><span class="g">{t['h1m']}</span> {t['h1r']}</span></h1>
       <p class="sub">{t['sub']}</p>
       <div class="cta-row">
-        <a class="btn btn-wa magnetic" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['cta1']}</a>
-        <a class="btn btn-ghost magnetic" href="#services">{t['cta2']} <span class="arr">{arr}</span></a>
+        <a class="btn btn-wa magnetic" href="#contact">{t['cta1']}</a>
       </div>
       <div class="trust">{''.join(f'<span>{x}</span>' for x in t['trust'])}</div>
     </div>
@@ -193,27 +203,36 @@ def body(l):
     <li class="rv d2"><span class="ic" style="--h:262">{{{{I_EYE}}}}</span><div><h3>{ct[2][0]}</h3><p>{ct[2][1]}</p></div></li>
   </ul>
   <div class="cgrid">
-    <div class="ccol rv">
-      <div class="card ccard">
-        <h3>{t['wa_t']}</h3><p>{t['wa_p']}</p>
-        <div class="cbtns"><a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['wa_cta']}</a><a class="btn btn-ghost" href="tel:{TEL}">{t['call_cta']}</a></div>
-        <p class="pline">{t['phone_line']} <a href="tel:{TEL}" dir="ltr">{PHONE}</a></p>
-      </div>
-      <div class="card ccard quiet">
-        <h3>{t['brief_t']}</h3>
-        <ul class="brief">{''.join(f'<li>{x}</li>' for x in t['brief'])}</ul>
-        <h3 class="after">{t['after_t']}</h3><p>{t['after']}</p>
-      </div>
+    <div class="card ccard ccard-wa rv">
+      <h3>{t['wa_t']}</h3><p>{t['wa_p']}</p>
+      <div class="cbtns"><a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['wa_cta']}{nw(l)}</a>{tel_btn(t)}</div>
+      <a class="btn btn-ghost btn-details js-open-contact" href="#cform">{leave_cta}</a>
     </div>
+    <div class="card ccard quiet rv">
+      <h3>{t['brief_t']}</h3>
+      <ul class="brief">{''.join(f'<li>{x}</li>' for x in t['brief'])}</ul>
+      <h3 class="after">{t['after_t']}</h3><p>{t['after']}</p>
+    </div>
+  </div>
+  <div id="cform-wrap">
     <form class="card form rv d1" id="cform" novalidate>
       <div class="fbody" id="fbody">
         <div class="hp" aria-hidden="true"><label for="c-company">{t['f_hp']}</label><input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="field" for="c-name"><span>{t['f_name']}</span><input id="c-name" name="name" type="text" autocomplete="name" placeholder="{t['f_name_ph']}" required></label>
         <p class="hint" id="c-hint">{t['f_hint']}</p>
-        <label class="field" for="c-phone"><span>{t['f_phone']}</span><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{t['f_phone_ph']}" aria-describedby="c-hint" dir="ltr"></label>
-        <label class="field" for="c-email"><span>{t['f_email']}</span><input id="c-email" name="email" type="email" autocomplete="email" placeholder="{t['f_email_ph']}" aria-describedby="c-hint" dir="ltr"></label>
-        <label class="field" for="c-msg"><span>{t['f_msg']}</span><textarea id="c-msg" name="message" rows="6" placeholder="{t['f_msg_ph']}" required></textarea></label>
+        <div class="f-row">
+          <label class="field" for="c-phone"><span>{t['f_phone']}</span><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{t['f_phone_ph']}" aria-describedby="c-hint" dir="ltr"></label>
+          <label class="field" for="c-email"><span>{t['f_email']}</span><input id="c-email" name="email" type="email" autocomplete="email" placeholder="{t['f_email_ph']}" aria-describedby="c-hint" dir="ltr"></label>
+        </div>
+        <label class="field" for="c-msg"><span>{t['f_msg']}</span><textarea id="c-msg" name="message" rows="3" placeholder="{t['f_msg_ph']}" required></textarea></label>
         <p class="ferr" id="ferr" role="alert" hidden></p>
+        <div class="consent">
+          <input id="c-tips" name="marketingConsent" type="checkbox" value="true" aria-describedby="c-tips-hint">
+          <div class="consent-copy">
+            <label for="c-tips">{t['f_tips']}</label>
+            <p class="hint" id="c-tips-hint">{t['f_tips_hint']}</p>
+          </div>
+        </div>
         <button class="btn btn-wa send" id="fsend" type="submit">{t['f_submit']}</button>
         {f'<p class="fnote">{t["f_note"]}</p>' if t['f_note'] else ''}
       </div>
@@ -222,10 +241,14 @@ def body(l):
   </div>
 </div></section>
 </main>
+<dialog id="cmodal" class="cmodal" aria-labelledby="cmodal-title" aria-modal="true">
+  <button type="button" class="cmodal-close" id="cmodal-close" aria-label="{close_aria}"><span aria-hidden="true">✕</span></button>
+  <h2 id="cmodal-title">{t['ch']}</h2>
+  <div class="cbtns cmodal-btns"><a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['wa_cta']}{nw(l)}</a>{tel_btn(t)}</div>
+  <div id="cmodal-form-slot"></div>
+</dialog>
+
 
 {footer(t)}
-
-{a11y_html(t)}
-<a class="fab" id="fab" href="{W}" target="_blank" rel="noopener" aria-label="{t['fab']}">{{{{WA}}}}</a>
-<script>const I18N={{lang:'{l}',sending:{t['f_sending']!r},submit:{t['f_submit']!r},ok:{t['ok']!r},okc:{t['ok_conf']!r},err:{t['err']!r},econtact:{t['err_contact']!r},ename:{t['err_name']!r},emsg:{t['err_msg']!r}}};</script>
+<script>const I18N={{lang:'{l}',sending:{t['f_sending']!r},submit:{t['f_submit']!r},ok:{t['ok']!r},okc:{t['ok_conf']!r},err:{t['err']!r},econtact:{t['err_contact']!r},ename:{t['err_name']!r},emsg:{t['err_msg']!r},dside:{('תפריט ההדגמה' if l=='he' else 'Demo menu')!r},sit:{t['tabs_label']!r}}};</script>
 '''

@@ -1,45 +1,29 @@
 </head>
 <body class="legal-page">
-<a class="skip" href="#main" data-t="skip">דילוג לתוכן</a>
+<a class="skip" href="#main">{{SKIP}}</a>
+{{A11Y}}
 <div class="bg"><div class="grid"></div><div class="aurora"></div><div class="noise"></div></div>
 <header class="site-header" id="top" style="--hp:0"><div class="hb"></div>
   <div class="wrap hin">
-    <div class="logo-slot"><a class="brand logo-scale" id="home" href="/" aria-label="Srulik"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{LOGO_B64}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
+    <div class="logo-slot"><a class="brand logo-scale" id="home" href="{{HOME}}" aria-label="Srulik"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{LOGO_B64}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
     <div class="hact">
-      <a class="back" id="back" href="/" data-t="back">חזרה לדף הבית</a>
-      <a class="lang" id="lang" href="/en/accessibility" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+      <a class="back" id="back" href="{{HOME}}">{{BACK}}</a>
+      {{LANGLINK}}
     </div>
   </div>
 </header>
 <main id="main" tabindex="-1" class="legal-main"><div class="wrap">
-{{DOCS}}
+{{DOC}}
 </div></main>
 <footer><div class="wrap">
-  <span class="ftag" data-t="tag">השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.</span>
-  <span data-t="copy">© שרוליק שוודרון</span>
-  <nav class="legal" id="legalnav" aria-label="מידע"><a data-k="accessibility" href="/accessibility">הצהרת נגישות</a><a data-k="privacy" href="/privacy">מדיניות פרטיות</a><a data-k="terms" href="/terms">תנאי שימוש</a></nav>
-  <div class="fbadge" id="fbadge">{{BADGE_HE}}</div>
+  <span class="ftag">{{TAG}}</span>
+  <span>{{COPY}}</span>
+  <nav class="legal" id="legalnav" aria-label="{{INFO}}">{{NAV}}</nav>
+  <div class="fbadge" id="fbadge">{{BADGE}}</div>
 </div></footer>
-{{A11Y}}
 <script>
 const $=id=>document.getElementById(id);
-(()=>{ const P=location.pathname.replace(/\/+$/,''), qs=new URLSearchParams(location.search);
-  const en=P.startsWith('/en')||qs.get('l')==='en', L=en?'en':'he';
-  let k=(P.split('/').pop()||'').replace(/\.html$/,''); if(!['accessibility','privacy','terms'].includes(k)) k=qs.get('p')||'accessibility';
-  const T={he:{skip:'דילוג לתוכן',back:'חזרה לדף הבית',tag:'השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.',copy:'© שרוליק שוודרון',accessibility:'הצהרת נגישות',privacy:'מדיניות פרטיות',terms:'תנאי שימוש',info:'מידע',site:'שרוליק שוודרון'},
-           en:{skip:'Skip to content',back:'Back to home',tag:'Your technology partner. Planning, development, rollout and support.',copy:'© Srulik Shvadron',accessibility:'Accessibility statement',privacy:'Privacy policy',terms:'Terms of use',info:'Information',site:'Srulik Shvadron'}}[L];
-  const A11={he:['אפשרויות נגישות','נגישות','הגדלת טקסט','ניגודיות גבוהה','עצירת אנימציות','הדגשת קישורים','איפוס הגדרות','הצהרת נגישות'],en:['Accessibility options','Accessibility','Larger text','High contrast','Stop animations','Highlight links','Reset settings','Accessibility statement']}[L];
-  const r=document.documentElement; r.lang=L; r.dir=en?'ltr':'rtl';
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
-  const base=en?'/en':''; $('home').href=base||'/'; $('back').href=base||'/';
-  const lg=$('lang'); if(en){ lg.textContent='עב'; lg.lang='he'; lg.hreflang='he'; lg.href='/'+k; lg.setAttribute('aria-label','עב, גרסה בעברית'); } else { lg.href='/en/'+k; }
-  $('legalnav').setAttribute('aria-label',T.info); $('legalnav').querySelectorAll('a').forEach(a=>{ a.textContent=T[a.dataset.k]; a.href=base+'/'+a.dataset.k; if(a.dataset.k===k) a.setAttribute('aria-current','page'); });
-  const btn=$('a11yBtn'), pn=$('a11yPanel'); btn.setAttribute('aria-label',A11[0]); pn.setAttribute('aria-label',A11[0]); pn.querySelector('b').textContent=A11[1];
-  ['lg','hc','st','ul','reset'].forEach((a,i)=>pn.querySelector(`[data-a="${a}"]`).textContent=A11[i+2]); const sa=pn.querySelector('a'); sa.textContent=A11[7]; sa.href=base+'/accessibility';
-  const d=document.querySelector(`.doc[data-l="${L}"][data-k="${k}"]`); d.hidden=false; document.title=d.querySelector('h1').textContent+' | '+T.site;
-  if(en) $('fbadge').innerHTML={{BADGE_EN_JSON}};
-  if($('flogo')) $('flogo').src=$('hlogo').src;
-})();
+if($('flogo')) $('flogo').src=$('hlogo').src;
 {{A11YJS}}</script>
 </body>
 </html>

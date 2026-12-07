@@ -1,0 +1,102 @@
+/* v10.8: restore the v10.6 WhatsApp fab (size, shape, side), stack it ABOVE
+   the accessibility button in the same physical-right corner, tighten the
+   modal form notice, and style the phone button as a text+icon control. */
+
+:root{
+  --float-stack-gap:12px;
+  /* keep the v10.6 a11y size (44px); do not stretch it to the fab size */
+  --a11y-size:44px;
+}
+
+/* WhatsApp: same 48px circle, physical right, 16px + safe-area, as in v10.6.
+   Only the bottom offset changes, so it sits 12px above the a11y button. */
+.fab{
+  position:fixed !important;
+  z-index:30;
+  top:auto !important;
+  width:var(--fab-size,48px) !important;
+  height:var(--fab-size,48px) !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  left:auto !important;
+  right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px) + var(--a11y-size,44px) + var(--float-stack-gap,12px)) !important;
+}
+.fab svg{width:22px !important;height:22px !important}
+
+/* Accessibility sits in the same corner, under the WhatsApp fab. */
+.a11y,
+.site-header .a11y,
+.hact .a11y{
+  left:auto !important;
+  right:calc(var(--float-gap,16px) + env(safe-area-inset-right,0px)) !important;
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom,0px)) !important;
+}
+body.legal-page .a11y,
+body.legal-page .site-header .a11y{
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom,0px)) !important;
+}
+.a11y-btn,
+.site-header .a11y-btn{
+  width:var(--a11y-size,44px) !important;
+  height:var(--a11y-size,44px) !important;
+}
+
+/* Panel opens upward, above the WhatsApp fab, and grows left from the right edge
+   so it stays on a 390px screen. On legal pages there is no fab above it. */
+.a11y-panel,
+.site-header .a11y-panel{
+  position:absolute !important;
+  inset:auto 0 calc(100% + 10px + var(--fab-size,48px) + var(--float-stack-gap,12px)) auto !important;
+  left:auto !important;
+  right:0 !important;
+  width:240px;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - var(--float-gap,16px) - var(--a11y-size,44px) - var(--float-stack-gap,12px) - var(--fab-size,48px) - 24px - env(safe-area-inset-bottom,0px));
+  overflow:auto;
+}
+body.legal-page .a11y-panel,
+body.legal-page .site-header .a11y-panel{
+  inset:auto 0 calc(100% + 10px) auto !important;
+  max-height:calc(100dvh - var(--float-gap,16px) - var(--a11y-size,44px) - 24px - env(safe-area-inset-bottom,0px));
+}
+
+/* Phone button: text label, not a number. Icon sits with the WhatsApp pattern. */
+#contact .ccard-wa .btn-tel,
+#cmodal .btn-tel,
+.mmenu .btn-tel{
+  flex:1 1 auto;
+  direction:inherit;
+  unicode-bidi:isolate;
+  font-variant-numeric:normal;
+  letter-spacing:normal;
+}
+#contact .btn-tel svg,
+#cmodal .btn-tel svg,
+.mmenu .btn-tel svg{
+  flex:none;
+  width:16px;
+  height:16px;
+}
+
+/* Privacy links in the form: don't look like body text, and don't steal checkbox clicks. */
+.consent-copy .hint a,
+.fnote a{
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  font-weight:600;
+}
+#cmodal .fnote{
+  margin:6px 0 0;
+  font-size:13px;
+  line-height:1.4;
+  color:var(--ink3);
+}
+#cmodal .consent-copy .hint a,
+#cmodal .fnote a{font-weight:600}
+@media (max-width:900px){
+  #cmodal .fnote{margin:4px 0 0;font-size:12.5px;line-height:1.35}
+  #cmodal .consent{margin:0 0 4px}
+  #cmodal .consent-copy .hint{font-size:12.5px}
+}

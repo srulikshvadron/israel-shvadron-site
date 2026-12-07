@@ -1,0 +1,118 @@
+/* v10.9: pin WhatsApp + a11y to the PHYSICAL bottom-right in every language
+   and width. Do not rely on display:contents (Safari bugs with position:fixed)
+   or on RTL logical properties (inset-inline-* flips, and .a11y is direction:ltr
+   so inset-inline-start is physical left). */
+
+html[data-build] aside.fab-lm{
+  display:block !important;
+  direction:ltr;
+  unicode-bidi:isolate;
+  position:fixed !important;
+  z-index:30;
+  width:var(--fab-size,48px);
+  height:var(--fab-size,48px);
+  margin:0;
+  padding:0;
+  pointer-events:none;
+  top:auto !important;
+  left:auto !important;
+  right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px) + var(--a11y-size,44px) + var(--float-stack-gap,12px)) !important;
+}
+html[data-build] aside.fab-lm .fab,
+html[data-build] a.fab{
+  direction:ltr;
+  position:absolute !important;
+  z-index:30;
+  top:0 !important;
+  left:0 !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:var(--fab-size,48px) !important;
+  height:var(--fab-size,48px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  pointer-events:auto;
+}
+
+html[data-build] .a11y,
+html[data-build] .site-header .a11y,
+html[data-build] .hact .a11y{
+  direction:ltr;
+  unicode-bidi:isolate;
+  position:fixed !important;
+  z-index:31;
+  top:auto !important;
+  left:auto !important;
+  right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px)) !important;
+  width:auto;
+  height:auto;
+  padding:0;
+  pointer-events:auto;
+  display:block;
+}
+html[data-build] body.legal-page .a11y,
+html[data-build] body.legal-page .site-header .a11y{
+  bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Panel opens upward above the WhatsApp fab, grows left from the right edge. */
+html[data-build] .a11y-panel,
+html[data-build] .site-header .a11y-panel{
+  direction:ltr;
+  position:absolute !important;
+  top:auto !important;
+  left:auto !important;
+  right:0 !important;
+  bottom:calc(100% + 10px + var(--fab-size,48px) + var(--float-stack-gap,12px)) !important;
+  inset-inline-start:auto !important;
+  inset-inline-end:0 !important;
+  width:240px;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - var(--float-gap,16px) - var(--a11y-size,44px) - var(--float-stack-gap,12px) - var(--fab-size,48px) - 24px - env(safe-area-inset-bottom,0px));
+  overflow:auto;
+}
+html[data-build] body.legal-page .a11y-panel,
+html[data-build] body.legal-page .site-header .a11y-panel{
+  bottom:calc(100% + 10px) !important;
+  max-height:calc(100dvh - var(--float-gap,16px) - var(--a11y-size,44px) - 24px - env(safe-area-inset-bottom,0px));
+}
+
+/* Repeat the physical-right anchors inside the mobile query so leftover
+   parts_perf left:16px and v93 panel left:16px cannot win on a phone. */
+@media (max-width:900px){
+  html[data-build] aside.fab-lm{
+    left:auto !important;
+    right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+  }
+  html[data-build] aside.fab-lm .fab,
+  html[data-build] a.fab{
+    left:0 !important;
+    right:auto !important;
+    width:var(--fab-size,48px) !important;
+    height:var(--fab-size,48px) !important;
+  }
+  html[data-build] .a11y,
+  html[data-build] .site-header .a11y,
+  html[data-build] .hact .a11y{
+    left:auto !important;
+    right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+    bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px)) !important;
+    top:auto !important;
+  }
+  html[data-build] .a11y-panel,
+  html[data-build] .site-header .a11y-panel{
+    position:absolute !important;
+    top:auto !important;
+    left:auto !important;
+    right:0 !important;
+    bottom:calc(100% + 10px + var(--fab-size,48px) + var(--float-stack-gap,12px)) !important;
+    inset-inline-start:auto !important;
+    inset-inline-end:0 !important;
+  }
+  html[data-build] body.legal-page .a11y-panel,
+  html[data-build] body.legal-page .site-header .a11y-panel{
+    bottom:calc(100% + 10px) !important;
+  }
+}

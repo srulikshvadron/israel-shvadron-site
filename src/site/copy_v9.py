@@ -434,3 +434,55 @@ for l,d in V101.items():
     if not any(item[0]==q for item in faq):
         T[l]['faq']=[(q,[a])]+faq
 
+
+# ====================== v10.5: contact CTA + tips consent ======================
+V105 = {
+'he': {
+ 'cta1': 'לשיחת היכרות',
+ 'csub': 'וואטסאפ או מייל, מה שנוח לכם.',
+ 'f_tips': 'אשמח לקבל משרוליק עדכונים וטיפים',
+ 'f_tips_hint': 'לא חובה. אפשר להפסיק בכל רגע.',
+},
+'en': {
+ 'cta1': "Let's talk",
+ 'csub': 'WhatsApp or email, whichever suits you.',
+ 'f_tips': "I'd like to get updates and tips from Srulik",
+ 'f_tips_hint': 'Optional. You can stop anytime.',
+},
+}
+for l,d in V105.items():
+    T[l].update(d)
+
+# ====================== v10.8: tips privacy link, form notice, phone label ======================
+V108 = {
+'he': {
+ 'tel_cta': 'שיחת טלפון',
+ 'tel_aria': 'להתקשר לשרוליק',
+ 'f_tips': 'אשמח לקבל משרוליק עדכונים וטיפים',
+ 'f_tips_hint': 'לא חובה. אפשר להפסיק בכל רגע. פרטים ב<a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות<span class="nw">(נפתח בחלון חדש)</span></a>.',
+ 'f_note': 'הפרטים משמשים רק כדי לחזור אליכם. <a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות<span class="nw">(נפתח בחלון חדש)</span></a>',
+},
+'en': {
+ 'tel_cta': 'Phone call',
+ 'tel_aria': 'Call Srulik',
+ 'f_tips': "I'd like to get updates and tips from Srulik",
+ 'f_tips_hint': 'Optional. You can stop anytime. Details in the <a href="/en/privacy" target="_blank" rel="noopener">privacy policy<span class="nw">(opens in a new window)</span></a>.',
+ 'f_note': 'The details are only used so I can get back to you. <a href="/en/privacy" target="_blank" rel="noopener">Privacy policy<span class="nw">(opens in a new window)</span></a>',
+},
+}
+for l,d in V108.items():
+    T[l].update(d)
+
+# ====================== v10.11: contact card title — three options, not WhatsApp only ======================
+V111 = {
+'he': {
+ 'wa_t': 'איך שנוח לכם',
+ 'wa_p': 'וואטסאפ, שיחת טלפון או השארת פרטים.',
+},
+'en': {
+ 'wa_t': 'Whatever suits you',
+ 'wa_p': 'WhatsApp, a phone call, or leave your details.',
+},
+}
+for l,d in V111.items():
+    T[l].update(d)
