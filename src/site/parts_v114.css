@@ -1,0 +1,650 @@
+/* ===================== v114: visual refresh (header, palette, buttons, hero, about, services, footer, contact) ===================== */
+
+/* ---------- 3. palette ---------- */
+:root{
+  --bg:#F7F4EE; --bg2:#F7F4EE; --paper:#FFFFFF; --navy:#0E1B33;
+  --warm:#9E4326; --warm-d:#8A3A20; --warm-soft:#F3E3D8; --warm-line:rgba(158,67,38,.38);
+  --teal:#0B6F84;
+  --shadow:0 1px 2px rgba(20,33,61,.05),0 16px 36px -20px rgba(20,33,61,.24);
+  --shadow-sm:0 1px 2px rgba(20,33,61,.05),0 16px 36px -20px rgba(20,33,61,.24);
+  --rc:24px;
+  --hdr:76px;
+}
+@media (max-width:900px){ :root{--hdr:64px} }
+html,body{background:var(--bg)}
+#how,#about,#tech,#faq{background:var(--bg);--bg:#F7F4EE}
+#contact{background:var(--bg);--bg:#F7F4EE}
+.site-header,.mmenu,footer,.a11y-panel{--bg:#0E1B33}
+.site-header .hb,footer,.mmenu{background:#0E1B33}
+.ic{background:var(--warm-soft);border-color:rgba(158,67,38,.2)}
+#contact .ctrust .ic{background:var(--warm-soft);border-color:rgba(158,67,38,.2)}
+.field input:focus,.field textarea:focus,.field select:focus{box-shadow:0 0 0 4px rgba(158,67,38,.16)}
+
+/* ---------- 1. header ---------- */
+.logo-scale .logo-tile{padding:0}
+.logo-scale .logo-tile img{height:46px;width:auto}
+.site-header .links{gap:28px}
+.links a{font-size:16px;font-weight:500;color:#C9D1E0}
+.links a:hover{color:#fff}
+@media (max-width:900px){
+  .logo-scale .logo-tile img{height:40px}
+  .burger{width:44px;height:44px;border-radius:12px}
+}
+
+/* ---------- 2. header WhatsApp CTA ---------- */
+.site-header .nav-cta{background:#9E4326;border:1px solid #9E4326;color:#fff;font-size:15px;font-weight:600;height:42px;min-height:42px;border-radius:999px;padding:0 18px}
+.site-header .nav-cta:hover{background:#8A3A20;border-color:#8A3A20}
+html[lang="en"] .site-header .lang{border:1px solid rgb(255 255 255 / .35);background:transparent}
+
+/* ---------- 5. buttons: one primary, one secondary ---------- */
+.btn{border-radius:12px;height:48px;min-height:48px;box-shadow:none}
+.btn-wa,.notfound .btn,.notfound .btn-sm{background:var(--warm);color:#fff;border:1px solid var(--warm);box-shadow:none}
+.btn-wa:hover,.notfound .btn:hover{background:var(--warm-d);border-color:var(--warm-d)}
+.btn-ghost,.hero .btn-ghost,.ccard .btn-ghost{background:#fff;border:1px solid rgba(14,27,51,.2);color:var(--ink);box-shadow:none}
+.btn-ghost:hover{border-color:rgba(14,27,51,.45);background:#fff}
+.mmenu .btn-ghost{background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .25);color:#fff}
+#contact .ccard-wa .cbtns .btn,#contact .ccard-wa .cbtns .btn-tel,#cmodal .cmodal-btns .btn,#cmodal .cmodal-btns .btn-tel{height:48px;min-height:48px}
+@media (max-width:900px){
+  .btn{height:52px;min-height:52px}
+  #contact .ccard-wa .cbtns .btn,#contact .ccard-wa .cbtns .btn-tel,#cmodal .cmodal-btns .btn{height:52px;min-height:52px}
+}
+
+/* radii: 12 / 16 / 24 (pills 999 and circles stay) */
+.card,.notfound,#cmodal,.photo{border-radius:24px}
+.sit-card{border-radius:24px}
+.mini{border-radius:16px}
+.sit-tabs button,.ctrust li,#contact .ctrust,.aicaps li{border-radius:16px}
+.ic,#contact .ctrust .ic{border-radius:12px}
+.field input,.field textarea,.field select,.mm-lang{border-radius:12px}
+.step .n{border-radius:16px}
+
+/* one shadow for cards */
+.qa,.ctrust li,#contact .ctrust{box-shadow:var(--shadow)}
+#cmodal{box-shadow:var(--shadow)}
+
+/* ---------- 6. hero ---------- */
+@media (min-width:901px){ .hero{align-items:start} }
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--teal);font-size:14px;font-weight:600;line-height:1.4}
+.eyebrow::before{width:7px;height:7px;background:var(--teal)}
+@media (max-width:420px){ .eyebrow{font-size:14px;letter-spacing:0} }
+
+/* ---------- 7. about: aligned to the reading start ---------- */
+@media (min-width:901px){ .about.about-short{max-width:calc(820px + 2 * max(40px, (100% - 1280px) / 2 + 40px)); margin-inline-start:0; margin-inline-end:auto; padding-inline-start:max(40px, calc((100% - 1280px) / 2 + 40px))} }
+.about.about-short{text-align:start}
+
+/* ---------- 8. services: link -> secondary button ---------- */
+.sit-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;min-height:48px;padding:0 22px;border-radius:12px;background:#fff;border:1px solid rgba(14,27,51,.2);color:var(--ink);font-size:16px;font-weight:700;align-self:flex-start}
+.sit-go:hover{border-color:rgba(14,27,51,.45)}
+.sit-go span{color:var(--warm)}
+@media (max-width:900px){ .sit-go{height:52px;min-height:52px;align-self:center} }
+
+/* ---------- 9. footer ---------- */
+footer{padding:40px 0 !important}
+footer .wrap{padding-bottom:0}
+.fbadge .flogo-plain{display:block;height:40px;width:auto}
+@media (max-width:900px){
+  footer{padding:40px 0 84px !important}
+  footer .wrap{gap:14px}
+  .fbadge{justify-content:center}
+}
+
+/* ---------- 10. contact cards equal height ---------- */
+#contact .cgrid{align-items:stretch}
+#contact .cgrid > .card{height:100%}
+
+/* ---------- v114c2: mobile floating WhatsApp ----------
+   Desktop (>900px): hidden (header WhatsApp CTA stays).
+   Mobile (<=900px): RIGHT side, stacked directly above the accessibility button
+   (same right column, 12px gap), 48px (>=44). Visibility mirrors the accessibility
+   button (same scroll-direction hide classes). Fixed position with safe-area inset;
+   position is never transitioned. */
+@media (min-width:901px){
+  html[data-build] aside.fab-lm, html[data-build] a.fab{display:none !important}
+}
+@media (max-width:900px){
+  html[data-build] aside.fab-lm{
+    left:auto !important;
+    right:calc(var(--float-gap,16px) + env(safe-area-inset-right, 0px)) !important;
+    bottom:calc(var(--float-gap,16px) + env(safe-area-inset-bottom, 0px) + 44px + 12px) !important;
+    width:44px !important;
+    height:44px !important;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    transition:none !important;
+  }
+  html[data-build] aside.fab-lm .fab,
+  html[data-build].fab-off aside.fab-lm .fab,
+  html:not(.js-floats) body:not(.legal-page) aside.fab-lm .fab{
+    width:44px !important; height:44px !important;
+    opacity:1 !important; visibility:visible !important; transform:none !important;
+    pointer-events:auto !important;
+    transition:opacity .25s ease, background-color .2s ease, border-color .2s ease !important;
+  }
+  /* hide exactly when the accessibility button hides */
+  html[data-build].a11y-float-off:not(.kb-floats) aside.fab-lm .fab,
+  html:not(.js-floats) body:not(.legal-page) aside.fab-lm .fab{
+    opacity:0 !important;
+    pointer-events:none !important;
+  }
+  html[data-build].a11y-float-off.kb-floats aside.fab-lm .fab{opacity:1 !important; pointer-events:auto !important}
+  html.cmodal-open[data-build] aside.fab-lm .fab{opacity:0 !important; visibility:hidden !important; pointer-events:none !important}
+  @media (prefers-reduced-motion: reduce){
+    html[data-build] aside.fab-lm .fab{transition:none !important}
+  }
+}
+
+/* ---------- v114d: mobile menu slides in/out smoothly (transform + opacity, 250ms ease-out) ---------- */
+@media (max-width:900px){
+  .mmenu[hidden]{display:flex !important}
+  .mmenu{
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(-100%);
+    transition:transform .25s ease-out, opacity .25s ease-out, visibility 0s linear .25s;
+    will-change:transform, opacity;
+  }
+  html[dir="rtl"] .mmenu{transform:translateX(100%)}
+  .mmenu.is-open, html[dir="rtl"] .mmenu.is-open, html[dir="ltr"] .mmenu.is-open{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    transition:transform .25s ease-out, opacity .25s ease-out, visibility 0s linear 0s;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mmenu, .mmenu.is-open{transition:none !important; transform:none !important}
+  }
+  html.a11y-st .mmenu{transition:none !important; transform:none !important}
+}
+
+/* ---------- v114e: category views inside the demo system (stacked, frame size never changes) ---------- */
+.dmain > .dstack{display:grid;min-width:0}
+.dstack > .dview{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease, visibility 0s linear .2s}
+.dstack > .dview.is-shown{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease, visibility 0s}
+.dstack > .dview{overflow:hidden}
+@media (max-width:600px){ .dstack > .dview{gap:12px} }
+.dside .dn{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.dside .dn:hover{color:#fff}
+.dside .dn:focus-visible{outline:2px solid #8FD6E4;outline-offset:1px}
+@media (prefers-reduced-motion: reduce){ .dstack > .dview, .dstack > .dview.is-shown{transition:none !important} }
+
+/* ---------- v114g2: mobile drawer, opens from the same side as the hamburger
+   (hamburger is on the left in Hebrew -> drawer from the left; on the right in English -> from the right).
+   Own style: navy drawer, no accent line, 1px dividers, chevrons, bottom contact block. ---------- */
+@media (max-width:900px){
+  .mmenu-backdrop{
+    position:fixed; inset:0; z-index:38;
+    background:rgba(4,9,20,.55);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .25s ease-out, visibility 0s linear .25s;
+  }
+  .mmenu-backdrop.is-open{opacity:1; visibility:visible; pointer-events:auto; transition:opacity .25s ease-out, visibility 0s linear 0s}
+  .mmenu, .mmenu[hidden]{
+    display:flex !important;
+    inset:0 auto 0 0 !important;
+    width:86vw; max-width:420px;
+    padding:calc(var(--hdr) + 14px) 20px calc(24px + env(safe-area-inset-bottom)) !important;
+    background:#0E1B33 !important;
+    border:0 !important;
+    box-shadow:18px 0 40px -22px rgba(0,0,0,.65);
+    gap:0;
+    transform:translateX(-100%);
+  }
+  html[dir="ltr"] .mmenu, html[dir="ltr"] .mmenu[hidden]{
+    inset:0 0 0 auto !important;
+    box-shadow:-18px 0 40px -22px rgba(0,0,0,.65);
+    transform:translateX(100%);
+  }
+  .mmenu.is-open, html[dir="rtl"] .mmenu.is-open, html[dir="ltr"] .mmenu.is-open{transform:none}
+  .mmenu .mm-label{
+    font-size:12px; font-weight:700; letter-spacing:.14em; color:#5FC3D6;
+    text-transform:uppercase; padding:0 2px 8px; text-align:start;
+  }
+  html[dir="rtl"] .mmenu .mm-label{letter-spacing:.06em}
+  .mmenu nav{border-top:1px solid rgba(255,255,255,.08) !important}
+  .mmenu nav a{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:50px; padding:10px 2px !important;
+    font-size:18px !important; font-weight:600 !important; color:#fff !important;
+    text-align:start;
+    border-bottom:1px solid rgba(255,255,255,.08) !important;
+  }
+  .mmenu nav a::after{
+    content:""; flex:none; width:8px; height:8px;
+    border-top:1.5px solid rgba(255,255,255,.45);
+    border-right:1.5px solid rgba(255,255,255,.45);
+    transform:rotate(45deg);
+  }
+  html[dir="rtl"] .mmenu nav a::after{transform:rotate(-135deg)}
+  .mmenu .mm-bottom{margin-top:auto; padding-top:22px; display:flex; flex-direction:column; gap:10px}
+  .mmenu .mm-bottom-title{font-size:14px; font-weight:600; color:#C9D1E0; text-align:start; padding:0 2px 2px}
+  .mmenu .mm-act{display:grid; gap:10px; margin:0}
+  .mmenu .mm-act .btn-wa{
+    width:100%; min-height:50px; border-radius:12px !important;
+    background:#9E4326 !important; border:1px solid #9E4326 !important; color:#fff !important;
+    font-size:16px; font-weight:600; justify-content:center;
+  }
+  .mmenu .mm-act .btn-tel{
+    width:100%; min-height:48px; border-radius:12px !important;
+    background:transparent !important; border:1px solid rgba(255,255,255,.28) !important; color:#fff !important;
+    justify-content:center;
+  }
+  .mmenu .mm-lang{margin-top:2px; border-radius:12px; min-height:46px}
+  @media (prefers-reduced-motion: reduce){
+    .mmenu-backdrop, .mmenu-backdrop.is-open{transition:none !important}
+    .burger span{transition:none !important}
+  }
+  html.a11y-st .mmenu-backdrop{transition:none !important}
+}
+
+/* ---------- v114h2: drawer items appear gradually after the drawer slides in (staggered 30ms) ---------- */
+@media (max-width:900px){
+  .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang{
+    opacity:0;
+    transform:translateX(-12px);
+    transition:opacity .12s ease-out, transform .12s ease-out;
+    transition-delay:0s;
+  }
+  html[dir="ltr"] .mmenu .mm-label, html[dir="ltr"] .mmenu nav > a, html[dir="ltr"] .mmenu .mm-bottom-title, html[dir="ltr"] .mmenu .mm-act > *, html[dir="ltr"] .mmenu .mm-lang{transform:translateX(12px)}
+  .mmenu.is-open .mm-label, .mmenu.is-open nav > a, .mmenu.is-open .mm-bottom-title, .mmenu.is-open .mm-act > *, .mmenu.is-open .mm-lang{
+    opacity:1;
+    transform:none;
+    transition:opacity .2s ease-out, transform .2s ease-out;
+  }
+  .mmenu.is-open .mm-label{transition-delay:.22s}
+  .mmenu.is-open nav > a:nth-child(1){transition-delay:.25s}
+  .mmenu.is-open nav > a:nth-child(2){transition-delay:.28s}
+  .mmenu.is-open nav > a:nth-child(3){transition-delay:.31s}
+  .mmenu.is-open nav > a:nth-child(4){transition-delay:.34s}
+  .mmenu.is-open nav > a:nth-child(5){transition-delay:.37s}
+  .mmenu.is-open .mm-bottom-title{transition-delay:.40s}
+  .mmenu.is-open .mm-act > *:nth-child(1){transition-delay:.43s}
+  .mmenu.is-open .mm-act > *:nth-child(2){transition-delay:.46s}
+  .mmenu.is-open .mm-lang{transition-delay:.49s}
+  @media (prefers-reduced-motion: reduce){
+    .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang{transition:none !important; opacity:1 !important; transform:none !important}
+  }
+  html.a11y-st .mmenu .mm-label, html.a11y-st .mmenu nav > a, html.a11y-st .mmenu .mm-bottom-title, html.a11y-st .mmenu .mm-act > *, html.a11y-st .mmenu .mm-lang{transition:none !important; opacity:1 !important; transform:none !important}
+}
+
+/* ---------- v114i: floating buttons always visible (no hide-on-scroll), mobile + desktop, he + en ---------- */
+html[data-build] .a11y,
+html[data-build].a11y-float-off .a11y,
+html[data-build]:not(.js-floats) body:not(.legal-page) .a11y,
+html[data-build].a11y-float-off .a11y .a11y-btn{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  pointer-events:auto !important;
+  transition:none !important;
+}
+@media (max-width:900px){
+  html[data-build] aside.fab-lm .fab,
+  html[data-build].a11y-float-off:not(.kb-floats) aside.fab-lm .fab,
+  html[data-build].fab-off aside.fab-lm .fab,
+  html:not(.js-floats) body:not(.legal-page) aside.fab-lm .fab{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    pointer-events:auto !important;
+    transition:background-color .2s ease, border-color .2s ease !important;
+  }
+}
+/* contact modal open: keep floats hidden behind the dialog (unchanged behaviour) */
+html.cmodal-open[data-build] .a11y,
+html.cmodal-open[data-build] aside.fab-lm .fab{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+/* footer bottom space so the always-visible floats never cover footer links */
+footer{padding-bottom:84px !important}
+@media (max-width:900px){
+  footer{padding-bottom:140px !important}
+}
+
+/* ---------- v114j: compact mobile drawer content at the top ---------- */
+@media (max-width:900px){
+  .mmenu, .mmenu[hidden]{
+    width:76vw; max-width:360px;
+    padding:calc(var(--hdr) + 10px) 20px calc(24px + env(safe-area-inset-bottom)) !important;
+  }
+  .mmenu .mm-bottom{margin-top:24px; padding-top:0; gap:12px}
+  .mmenu .mm-bottom-title{padding:0 2px 0}
+  .mmenu .mm-row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mmenu .mm-row2 .btn-tel, .mmenu .mm-row2 .mm-lang{
+    width:100%; min-width:0; height:44px; min-height:44px; margin:0;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:0 10px; border-radius:12px !important;
+    background:transparent !important; border:1px solid rgba(255,255,255,.28) !important;
+    color:#fff !important; font-size:15px; font-weight:600; white-space:nowrap;
+  }
+  .mmenu .mm-row2 .mm-lang b{color:#fff; font-size:13px}
+  .mmenu .mm-row2 .mm-lang span{color:#fff}
+  /* stagger: label removed; row items follow the contact title */
+  .mmenu .mm-row2 > *{opacity:0; transform:translateX(-12px); transition:opacity .12s ease-out, transform .12s ease-out; transition-delay:0s}
+  html[dir="ltr"] .mmenu .mm-row2 > *{transform:translateX(12px)}
+  .mmenu.is-open .mm-row2 > *{opacity:1; transform:none; transition:opacity .2s ease-out, transform .2s ease-out}
+  .mmenu.is-open .mm-bottom-title{transition-delay:.37s}
+  .mmenu.is-open .mm-act > .btn-wa{transition-delay:.40s}
+  .mmenu.is-open .mm-row2 > *:nth-child(1){transition-delay:.43s}
+  .mmenu.is-open .mm-row2 > *:nth-child(2){transition-delay:.46s}
+  @media (prefers-reduced-motion: reduce){ .mmenu .mm-row2 > *{transition:none !important; opacity:1 !important; transform:none !important} }
+  html.a11y-st .mmenu .mm-row2 > *{transition:none !important; opacity:1 !important; transform:none !important}
+}
+
+/* ---------- v114k: quiet footer pinned to the bottom of the mobile drawer ---------- */
+@media (max-width:900px){
+  .mmenu .mm-foot{
+    margin-top:auto;
+    padding:14px 2px 0;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+    text-align:start;
+  }
+  /* keep a gap above the footer when the drawer is short */
+  .mmenu .mm-bottom + .mm-foot{margin-top:auto}
+  .mmenu .mm-foot::before{content:""; display:block; height:10px}
+  .mmenu .mm-foot-logo{display:block; height:28px; width:auto; opacity:.9; margin-bottom:6px}
+  .mmenu .mm-foot-tag{margin:0; font-size:13.5px; line-height:1.5; color:#B8C1D1; font-weight:400}
+  .mmenu .mm-foot-links{display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:2px}
+  .mmenu .mm-foot-links a{
+    display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
+    font-size:14px; font-weight:500; color:#B8C1D1; text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:rgba(184,193,209,.45);
+  }
+  .mmenu .mm-foot-links a:hover{color:#fff}
+  /* stagger: footer follows the contact row */
+  .mmenu .mm-foot{opacity:0; transform:translateX(-12px); transition:opacity .12s ease-out, transform .12s ease-out; transition-delay:0s}
+  html[dir="ltr"] .mmenu .mm-foot{transform:translateX(12px)}
+  .mmenu.is-open .mm-foot{opacity:1; transform:none; transition:opacity .2s ease-out, transform .2s ease-out; transition-delay:.49s}
+  @media (prefers-reduced-motion: reduce){ .mmenu .mm-foot, .mmenu.is-open .mm-foot{transition:none !important; opacity:1 !important; transform:none !important} }
+  html.a11y-st .mmenu .mm-foot{transition:none !important; opacity:1 !important; transform:none !important}
+}
+/* v114k fixes: footer links are not nav rows (no chevron, muted colour); breathing room before the footer on short screens */
+@media (max-width:900px){
+  .mmenu .mm-foot-links a::after{content:none !important; display:none !important}
+  .mmenu .mm-foot-links a{color:#B8C1D1 !important; font-size:14px !important; font-weight:500 !important; border-bottom:0 !important; justify-content:flex-start}
+  .mmenu .mm-foot-links a:hover{color:#fff !important}
+  .mmenu .mm-foot{margin-top:auto; padding-top:28px}
+}
+
+/* ---------- v114m: drawer motion fix ----------
+   Bug: v114d's html[dir="rtl"] .mmenu{transform:translateX(100%)} (specificity 0,2,1) beat v114g2's
+   .mmenu{transform:translateX(-100%)}, so in Hebrew the closed drawer waited off the RIGHT edge and slid
+   leftwards across the screen to dock on the left. Now the closed drawer sits off the hamburger's side:
+   left in Hebrew, right in English. */
+@media (max-width:900px){
+  html[dir="rtl"] .mmenu, html[dir="rtl"] .mmenu[hidden]{transform:translateX(-100%)}
+  html[dir="ltr"] .mmenu, html[dir="ltr"] .mmenu[hidden]{transform:translateX(100%)}
+  html[dir="rtl"] .mmenu.is-open, html[dir="ltr"] .mmenu.is-open{transform:none}
+  /* staggered items: gentle fade + small rise, no horizontal motion against the panel */
+  .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang,
+  .mmenu .mm-row2 > *, .mmenu .mm-foot,
+  html[dir="ltr"] .mmenu .mm-label, html[dir="ltr"] .mmenu nav > a, html[dir="ltr"] .mmenu .mm-bottom-title,
+  html[dir="ltr"] .mmenu .mm-act > *, html[dir="ltr"] .mmenu .mm-lang, html[dir="ltr"] .mmenu .mm-row2 > *,
+  html[dir="ltr"] .mmenu .mm-foot,
+  html[dir="rtl"] .mmenu .mm-label, html[dir="rtl"] .mmenu nav > a, html[dir="rtl"] .mmenu .mm-bottom-title,
+  html[dir="rtl"] .mmenu .mm-act > *, html[dir="rtl"] .mmenu .mm-lang, html[dir="rtl"] .mmenu .mm-row2 > *,
+  html[dir="rtl"] .mmenu .mm-foot{
+    transform:translateY(8px);
+  }
+  .mmenu.is-open .mm-label, .mmenu.is-open nav > a, .mmenu.is-open .mm-bottom-title, .mmenu.is-open .mm-act > *,
+  .mmenu.is-open .mm-lang, .mmenu.is-open .mm-row2 > *, .mmenu.is-open .mm-foot{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html[dir="rtl"] .mmenu, html[dir="ltr"] .mmenu, .mmenu{transition:none !important}
+    .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang,
+    .mmenu .mm-row2 > *, .mmenu .mm-foot{transition:none !important; opacity:1 !important; transform:none !important}
+  }
+}
+/* v114m-b: the open-state reset must outrank the dir-qualified translateY(8px) rules above */
+@media (max-width:900px){
+  html[dir] .mmenu.is-open .mm-label, html[dir] .mmenu.is-open nav > a, html[dir] .mmenu.is-open .mm-bottom-title,
+  html[dir] .mmenu.is-open .mm-act > *, html[dir] .mmenu.is-open .mm-lang, html[dir] .mmenu.is-open .mm-row2 > *,
+  html[dir] .mmenu.is-open .mm-foot{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html[dir] .mmenu .mm-label, html[dir] .mmenu nav > a, html[dir] .mmenu .mm-bottom-title, html[dir] .mmenu .mm-act > *,
+    html[dir] .mmenu .mm-lang, html[dir] .mmenu .mm-row2 > *, html[dir] .mmenu .mm-foot{transform:none !important}
+  }
+  html.a11y-st[dir] .mmenu .mm-label, html.a11y-st[dir] .mmenu nav > a, html.a11y-st[dir] .mmenu .mm-bottom-title,
+  html.a11y-st[dir] .mmenu .mm-act > *, html.a11y-st[dir] .mmenu .mm-lang, html.a11y-st[dir] .mmenu .mm-row2 > *,
+  html.a11y-st[dir] .mmenu .mm-foot{transform:none !important}
+}
+
+/* ---------- v114n: floats hide on scroll down / show on scroll up (slide down + fade, one group) ---------- */
+html[data-build] .a11y,
+html[data-build] aside.fab-lm{
+  transition:opacity .23s ease, transform .23s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s !important;
+}
+html[data-build].floats-hide .a11y,
+html[data-build].floats-hide aside.fab-lm,
+html[data-build].floats-hide aside.fab-lm .fab{
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+html[data-build].floats-hide .a11y,
+html[data-build].floats-hide aside.fab-lm{
+  transform:translateY(calc(100% + 96px)) !important;
+  visibility:hidden !important;
+  transition:opacity .23s ease, transform .23s cubic-bezier(.4,0,.2,1), visibility 0s linear .23s !important;
+}
+/* contact popup keeps its own instant hide */
+html.cmodal-open[data-build] .a11y,
+html.cmodal-open[data-build] aside.fab-lm{transition:none !important}
+@media (prefers-reduced-motion: reduce){
+  html[data-build] .a11y, html[data-build] aside.fab-lm,
+  html[data-build].floats-hide .a11y, html[data-build].floats-hide aside.fab-lm{
+    transition:none !important; transform:none !important;
+  }
+}
+html.a11y-st[data-build] .a11y, html.a11y-st[data-build] aside.fab-lm,
+html.a11y-st[data-build].floats-hide .a11y, html.a11y-st[data-build].floats-hide aside.fab-lm{
+  transition:none !important; transform:none !important;
+}
+/* v114n-desktop: on desktop the accessibility button never hides on scroll (only the contact-popup hide remains) */
+@media (min-width:901px){
+  html[data-build].floats-hide .a11y{opacity:1 !important; visibility:visible !important; transform:none !important; pointer-events:auto !important}
+}
+
+/* ---------- v114 header: Hebrew hamburger moves to the right edge (first in .hact, DOM order = visual order);
+   Hebrew drawer opens from the right, same as English. Logo links to #top. ---------- */
+@media (max-width:900px){
+  html[dir="rtl"] .mmenu, html[dir="rtl"] .mmenu[hidden]{
+    inset:0 0 0 auto !important;
+    box-shadow:-18px 0 40px -22px rgba(0,0,0,.65);
+    transform:translateX(100%);
+  }
+  html[dir="rtl"] .mmenu.is-open{transform:none}
+}
+/* v114 header: legal pages (Hebrew) follow the Hebrew home header: logo on the left, actions on the right */
+html[dir="rtl"] body.legal-page .site-header .hin{flex-direction:row-reverse}
+
+/* ---------- v114 footer/CTA fixes (2026-12-17) ---------- */
+/* 2. standalone intro-call button after the services carousel removed; keep the note's spacing calm */
+.sitbox + .sample-note{margin-top:18px}
+
+/* 3. desktop footer: logo sits on the start side next to the tagline block, legal links on the end side.
+   Grid columns follow the inline direction, so Hebrew: logo right, tagline, legal left; English: logo left, tagline, legal right. */
+@media (min-width:901px){
+  footer .wrap{grid-template-columns:auto 1fr auto;column-gap:20px}
+  footer .fbadge{grid-column:1;grid-row:1/3;margin-inline-end:8px}
+  footer .ftag{grid-column:2;grid-row:1;align-self:end}
+  footer .wrap>span:not(.ftag){grid-column:2;grid-row:2;align-self:start}
+  footer nav.legal{grid-column:3;grid-row:1/3;justify-content:flex-end}
+}
+
+/* 1. mobile footer: even vertical spacing. At the very bottom of the page the floating buttons are hidden,
+   so the large reserved band under the logo is not needed; keep a modest bottom inset (+ safe area). */
+@media (max-width:900px){
+  footer{padding:44px 0 calc(48px + env(safe-area-inset-bottom, 0px)) !important}
+  footer .wrap{gap:14px}
+}
+
+/* ---------- v114 full menu: mobile menu = full-screen fade panel below the header (replaces the side drawer) ---------- */
+@media (max-width:900px){
+  .mmenu-backdrop, .mmenu-backdrop.is-open{display:none !important}
+  .mmenu, .mmenu[hidden],
+  html[dir="rtl"] .mmenu, html[dir="rtl"] .mmenu[hidden],
+  html[dir="ltr"] .mmenu, html[dir="ltr"] .mmenu[hidden]{
+    display:flex !important;
+    inset:var(--hdr) 0 0 0 !important;
+    width:auto !important; max-width:none !important;
+    padding:clamp(14px, 3.2vh, 30px) 24px calc(18px + env(safe-area-inset-bottom)) !important;
+    background:#0E1B33 !important;
+    border:0 !important; box-shadow:none !important;
+    gap:0;
+    transform:none !important;
+    opacity:0; visibility:hidden;
+    transition:opacity .18s ease, visibility 0s linear .18s !important;
+    will-change:opacity;
+    overscroll-behavior:contain;
+  }
+  .mmenu.is-open, html[dir="rtl"] .mmenu.is-open, html[dir="ltr"] .mmenu.is-open{
+    transform:none !important;
+    opacity:1; visibility:visible;
+    transition:opacity .2s ease, visibility 0s linear 0s !important;
+  }
+  /* large, comfortable links */
+  .mmenu nav{border-top:0 !important}
+  .mmenu nav a{
+    min-height:clamp(52px, 7vh, 62px); padding:8px 2px !important;
+    font-size:clamp(22px, 6.2vw, 26px) !important; font-weight:600 !important;
+    border-bottom:1px solid rgba(255,255,255,.08) !important;
+  }
+  .mmenu nav a:last-child{border-bottom:0 !important}
+  .mmenu nav a::after{width:9px; height:9px}
+  /* contact block: sits in the free space between the links and the quiet footer, vertically centred there */
+  .mmenu .mm-bottom{margin-top:auto !important; margin-bottom:auto !important; padding-top:clamp(16px, 3vh, 28px) !important; padding-bottom:clamp(16px, 3vh, 28px); gap:12px}
+  .mmenu .mm-bottom-title{font-size:15px}
+  .mmenu .mm-act .btn-wa{min-height:54px; font-size:17px}
+  .mmenu .mm-row2 .btn-tel, .mmenu .mm-row2 .mm-lang{height:48px; min-height:48px; font-size:16px}
+  .mmenu .mm-foot, .mmenu .mm-bottom + .mm-foot{margin-top:0 !important; padding-top:16px}
+  /* items: very slight upward fade, small stagger */
+  .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang, .mmenu .mm-row2 > *, .mmenu .mm-foot,
+  html[dir="ltr"] .mmenu .mm-label, html[dir="ltr"] .mmenu nav > a, html[dir="ltr"] .mmenu .mm-bottom-title, html[dir="ltr"] .mmenu .mm-act > *, html[dir="ltr"] .mmenu .mm-lang, html[dir="ltr"] .mmenu .mm-row2 > *, html[dir="ltr"] .mmenu .mm-foot,
+  html[dir="rtl"] .mmenu .mm-label, html[dir="rtl"] .mmenu nav > a, html[dir="rtl"] .mmenu .mm-bottom-title, html[dir="rtl"] .mmenu .mm-act > *, html[dir="rtl"] .mmenu .mm-lang, html[dir="rtl"] .mmenu .mm-row2 > *, html[dir="rtl"] .mmenu .mm-foot{
+    opacity:0; transform:translateY(6px) !important;
+    transition:opacity .12s ease, transform .12s ease !important; transition-delay:0s !important;
+  }
+  .mmenu.is-open .mm-label, .mmenu.is-open nav > a, .mmenu.is-open .mm-bottom-title, .mmenu.is-open .mm-act > *, .mmenu.is-open .mm-lang, .mmenu.is-open .mm-row2 > *, .mmenu.is-open .mm-foot,
+  html[dir] .mmenu.is-open .mm-label, html[dir] .mmenu.is-open nav > a, html[dir] .mmenu.is-open .mm-bottom-title, html[dir] .mmenu.is-open .mm-act > *, html[dir] .mmenu.is-open .mm-lang, html[dir] .mmenu.is-open .mm-row2 > *, html[dir] .mmenu.is-open .mm-foot{
+    opacity:1; transform:none !important;
+    transition:opacity .26s ease-out, transform .26s ease-out !important;
+  }
+  .mmenu.is-open nav > a:nth-child(1){transition-delay:.04s !important}
+  .mmenu.is-open nav > a:nth-child(2){transition-delay:.07s !important}
+  .mmenu.is-open nav > a:nth-child(3){transition-delay:.10s !important}
+  .mmenu.is-open nav > a:nth-child(4){transition-delay:.13s !important}
+  .mmenu.is-open nav > a:nth-child(5){transition-delay:.16s !important}
+  .mmenu.is-open .mm-bottom-title{transition-delay:.19s !important}
+  .mmenu.is-open .mm-act > .btn-wa{transition-delay:.21s !important}
+  .mmenu.is-open .mm-row2 > *{transition-delay:.23s !important}
+  .mmenu.is-open .mm-foot{transition-delay:.25s !important}
+  @media (prefers-reduced-motion: reduce){
+    .mmenu, .mmenu[hidden], .mmenu.is-open, html[dir] .mmenu, html[dir] .mmenu.is-open{transition:none !important}
+    .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang, .mmenu .mm-row2 > *, .mmenu .mm-foot,
+    html[dir] .mmenu .mm-label, html[dir] .mmenu nav > a, html[dir] .mmenu .mm-bottom-title, html[dir] .mmenu .mm-act > *, html[dir] .mmenu .mm-lang, html[dir] .mmenu .mm-row2 > *, html[dir] .mmenu .mm-foot{transition:none !important; opacity:1 !important; transform:none !important}
+    .burger span{transition:none !important}
+  }
+  html.a11y-st .mmenu, html.a11y-st .mmenu.is-open{transition:none !important}
+  html.a11y-st .mmenu .mm-label, html.a11y-st .mmenu nav > a, html.a11y-st .mmenu .mm-bottom-title, html.a11y-st .mmenu .mm-act > *, html.a11y-st .mmenu .mm-lang, html.a11y-st .mmenu .mm-row2 > *, html.a11y-st .mmenu .mm-foot{transition:none !important; opacity:1 !important; transform:none !important}
+
+  /* short phones: tighter rhythm so the quiet footer still fits without scrolling */
+  @media (max-height:720px){
+    .mmenu nav a{min-height:48px !important; font-size:21px !important}
+    .mmenu .mm-bottom{padding-top:12px !important; padding-bottom:12px; gap:10px}
+    .mmenu .mm-act .btn-wa{min-height:50px}
+    .mmenu .mm-row2 .btn-tel, .mmenu .mm-row2 .mm-lang{height:46px; min-height:46px}
+    .mmenu .mm-foot, .mmenu .mm-bottom + .mm-foot{padding-top:12px}
+  }
+
+}
+
+/* ---------- v114 android fixes (2026-12-17) ---------- */
+/* menu scroll lock without layout change: html only (body stays as is), scroll position is kept */
+html.menu-locked{overflow:hidden !important}
+/* floating buttons: one controller (html.floats-hide). Old classes fab-off / a11y-float-off / kb-floats are no longer set. */
+@media (max-width:900px){
+  html[data-build] .a11y,
+  html[data-build] aside.fab-lm{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    will-change:transform, opacity;
+    transition:opacity .2s ease-out, transform .2s ease-out !important; /* show: 200ms ease-out */
+  }
+  html[data-build] .a11y.floats-gone,
+  html[data-build] aside.fab-lm.floats-gone{visibility:hidden !important}
+  html[data-build].floats-hide .a11y,
+  html[data-build].floats-hide aside.fab-lm{
+    opacity:0 !important;
+    transform:translateY(calc(100% + 96px)) !important;
+    visibility:visible !important; /* JS adds .floats-gone after the hide transition ends */
+    transition:opacity .2s ease-out, transform .2s ease-out !important; /* hide: 200ms */
+  }
+  html[data-build].floats-hide .a11y.floats-gone,
+  html[data-build].floats-hide aside.fab-lm.floats-gone{visibility:hidden !important}
+  /* inner WhatsApp button: no own opacity/transform transition (wrapper animates the group) */
+  html[data-build] aside.fab-lm .fab,
+  html[data-build].floats-hide aside.fab-lm .fab{
+    opacity:1 !important; visibility:visible !important; transform:none !important;
+    transition:background-color .2s ease, border-color .2s ease !important;
+  }
+  html[data-build].floats-hide aside.fab-lm .fab{pointer-events:none !important}
+  /* contact popup keeps its instant hide */
+  html.cmodal-open[data-build] .a11y,
+  html.cmodal-open[data-build] aside.fab-lm,
+  html.cmodal-open[data-build] aside.fab-lm .fab{opacity:0 !important; visibility:hidden !important; pointer-events:none !important; transition:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+  html[data-build] .a11y, html[data-build] aside.fab-lm,
+  html[data-build].floats-hide .a11y, html[data-build].floats-hide aside.fab-lm{transition:none !important}
+}
+html.a11y-st[data-build] .a11y, html.a11y-st[data-build] aside.fab-lm,
+html.a11y-st[data-build].floats-hide .a11y, html.a11y-st[data-build].floats-hide aside.fab-lm{transition:none !important}
+
+/* ---------- v114 faster floats + more animated (not slower) menu (2026-12-17) ---------- */
+@media (max-width:900px){
+  /* panel: short fade (~210ms) with a subtle settle from translateY(-8px) scale(.985) */
+  .mmenu, .mmenu[hidden], html[dir="rtl"] .mmenu, html[dir="rtl"] .mmenu[hidden], html[dir="ltr"] .mmenu, html[dir="ltr"] .mmenu[hidden]{
+    transform:translateY(-8px) scale(.985) !important;
+    transform-origin:50% 0;
+    transition:opacity .18s ease-out, transform .18s ease-out, visibility 0s linear .18s !important; /* close ~180ms */
+  }
+  .mmenu.is-open, html[dir="rtl"] .mmenu.is-open, html[dir="ltr"] .mmenu.is-open{
+    transform:none !important;
+    transition:opacity .21s ease-out, transform .21s ease-out, visibility 0s linear 0s !important; /* open ~210ms */
+  }
+  /* items start 12px lower */
+  .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang, .mmenu .mm-row2 > *, .mmenu .mm-foot,
+  html[dir] .mmenu .mm-label, html[dir] .mmenu nav > a, html[dir] .mmenu .mm-bottom-title, html[dir] .mmenu .mm-act > *, html[dir] .mmenu .mm-lang, html[dir] .mmenu .mm-row2 > *, html[dir] .mmenu .mm-foot{
+    transform:translateY(12px) !important;
+    transition:opacity .12s ease-out, transform .12s ease-out !important; /* close: quick, no stagger */
+  }
+  .mmenu.is-open .mm-label, .mmenu.is-open nav > a, .mmenu.is-open .mm-bottom-title, .mmenu.is-open .mm-act > *, .mmenu.is-open .mm-lang, .mmenu.is-open .mm-row2 > *, .mmenu.is-open .mm-foot,
+  html[dir] .mmenu.is-open .mm-label, html[dir] .mmenu.is-open nav > a, html[dir] .mmenu.is-open .mm-bottom-title, html[dir] .mmenu.is-open .mm-act > *, html[dir] .mmenu.is-open .mm-lang, html[dir] .mmenu.is-open .mm-row2 > *, html[dir] .mmenu.is-open .mm-foot{
+    transform:none !important;
+    transition:opacity .22s ease-out, transform .22s ease-out !important; /* each item ~220ms */
+  }
+  /* stagger ~30ms; the shorthand above resets delay, so delays use more specific selectors and come after it.
+     Last item starts at .12s + .22s = ~340ms total. */
+  .mmenu.is-open nav > a:nth-child(1), html[dir] .mmenu.is-open nav > a:nth-child(1){transition-delay:.03s !important}
+  .mmenu.is-open nav > a:nth-child(2), html[dir] .mmenu.is-open nav > a:nth-child(2){transition-delay:.06s !important}
+  .mmenu.is-open nav > a:nth-child(3), html[dir] .mmenu.is-open nav > a:nth-child(3){transition-delay:.09s !important}
+  .mmenu.is-open nav > a:nth-child(4), html[dir] .mmenu.is-open nav > a:nth-child(4){transition-delay:.12s !important}
+  .mmenu.is-open nav > a:nth-child(5), html[dir] .mmenu.is-open nav > a:nth-child(5){transition-delay:.15s !important}
+  .mmenu.is-open .mm-bottom-title, html[dir] .mmenu.is-open .mm-bottom-title{transition-delay:.12s !important}
+  .mmenu.is-open .mm-act > .btn-wa, html[dir] .mmenu.is-open .mm-act > .btn-wa{transition-delay:.12s !important}
+  .mmenu.is-open .mm-row2 > *, html[dir] .mmenu.is-open .mm-row2 > *{transition-delay:.12s !important}
+  .mmenu.is-open .mm-foot, html[dir] .mmenu.is-open .mm-foot{transition-delay:.12s !important}
+  @media (prefers-reduced-motion: reduce){
+    .mmenu, .mmenu[hidden], .mmenu.is-open, html[dir] .mmenu, html[dir] .mmenu[hidden], html[dir] .mmenu.is-open{transition:none !important; transform:none !important}
+    .mmenu .mm-label, .mmenu nav > a, .mmenu .mm-bottom-title, .mmenu .mm-act > *, .mmenu .mm-lang, .mmenu .mm-row2 > *, .mmenu .mm-foot,
+    html[dir] .mmenu .mm-label, html[dir] .mmenu nav > a, html[dir] .mmenu .mm-bottom-title, html[dir] .mmenu .mm-act > *, html[dir] .mmenu .mm-lang, html[dir] .mmenu .mm-row2 > *, html[dir] .mmenu .mm-foot,
+    .mmenu.is-open nav > a, html[dir] .mmenu.is-open nav > a{transition:none !important; transition-delay:0s !important; transform:none !important}
+  }
+  html.a11y-st .mmenu, html.a11y-st .mmenu[hidden], html.a11y-st .mmenu.is-open{transition:none !important; transform:none !important}
+  html.a11y-st .mmenu .mm-label, html.a11y-st .mmenu nav > a, html.a11y-st .mmenu .mm-bottom-title, html.a11y-st .mmenu .mm-act > *, html.a11y-st .mmenu .mm-lang, html.a11y-st .mmenu .mm-row2 > *, html.a11y-st .mmenu .mm-foot,
+  html.a11y-st .mmenu.is-open nav > a{transition:none !important; transition-delay:0s !important; transform:none !important}
+}

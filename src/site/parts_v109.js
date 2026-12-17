@@ -6,6 +6,7 @@
   const dlg=document.getElementById('cmodal');
   if(!m||!b) return;
   const closeMenu=()=>{
+    if(window.srulikMenu){ window.srulikMenu.closeNow(); return; }
     if(m.hidden) return;
     m.hidden=true;
     b.setAttribute('aria-expanded','false');

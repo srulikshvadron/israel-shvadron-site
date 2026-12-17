@@ -6,17 +6,17 @@ The business site of Srulik Shvadron (Hebrew at `/`, English at `/en`). It's a s
 
 | Path | What it is |
 |---|---|
-| `public/` | **What gets served.** Prebuilt pages (`index.html`, `en.html`, and the six legal pages in `legal/`: `he-` and `en-` privacy, terms, accessibility), favicons, `apple-touch-icon.png`, font, `brand/` logo, `robots.txt`, `sitemap.xml`, and the badge kit under `public/badge/` (served at `/badge/`). |
-| `api/contact.js` | The contact form endpoint (`POST /api/contact`): validation, honeypot, rate limit, consent for tips, owner email plus a visitor confirmation through Resend. `GET`/`HEAD` redirect (308) to `/#contact`. |
+| `public/` | **What gets served.** Prebuilt pages (`index.html`, `en.html`, `legal.html`), favicons, font, `brand/` logo, `robots.txt`, `sitemap.xml`, and the badge kit under `public/badge/` (served at `/badge/`). |
+| `api/contact.js` | The contact form endpoint (`POST /api/contact`): validation, honeypot, rate limit, owner email plus a visitor confirmation through Resend. |
 | `src/site/` | Editable source and `build.py`. Not served. |
 | `src/badge/` | Source of the "built by" badge kit (`badge_src.py`, `make_badge.py`). Writes into `public/badge/`. |
-| `src/tools/devserver.js` | Local server with the same page rewrites plus the API (it does not emulate the `vercel.json` headers or trailing-slash redirects). `MOCK=1` fakes Resend so nothing is sent. |
-| `vercel.json` | Static deploy, no framework, serves `public/`. Rewrites `/en` and the legal pages (`/privacy`, `/en/privacy`, …), `trailingSlash: false` (a URL with a trailing slash redirects to the one without), and the security headers (CSP with script hashes, nosniff, frame deny, referrer policy, permissions policy, HSTS without preload). |
+| `src/tools/devserver.js` | Local server with the same rewrites plus the API. `MOCK=1` fakes Resend so nothing is sent. |
+| `vercel.json` | Static deploy, no framework, serves `public/`, with the `/en` and legal-page rewrites. |
 
 ## Editing
 
 - Copy (Hebrew and English): `src/site/copy_v8.py`
-- Legal pages: `src/site/legal_content.py` (draft text, to be reviewed by a lawyer)
+- Legal pages: `src/site/legal_content.py`
 - Layout: `src/site/body_v8.py`
 - Styles and scripts: `src/site/parts_*.css`, `parts_js.js`
 
@@ -24,13 +24,9 @@ Then rebuild and commit the result in `public/`:
 
 ```bash
 python3 src/badge/make_badge.py   # only if the badge changed
-python3 src/site/build.py         # writes public/index.html, en.html, legal/*.html, js/, robots.txt, apple-touch-icon.png
+python3 src/site/build.py         # writes public/index.html, en.html, legal.html
 MOCK=1 PORT=8812 node src/tools/devserver.js   # preview at http://127.0.0.1:8812
 ```
-
-Do not set `PREVIEW=1` for a real build: it adds `noindex` and a preview label to the pages.
-
-**Script hashes:** the CSP in `vercel.json` allows each inline script by sha256. If you change any inline `<script>` (files `src/site/parts_*.js`, or `parts_head.html`), rebuild and update the hash list in `vercel.json`, otherwise the script is blocked in the browser.
 
 Vercel doesn't run a build step: `public/` is committed prebuilt, and a push to `main` deploys it.
 

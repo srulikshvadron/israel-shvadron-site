@@ -5,7 +5,7 @@
 <div class="bg"><div class="grid"></div><div class="aurora"></div><div class="noise"></div></div>
 <header class="site-header" id="top" style="--hp:0"><div class="hb"></div>
   <div class="wrap hin">
-    <div class="logo-slot"><a class="brand logo-scale" id="home" href="{{HOME}}" aria-label="Srulik"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{LOGO_B64}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
+    <div class="logo-slot"><a class="brand logo-scale" id="home" href="{{HOME}}" aria-label="{{BRANDARIA}}"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{LOGO_B64}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
     <div class="hact">
       <a class="back" id="back" href="{{HOME}}">{{BACK}}</a>
       {{LANGLINK}}
@@ -19,11 +19,72 @@
   <span class="ftag">{{TAG}}</span>
   <span>{{COPY}}</span>
   <nav class="legal" id="legalnav" aria-label="{{INFO}}">{{NAV}}</nav>
-  <div class="fbadge" id="fbadge">{{BADGE}}</div>
+  <div class="fbadge" id="fbadge"><img class="flogo-plain" id="flogo" src="data:image/png;base64,{{LOGO_B64}}" width="769" height="443" alt="Srulik" decoding="async"></div>
 </div></footer>
 <script>
 const $=id=>document.getElementById(id);
 if($('flogo')) $('flogo').src=$('hlogo').src;
 {{A11YJS}}</script>
-</body>
-</html>
+<script>
+/* v114n legal: same float scroll hide as the home pages */
+
+/* v114n: floating buttons (mobile WhatsApp + accessibility; desktop accessibility) hide on scroll down,
+   reappear on scroll up. Slide down + fade (~230ms), both as one group. Always visible near the top.
+   Hidden while the mobile drawer or the contact popup is open. Kept visible while a float / the
+   accessibility panel has keyboard focus or the panel is open; any Tab press brings them back so they
+   stay reachable. Hidden floats are inert (not tabbable / clickable). */
+(()=>{
+  const root=document.documentElement;
+  const a11y=document.getElementById('a11y');
+  const fabWrap=document.querySelector('aside.fab-lm');
+  const a11yBtn=document.getElementById('a11yBtn');
+  const menu=document.getElementById('mmenu');
+  if(!a11y && !fabWrap) return;
+  const TH=9, TOP=120;
+  let lastY=Math.max(0,scrollY), hidden=false, kb=false, raf=0;
+  const floats=[a11y,fabWrap].filter(Boolean);
+  const inFloat=el=>!!(el && el.closest && el.closest('.a11y, .fab-lm, .fab'));
+  const a11yOpen=()=>!!(a11yBtn && a11yBtn.getAttribute('aria-expanded')==='true');
+  const menuOpen=()=>root.classList.contains('menu-open') || !!(menu && !menu.hidden && menu.classList.contains('is-open'));
+  const focusInside=()=>inFloat(document.activeElement) && document.activeElement!==document.body;
+  const apply=h=>{
+    if(h===hidden) return;
+    hidden=h;
+    root.classList.toggle('floats-hide', h);
+    floats.forEach(el=>{ if(h) el.setAttribute('inert',''); else el.removeAttribute('inert'); });
+  };
+  const evaluate=(dy)=>{
+    const y=Math.max(0,scrollY);
+    if(menuOpen()){ apply(true); return; }
+    if(a11yOpen() || focusInside() || kb){ apply(false); return; }
+    if(y<TOP){ apply(false); return; }
+    if(dy>TH) apply(true);
+    else if(dy<-TH) apply(false);
+  };
+  const onScroll=()=>{
+    raf=0;
+    if(document.body.style.position==='fixed') return; /* drawer scroll lock: ignore */
+    const y=Math.max(0,scrollY);
+    const dy=y-lastY;
+    if(Math.abs(dy)>TH) lastY=y;
+    evaluate(dy);
+  };
+  addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(onScroll); },{passive:true});
+  addEventListener('keydown',e=>{
+    if(e.key!=='Tab' || menuOpen()) return;
+    if(kb) return;
+    kb=true; evaluate(0);
+  }, true);
+  addEventListener('pointerdown',e=>{ if(kb && !inFloat(e.target)){ kb=false; } }, true);
+  addEventListener('focusin',e=>{ if(inFloat(e.target)) evaluate(0); });
+  addEventListener('focusout',()=>setTimeout(()=>evaluate(0),0));
+  if(a11yBtn){
+    new MutationObserver(()=>evaluate(0)).observe(a11yBtn,{attributes:true,attributeFilter:['aria-expanded']});
+  }
+  /* NOTE: do not reset lastY here. Other scripts toggle root classes (fab-off etc.) on scroll,
+     and that mutation can run before our rAF scroll handler, which would zero the scroll delta. */
+  new MutationObserver(()=>evaluate(0)).observe(root,{attributes:true,attributeFilter:['class']});
+  if(menu) new MutationObserver(()=>evaluate(0)).observe(menu,{attributes:true,attributeFilter:['hidden','class']});
+  evaluate(0);
+})();
+</script>

@@ -27,18 +27,18 @@ def a11y_html(t):
 def header(t,l,home='#about',navbase=''):
     links=''.join(f'<a href="{navbase}{h}">{x}</a>' for h,x in t['nav'])
     W=wa(l)
+    LOGO_LINE=f'''    <div class="logo-slot"><a class="brand logo-scale" href="#top" aria-label="{t['brand_aria']}"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{{{LOGO_B64}}}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>'''
+    HEBTN=('<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="' + t['menu_open'] + '" data-open="' + t['menu_open'] + '" data-close="' + t['menu_close'] + '"><span></span><span></span><span></span></button>') if l=='he' else ''
+    ENBTN='' if l=='he' else ('      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="' + t['menu_open'] + '" data-open="' + t['menu_open'] + '" data-close="' + t['menu_close'] + '"><span></span><span></span><span></span></button>\n')
+    HACT_HTML='\n'.join([f'''    <div class="hact">{HEBTN}''', f'''      <a class="lang" href="{t['lang_href']}" hreflang="{t['lang_code']}" lang="{t['lang_code']}" aria-label="{t['lang_aria']}">{t['lang_short']}</a>''', f'''      <a class="nav-cta" href="{W}" target="_blank" rel="noopener"><span class="d" aria-hidden="true"></span>{t['nav_cta']}{nw(l)}</a>''', f'''{ENBTN}    </div>'''])
     return f'''<a class="skip" href="#main">{t['skip']}</a>
 {a11y_html(t)}
 <aside class="fab-lm" aria-label="{FABLM[l]}"><a class="fab" id="fab" href="{W}" target="_blank" rel="noopener" aria-label="{t['fab']} {NW[l]}">{{{{WA}}}}</a></aside>
 <header class="site-header" id="top"><div class="hb"></div>
   <div class="wrap hin">
-    <div class="logo-slot"><a class="brand logo-scale" href="{home}" aria-label="{t['brand_aria']}"><span class="logo-tile"><img id="hlogo" src="data:image/png;base64,{{{{LOGO_B64}}}}" alt="Srulik" width="769" height="443" decoding="sync"></span></a></div>
+{HACT_HTML if l=='he' else LOGO_LINE}
     <nav class="links" aria-label="{t['nav_label']}">{links}</nav>
-    <div class="hact">
-      <a class="lang" href="{t['lang_href']}" hreflang="{t['lang_code']}" lang="{t['lang_code']}" aria-label="{t['lang_aria']}">{t['lang_short']}</a>
-      <a class="nav-cta" href="{W}" target="_blank" rel="noopener"><span class="d" aria-hidden="true"></span>{t['nav_cta']}{nw(l)}</a>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="{t['menu_open']}" data-open="{t['menu_open']}" data-close="{t['menu_close']}"><span></span><span></span><span></span></button>
-    </div>
+{LOGO_LINE if l=='he' else HACT_HTML}
   </div>
 </header>
 <div class="mmenu" id="mmenu" hidden>
@@ -54,7 +54,7 @@ def footer(t):
   <span class="ftag">{t['foot_tag']}</span>
   <span>{t['foot_copy']}{(' · ' + t['foot_preview']) if os.environ.get('PREVIEW') else ''}</span>
   <nav class="legal" aria-label="{t['foot_nav']}">{''.join(f'<a href="{h}">{x}</a>' for h,x in t['legal'])}</nav>
-  <div class="fbadge">{badge_markup(t['lang_code'] and ('en' if t['lang_code']=='he' else 'he'), 'dark', 'full', img_id='flogo')}</div>
+  <div class="fbadge"><img class="flogo-plain" id="flogo" src="data:image/png;base64,{{{{LOGO_B64}}}}" width="769" height="443" alt="Srulik" decoding="async"></div>
 </div></footer>'''
 
 DI={ # tiny line icons for the demo sidebar
@@ -144,12 +144,28 @@ def body(l):
 
 <!-- 2 -->
 <section class="sec sitsec" id="services"><div class="wrap">
+  <div class="sit-intro">
   <div class="sec-head rv"><div class="kicker">{t['s2k']}</div><h2>{t['s2h']}</h2>{'<p class="lead">'+t['s2l']+'</p>' if t.get('s2l') else ''}</div>
+  <div class="chaos-ill rv" aria-hidden="true">
+    <div class="ci-stage">
+      <div class="ci-row ci-top">
+        <div class="cc c-xl"><div class="fn"><span class="ficon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12l6 6M15 12l-6 6"/></svg>{'<span class="fext" lang="en">'+t['ci']['ext']+'</span>' if t['ci'].get('ext') else ''}</span><span class="fname">{t['ci']['file']}</span></div><div class="xg"><i></i><i></i><i class="bad"></i><i></i><i></i><i class="bad"></i><i></i><i></i><i></i><i class="bad"></i><i></i><i></i></div><small>{t['ci']['upd']}</small></div>
+        <div class="cc c-ask">{t['ci']['ask']}</div>
+      </div>
+      <div class="ci-row ci-mid">
+        <div class="cc c-n2">{t['ci']['n2']}</div>
+        <div class="cc c-n1">{t['ci']['n1']}</div>
+      </div>
+      <div class="ci-row ci-bot">
+        <div class="cc c-wa"><div class="wh"><b>{t['ci']['grp']}</b><span>{t['ci']['unread']}</span></div><div class="bb">{t['ci']['m1']}</div><div class="bb">{t['ci']['m2']}</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
   <div class="sitbox rv" id="sit">
     <div class="sit-tabs" role="tablist" aria-label="{t['tabs_label']}">{tabs}</div>
     <div class="sit-panel">
       <div class="sit-track swipe" id="sitTrack">{cards}</div>
-      <a class="sit-go" href="#contact">{t['s2cta']} <span>{arr}</span></a>
     </div>
   </div>
   <p class="sample-note">{t['sample_note']}</p>

@@ -3,7 +3,7 @@ from copy_v8 import T
 V9 = {
 'he': {
  # header: short, one primary CTA
- 'nav': [('#services','תחומי פעילות'),('#how','איך מתחילים'),('#faq','שאלות נפוצות'),('#about','אודות')],
+ 'nav': [('#services','תחומי פעילות'),('#how','איך מתחילים'),('#about','אודות'),('#faq','שאלות נפוצות')],
  'sample': 'תצוגת דמו. נתונים לדוגמה בלבד.',
  'dash_aria': 'תצוגת דמו של מערכת ניהול מותאמת: הזמנות, לקוחות, מלאי וחיוב, עם נתונים לדוגמה בלבד.',
  'dash_title': 'מערכת ניהול',
@@ -48,7 +48,7 @@ V9 = {
  'ck': '09 · יצירת קשר',
 },
 'en': {
- 'nav': [('#services','Areas of work'),('#how','How we start'),('#faq','FAQ'),('#about','About')],
+ 'nav': [('#services','Areas of work'),('#how','How we start'),('#about','About'),('#faq','FAQ')],
  'sample': 'Demo view. Sample data only.',
  'dash_aria': 'Demo view of a custom management system: orders, customers, stock and billing, with sample data only.',
  'dash_title': 'Management system',
@@ -105,6 +105,7 @@ V91 = {
  'dash_items': [('קמח',78,''),('שמן',52,''),('אריזות',14,'מלאי נמוך')],
  'dash_feed_items': ['הזמנה #1041 נקלטה','קבלה הופקה להזמנה #1038','התראת מלאי: אריזות'],
  's2h': 'איפה <span class="g">העבודה נתקעת.</span>',
+ 'ci': {'file':'לקוחות_סופי_2','ext':'xlsx','upd':'עודכן לפני 3 שבועות','ask':'איפה הקובץ המעודכן?','n1':'להתקשר לדוד,<br>מחכה לתשובה','n2':'הזמנה 481<br>שולמה?','grp':'קבוצת העסק','unread':'214 הודעות שלא נקראו','m1':'מי טיפל בלקוח מהבוקר?','m2':'זה לא אצלי, תשאלו את רונית','cap':'כך זה נראה כשהעבודה מפוזרת בין קבצים, פתקים והודעות. איור להמחשה, עם נתוני דוגמה.'},
  's2l': 'אלה המצבים שמנהלים מתארים בשיחה הראשונה, וכך הם נראים אחרי שהמערכת במקום.',
  'golive': '',
  'sample_note': 'המסכים להמחשה בלבד, עם נתוני דוגמה.',
@@ -170,6 +171,7 @@ V91 = {
  'dash_items': [('Flour',78,''),('Oil',52,''),('Packaging',14,'Low stock')],
  'dash_feed_items': ['Order #1041 received','Receipt issued for order #1038','Stock alert: packaging'],
  's2h': 'Where the work <span class="g">gets stuck.</span>',
+ 'ci': {'file':'clients_final_2.xlsx','upd':'Updated 3 weeks ago','ask':'Where is the updated file?','n1':'Call David,<br>waiting for a reply','n2':'Order 481,<br>paid?','grp':'Business group','unread':'214 unread messages','m1':'Who handled this morning\'s client?','m2':'Not me, ask Ronit','cap':'This is what it looks like when the work is spread across files, notes and messages. Illustration with sample data.'},
  's2l': 'These are the situations managers describe on the first call, and how they look once the system is in place.',
  'golive': '',
  'sample_note': 'The screens are illustrative, with sample data.',

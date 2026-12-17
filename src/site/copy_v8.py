@@ -28,7 +28,7 @@ T={
 'he':{
  'title':'שרוליק שוודרון | השותף הטכנולוגי של ארגונים ללא מחלקת פיתוח',
  'desc':'מערכות תוכנה מותאמות לארגונים שאין להם מחלקת פיתוח: הזמנות, גבייה, משמרות, מלאי, תרומות ודוחות, במערכת אחת שנבנית סביב הדרך שבה אתם עובדים. אפיון · פיתוח · הטמעה · ליווי.',
- 'skip':'דילוג לתוכן','brand_aria':'שרוליק, אודות',
+ 'skip':'דילוג לתוכן','brand_aria':'שרוליק שוודרון – לראש הדף',
  'nav':[('#services','תחומי פעילות'),('#how','תהליך העבודה'),('#products','פתרונות בפיתוח'),('#about','אודות'),('#contact','יצירת קשר')],
  'nav_label':'ניווט ראשי','menu_open':'פתיחת תפריט','menu_close':'סגירת תפריט','menu_title':'תפריט',
  'lang_href':'/en','lang_code':'en','lang_short':'EN','lang_long':'English','lang_aria':'EN, English version',
@@ -90,7 +90,7 @@ T={
 'en':{
  'title':'Srulik Shvadron | The technology partner for organizations without a development team',
  'desc':'Custom software for organizations without a development team: orders, collections, shifts, inventory, donations and reports, in one system built around the way you work. Specification · Development · Implementation · Support.',
- 'skip':'Skip to content','brand_aria':'Srulik, About',
+ 'skip':'Skip to content','brand_aria':'Srulik Shvadron – back to top',
  'nav':[('#services','Capabilities'),('#how','How we work'),('#products','In development'),('#about','About'),('#contact','Contact')],
  'nav_label':'Main navigation','menu_open':'Open menu','menu_close':'Close menu','menu_title':'Menu',
  'lang_href':'/','lang_code':'he','lang_short':'עב','lang_long':'עברית','lang_aria':'עב, גרסה בעברית',
