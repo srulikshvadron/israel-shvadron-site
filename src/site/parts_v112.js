@@ -320,7 +320,7 @@
     }
     ready=true;
     startAuto();
-    return {go, index:()=>cur, destroy(){ clearInterval(timer); }};
+    return {go, index:()=>cur, destroy(){ clearInterval(timer); }, stop(){ manual=true; clearInterval(timer); timer=null; }};
   };
 
   /* ---- hero demo ---- */
@@ -330,7 +330,7 @@
     const track=dash.querySelector('.dash-track')||dash;
     const tabs=[...set.querySelectorAll('.dtab')];
     const slides=[...track.querySelectorAll('.dwin')].filter(el=>!el.hasAttribute('data-clone'));
-    window.srulikLoopCarousel({
+    window.srulikHeroCarousel = window.srulikLoopCarousel({
       viewport:dash,
       track,
       slides,

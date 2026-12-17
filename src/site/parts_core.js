@@ -28,16 +28,102 @@ const $=id=>document.getElementById(id);
 })();
 /* ---------- v8: mobile menu ---------- */
 (()=>{ const b=$('burger'), m=$('mmenu'); if(!b) return;
-  const set=o=>{ m.hidden=!o; b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?b.dataset.close:b.dataset.open); document.documentElement.classList.toggle('menu-open',o); if(o) m.querySelector('a').focus(); };
-  b.addEventListener('click',()=>set(m.hidden));
+  /* v114: animated open/close (slide + fade). hidden is kept for a11y but applied after the close transition. */
+  const root=document.documentElement;
+  const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('a11y-st');
+  let closeT=0, lockY=null;
+  /* v114 full menu: while open, everything outside the header and the panel is inert, and inside the header
+     only the burger stays tabbable (in Hebrew the logo follows the burger in DOM order and used to catch Tab). */
+  let bgSaved=[];
+  const bgInert=on=>{
+    if(on){
+      if(bgSaved.length) return;
+      const hdr=b.closest('header');
+      const mark=el=>{ if(el===hdr || el===m || el===bd || el.hasAttribute('inert') || el.tagName==='SCRIPT' || el.tagName==='STYLE') return; el.setAttribute('inert',''); bgSaved.push(el); };
+      [...document.body.children].forEach(mark);
+      if(hdr) [...hdr.querySelectorAll('a[href],button,input,[tabindex]')].forEach(el=>{ if(el!==b && !el.contains(b)) mark(el); });
+    }else{
+      bgSaved.forEach(el=>el.removeAttribute('inert')); bgSaved=[];
+    }
+  };
+  /* v114 android: non-layout-changing scroll lock. No body position:fixed (that collapsed the document and
+     reset scrollY to 0, which made the header-shrink var --hp recompute), no scrollTo on close.
+     html.menu-locked gets overflow:hidden (CSS); touch gestures outside the panel are cancelled; keyboard
+     scroll keys are blocked outside the panel. scrollY never changes. */
+  let locked=false;
+  const inPanel=t=>!!(t && t.closest && (t.closest('#mmenu')===m));
+  const blockTouch=e=>{ if(locked && !inPanel(e.target) && e.cancelable) e.preventDefault(); };
+  const blockKeys=e=>{
+    if(!locked) return;
+    if([' ','PageDown','PageUp','Home','End','ArrowDown','ArrowUp'].includes(e.key) && !inPanel(e.target) && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) e.preventDefault();
+  };
+  const lock=()=>{
+    if(locked) return;
+    locked=true; lockY=scrollY;
+    root.classList.add('menu-locked');
+    document.addEventListener('touchmove',blockTouch,{passive:false});
+    document.addEventListener('wheel',blockTouch,{passive:false});
+    document.addEventListener('keydown',blockKeys);
+  };
+  const unlock=()=>{
+    if(!locked) return;
+    locked=false; lockY=null;
+    root.classList.remove('menu-locked');
+    document.removeEventListener('touchmove',blockTouch,{passive:false});
+    document.removeEventListener('wheel',blockTouch,{passive:false});
+    document.removeEventListener('keydown',blockKeys);
+  };
+  const set=o=>{
+    clearTimeout(closeT);
+    b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?b.dataset.close:b.dataset.open);
+    if(o){
+      lock();
+      m.hidden=false;
+      m.removeAttribute('inert');
+      root.classList.add('menu-open');
+      bgInert(true); /* v114 full menu: keep the header logo / skip link out of the Tab order (Hebrew Tab bug) */
+      /* fade: make sure the closed state (opacity 0) is rendered before the open class starts the transition */
+      m.classList.remove('is-open'); bd.classList.remove('is-open');
+      void m.offsetWidth;
+      requestAnimationFrame(()=>{ void m.offsetWidth; requestAnimationFrame(()=>{
+        if(b.getAttribute('aria-expanded')!=='true') return;
+        bd.classList.add('is-open'); m.classList.add('is-open');
+      }); });
+      m.querySelector('a').focus({preventScroll:true});
+    }else{
+      bgInert(false);
+      m.classList.remove('is-open');
+      root.classList.remove('menu-open'); bd.classList.remove('is-open');
+      m.setAttribute('inert','');
+      unlock(); /* release the scroll lock now, at the saved position, so a menu-link navigation that follows is not undone later */
+      const fin=()=>{ if(!m.classList.contains('is-open')){ m.hidden=true; } };
+      if(rm()) fin(); else closeT=setTimeout(fin,220); /* v114 full menu: fade out ~180ms */
+    }
+  };
+  m.setAttribute('inert','');
+  /* v114g: dim backdrop behind the drawer; tap closes */
+  const bd=document.createElement('div'); bd.className='mmenu-backdrop'; bd.setAttribute('aria-hidden','true');
+  m.parentNode.insertBefore(bd, m);
+  bd.addEventListener('click',()=>{ if(m.classList.contains('is-open')){ set(false); b.focus({preventScroll:true}); } });
+  b.addEventListener('click',()=>set(!m.classList.contains('is-open')));
+  /* focus trap while open: Tab cycles burger + drawer items */
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Tab'||!m.classList.contains('is-open')) return;
+    const items=[b,...m.querySelectorAll('a[href],button:not([disabled])')].filter(n=>n.getClientRects().length);
+    if(!items.length) return;
+    const first=items[0], last=items[items.length-1], ae=document.activeElement;
+    if(e.shiftKey && (ae===first || !items.includes(ae))){ e.preventDefault(); last.focus({preventScroll:true}); }
+    else if(!e.shiftKey && (ae===last || !items.includes(ae))){ e.preventDefault(); first.focus({preventScroll:true}); }
+  });
+  window.srulikMenu={close:()=>{ if(m.classList.contains('is-open')) set(false); }, closeNow:()=>{ if(!locked && m.hidden) return; clearTimeout(closeT); m.classList.remove('is-open'); root.classList.remove('menu-open'); m.setAttribute('inert',''); bgInert(false); m.hidden=true; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label',b.dataset.open); unlock(); bd.classList.remove('is-open'); }};
   m.addEventListener('click',e=>{ if(e.target.closest('a')) set(false); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden){ set(false); b.focus(); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden){ set(false); b.focus({preventScroll:true}); } });
   mq.addEventListener('change',()=>{ if(!mq.matches) set(false); });
 })();
 
 /* ---------- v4: header shrink (same easing as the original site) ---------- */
 (()=>{ const h=$('top'); let a=0, n=0, last=0, loop=0;
-  const target=()=>Math.min(1,Math.max(0,scrollY/100));
+  const target=()=>document.documentElement.classList.contains('menu-locked')||document.body.style.position==='fixed'?n:Math.min(1,Math.max(0,scrollY/100)); /* frozen while the mobile menu is open */
   const tick=t=>{ const dt=Math.min(64,t-(last||t)); last=t; let c=(n-a)*(1-Math.exp(-dt/50)); const m=dt/220; c=Math.max(-m,Math.min(m,c)); a+=c;
     if(Math.abs(n-a)<.002){ a=n; loop=0; last=0; } else loop=requestAnimationFrame(tick); h.style.setProperty('--hp',a.toFixed(4)); };
   const on=()=>{ n=target(); if(reduce){ a=n; h.style.setProperty('--hp',a); return; } if(!loop){ last=0; loop=requestAnimationFrame(tick); } };
