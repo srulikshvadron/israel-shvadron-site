@@ -137,6 +137,18 @@ print('apple-touch-icon.png',os.path.getsize(_icon_dst))
 open(os.path.join(PUB,'robots.txt'),'w').write(open('robots.txt').read())
 print('robots.txt')
 
+# sitemap.xml: only indexable pages (legal pages are noindex above; preview home pages are noindex too)
+from datetime import datetime, timezone
+_lastmod=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+_sitemap_entries=[] if os.environ.get('PREVIEW') else [
+    (SITE,'monthly','1'),(SITE+'/en','monthly','0.9')]
+_sitemap_body=''.join(
+    f'<url>\n<loc>{loc}</loc>\n<lastmod>{_lastmod}</lastmod>\n<changefreq>{freq}</changefreq>\n<priority>{pri}</priority>\n</url>\n'
+    for loc,freq,pri in _sitemap_entries)
+_sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+_sitemap_body+'</urlset>\n'
+open(os.path.join(PUB,'sitemap.xml'),'w').write(_sitemap)
+print('sitemap.xml',len(_sitemap_entries))
+
 # preview-only diagnostic badge (shows only with ?diag=1)
 if os.environ.get('PREVIEW'):
     _diag=open('parts_diag.js').read()
