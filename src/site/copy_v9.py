@@ -492,13 +492,13 @@ for l,d in V111.items():
 # ====================== v11.16: FAQ price filter, phone button, response-time line, subheading ======================
 V116 = {
 'he': {
- 'faq_price': 'אני לא בונה אתרי תדמית ולא מוכר מערכת מדף, העבודה היא על מערכות עבודה מותאמות. המחיר תלוי בהיקף: מספר המסכים, החיבורים והמשתמשים. אחרי שיחת היכרות תקבלו הצעת מחיר כתובה, לפני שמתחילים.',
+ 'faq_price': 'אין מחירון קבוע, כי כל פרויקט שונה. המחיר נקבע לפי היקף העבודה: מספר המסכים, החיבורים והמשתמשים. אחרי שיחת היכרות תקבלו הצעת מחיר כתובה, ושום דבר לא מתחיל לפני שאישרתם.',
  'tel_cta': '<span dir="ltr" style="unicode-bidi: isolate;">053-527-1942</span>',
  'response_time': 'חוזר לכל פנייה תוך יום עסקים.',
  'csub': 'וואטסאפ, טלפון או טופס, מה שנוח לכם.',
 },
 'en': {
- 'faq_price': "I don't build brochure websites or sell off-the-shelf software; this is custom operational software built for your workflow. The price depends on scope: the number of screens, integrations and users. After an intro call you will receive a written quote, before anything starts.",
+ 'faq_price': "There is no fixed price list, because every project is different. The price depends on scope: the number of screens, integrations and users. After an intro call you will receive a written quote, and nothing starts before you approve.",
  'tel_cta': '<span dir="ltr" style="unicode-bidi: isolate;">053-527-1942</span>',
  'response_time': 'I reply to every inquiry within one business day.',
  'csub': 'WhatsApp, phone, or the form — whatever is easiest for you.',
