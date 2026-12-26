@@ -52,6 +52,8 @@ def mkhead(l):
     h=re.sub(r'(<meta property="og:title" content=")[^"]*"',lambda m:m.group(1)+T[l]['title']+'"',h,count=1)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
     if l=='en': h=h.replace('<html lang="he" dir="rtl" data-build="v114">','<html lang="en" dir="ltr" data-build="v114">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
+    if not os.environ.get('PREVIEW'):
+        h+='<script defer src="/_vercel/insights/script.js"></script>\n'
     assert 'data:,' not in h
     return h
 def fill(b):
