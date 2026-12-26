@@ -222,6 +222,7 @@ def body(l):
     <div class="card ccard ccard-wa rv">
       <h3>{t['wa_t']}</h3><p>{t['wa_p']}</p>
       <div class="cbtns"><a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['wa_cta']}{nw(l)}</a>{tel_btn(t)}</div>
+      <p class="pline">{t['response_time']}</p>
       <a class="btn btn-ghost btn-details js-open-contact" href="#cform">{leave_cta}</a>
     </div>
     <div class="card ccard quiet rv">
