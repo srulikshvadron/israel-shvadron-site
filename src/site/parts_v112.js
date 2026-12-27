@@ -8,6 +8,7 @@
     const c=el.cloneNode(true);
     c.setAttribute('data-clone',kind);
     c.setAttribute('aria-hidden','true');
+    c.setAttribute('inert','');
     c.classList.remove('on');
     if(c.id) c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -149,6 +150,8 @@
         const on=i===cur;
         el.classList.toggle('on',on);
         el.setAttribute('aria-hidden',on?'false':'true');
+        if(on) el.removeAttribute('inert');
+        else el.setAttribute('inert','');
       });
       tabs.forEach((t,k)=>{
         const on=k===cur;

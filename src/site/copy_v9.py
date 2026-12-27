@@ -462,14 +462,14 @@ V108 = {
  'tel_aria': 'להתקשר לשרוליק',
  'f_tips': 'אשמח לקבל משרוליק עדכונים וטיפים',
  'f_tips_hint': 'לא חובה. אפשר להפסיק בכל רגע. פרטים ב<a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות<span class="nw">(נפתח בחלון חדש)</span></a>.',
- 'f_note': 'הפרטים משמשים רק כדי לחזור אליכם. <a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות<span class="nw">(נפתח בחלון חדש)</span></a>',
+ 'f_note': 'הפרטים משמשים כדי לחזור אליכם; עדכונים נשלחים רק אם סימנתם. <a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות<span class="nw">(נפתח בחלון חדש)</span></a>',
 },
 'en': {
  'tel_cta': 'Phone call',
  'tel_aria': 'Call Srulik',
  'f_tips': "I'd like to get updates and tips from Srulik",
  'f_tips_hint': 'Optional. You can stop anytime. Details in the <a href="/en/privacy" target="_blank" rel="noopener">privacy policy<span class="nw">(opens in a new window)</span></a>.',
- 'f_note': 'The details are only used so I can get back to you. <a href="/en/privacy" target="_blank" rel="noopener">Privacy policy<span class="nw">(opens in a new window)</span></a>',
+ 'f_note': 'Your details are used to get back to you; updates are sent only if you opt in. <a href="/en/privacy" target="_blank" rel="noopener">Privacy policy<span class="nw">(opens in a new window)</span></a>',
 },
 }
 for l,d in V108.items():
