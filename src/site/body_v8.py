@@ -73,7 +73,7 @@ def dash_win(d,i):
     items=''.join(f'<div class="di{" low" if tag else ""}"><span>{n}</span><i><u style="--w:{w}%"></u></i>{f"<small>{tag}</small>" if tag else ""}</div>' for n,w,tag in d['items'])
     import re as _re
     feed=''.join('<li>'+_re.sub(r'#\d+',lambda m:f'<bdi dir="ltr">{m.group(0)}</bdi>',x)+'</li>' for x in d['feed_items'])
-    return f'''<div class="dwin{" on" if i==0 else ""}" data-i="{i}" aria-hidden="{"false" if i==0 else "true"}">
+    return f'''<div class="dwin{" on" if i==0 else ""}" data-i="{i}" aria-hidden="{"false" if i==0 else "true"}"{" inert" if i else ""}>
   <div class="dbar"><b>{d['title']}</b><span class="dtag">{d['demo']}</span><span class="dots"><i></i><i></i><i></i></span></div>
   <div class="dbody">
     <aside class="dside">{nav}</aside>
