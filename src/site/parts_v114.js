@@ -164,9 +164,10 @@
     e.stopPropagation();
     const fromMenu=!!a.closest('#mmenu');
     if(fromMenu && window.srulikMenu) window.srulikMenu.close();
-    document.querySelectorAll('#services,#how,#tech,#about,.photo').forEach(n=>{n.style.contentVisibility='visible'});
+    document.querySelectorAll('#services,#how,#tech,#about,#faq,#contact,.photo').forEach(n=>{n.style.contentVisibility='visible'});
     if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
     const go=()=>{
+      if(typeof window.srulikSyncSheets==='function') window.srulikSyncSheets();
       const hdr=parseFloat(getComputedStyle(root).getPropertyValue('--hdr'))||0;
       // #top is the fixed header itself: its rect is viewport-relative, so go to the very top
       const tgt=()=> id==='top' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top+scrollY-hdr));

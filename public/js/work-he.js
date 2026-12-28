@@ -152,19 +152,7 @@ function reveal(){ const H=innerHeight; for(const el of revEls){ const r=el.getB
   if(!on && r.top<H*0.9 && r.bottom>H*0.06){ el.classList.add('in'); markRev(el); } } }
 addEventListener('focusin',e=>{ const rv=e.target.closest&&e.target.closest('.rv'); if(rv){ rv.classList.add('in'); markRev(rv); } });
 addEventListener('pageshow',e=>{ if(e.persisted) revEls.forEach(el=>{ if(revDone.has(el.dataset.revealId)) el.classList.add('in'); }); });
-let rr=0; addEventListener('scroll',()=>{ if(!rr) rr=requestAnimationFrame(()=>{rr=0;reveal();stepsProg();}) },{passive:true}); addEventListener('resize',()=>{ reveal(); stepsProg(); }); reveal();
-// steps: light up sequentially as you scroll (mobile line fills + quiet --how-p)
-const steps=$('steps'), stepEls=steps?[...steps.querySelectorAll('.step')]:[];
-function stepsProg(){
-  if(!steps) return;
-  const r=steps.getBoundingClientRect(), H=innerHeight;
-  const p=Math.min(1,Math.max(0,(H*0.82-r.top)/(r.height+H*0.18)));
-  const ps=p.toFixed(4);
-  steps.style.setProperty('--sp',ps);
-  steps.style.setProperty('--how-p-target',ps);
-  if(reduce) steps.style.setProperty('--how-p',ps);
-  stepEls.forEach((s,i)=>s.classList.toggle('lit', mq.matches ? p>(i+0.35)/stepEls.length : p>i*0.22));
-}
+let rr=0; addEventListener('scroll',()=>{ if(!rr) rr=requestAnimationFrame(()=>{rr=0;reveal();}) },{passive:true}); addEventListener('resize',reveal); reveal();
 // AI flow pulse
 const fl=[...document.querySelectorAll('.flowline span')]; let fi=0; const vis=new Set(); if(!reduce) setInterval(()=>{ if(!vis.has('fl')) return; fl.forEach((s,i)=>s.classList.toggle('pulse',i===fi)); fi=(fi+1)%fl.length},700);
 // uptime blips
