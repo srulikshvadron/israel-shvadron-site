@@ -141,16 +141,30 @@ document.querySelectorAll('.swipe').forEach(sw=>{
 });
 // reveal by vertical position only (works for cards inside horizontal swipers)
 // replays: enter when inside 90% band, reset only when fully out of view (hysteresis = no flicker)
+const REV_KEY='srulik-revealed-v116';
+let revDone=new Set(); try{ revDone=new Set(JSON.parse(sessionStorage.getItem(REV_KEY)||'[]')); }catch(_){}
 const revEls=[...document.querySelectorAll('.rv,#fit,#steps,.tl')];
+revEls.forEach((el,i)=>{ if(!el.dataset.revealId) el.dataset.revealId='rv'+i; if(revDone.has(el.dataset.revealId)) el.classList.add('in'); });
+const markRev=el=>{ if(!el.dataset.revealId) return; revDone.add(el.dataset.revealId); try{ sessionStorage.setItem(REV_KEY,JSON.stringify([...revDone])); }catch(_){} };
 function reveal(){ const H=innerHeight; for(const el of revEls){ const r=el.getBoundingClientRect(), on=el.classList.contains('in');
   if(reduce){ if(!on) el.classList.add('in'); continue; }
-  if(!on && r.top<H*0.9 && r.bottom>H*0.06) el.classList.add('in');
-  else if(on && (r.bottom<-40 || r.top>H+40)) el.classList.remove('in'); } }
-let rr=0; addEventListener('scroll',()=>{ if(!rr) rr=requestAnimationFrame(()=>{rr=0;reveal();stepsProg();}) },{passive:true}); addEventListener('resize',reveal);
-// steps: light up sequentially as you scroll (mobile line fills)
-const steps=$('steps'), stepEls=[...steps.querySelectorAll('.step')];
-function stepsProg(){ const r=steps.getBoundingClientRect(), H=innerHeight; const p=Math.min(1,Math.max(0,(H*0.75-r.top)/r.height)); steps.style.setProperty('--sp',p.toFixed(3));
-  stepEls.forEach((s,i)=>s.classList.toggle('lit', mq.matches ? p>(i/stepEls.length) : steps.classList.contains('in') && p>i*0.12)); }
+  if(revDone.has(el.dataset.revealId)){ if(!on) el.classList.add('in'); continue; }
+  if(!on && r.top<H*0.9 && r.bottom>H*0.06){ el.classList.add('in'); markRev(el); } } }
+addEventListener('focusin',e=>{ const rv=e.target.closest&&e.target.closest('.rv'); if(rv){ rv.classList.add('in'); markRev(rv); } });
+addEventListener('pageshow',e=>{ if(e.persisted) revEls.forEach(el=>{ if(revDone.has(el.dataset.revealId)) el.classList.add('in'); }); });
+let rr=0; addEventListener('scroll',()=>{ if(!rr) rr=requestAnimationFrame(()=>{rr=0;reveal();stepsProg();}) },{passive:true}); addEventListener('resize',()=>{ reveal(); stepsProg(); }); reveal();
+// steps: light up sequentially as you scroll (mobile line fills + quiet --how-p)
+const steps=$('steps'), stepEls=steps?[...steps.querySelectorAll('.step')]:[];
+function stepsProg(){
+  if(!steps) return;
+  const r=steps.getBoundingClientRect(), H=innerHeight;
+  const p=Math.min(1,Math.max(0,(H*0.82-r.top)/(r.height+H*0.18)));
+  const ps=p.toFixed(3);
+  steps.style.setProperty('--sp',ps);
+  steps.style.setProperty('--how-p',ps);
+  root.style.setProperty('--how-p',ps);
+  stepEls.forEach((s,i)=>s.classList.toggle('lit', mq.matches ? p>(i+0.35)/stepEls.length : p>i*0.22));
+}
 // AI flow pulse
 const fl=[...document.querySelectorAll('.flowline span')]; let fi=0; const vis=new Set(); if(!reduce) setInterval(()=>{ if(!vis.has('fl')) return; fl.forEach((s,i)=>s.classList.toggle('pulse',i===fi)); fi=(fi+1)%fl.length},700);
 // uptime blips

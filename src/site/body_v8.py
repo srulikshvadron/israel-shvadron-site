@@ -1,6 +1,6 @@
 import os, sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','badge'))
 from badge_src import markup as badge_markup, CSS as BADGE_CSS
-from copy_v8 import T, SIT, wa, PHONE, TEL
+from copy_v8 import T, SIT, wa, PHONE, TEL, CONTACT_EMAIL
 FABLM={'he':'יצירת קשר','en':'Contact'}
 NW={'he':'(נפתח בחלון חדש)','en':'(opens in a new window)'}
 def nw(l): return f'<span class="nw">{NW[l]}</span>'
@@ -8,6 +8,13 @@ TEL_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="cu
 def tel_btn(t, extra=''):
     cls='btn btn-ghost btn-tel' + ((' '+extra) if extra else '')
     return f'<a class="{cls}" href="tel:{TEL}" aria-label="{t["tel_aria"]}">{TEL_ICON}{t["tel_cta"]}</a>'
+def contact_channels(t):
+    return f'''<div class="contact-channels">
+  <a class="contact-line" href="tel:{TEL}" dir="ltr">{PHONE}</a>
+  <button type="button" class="btn-copy" data-copy="{PHONE}" data-copy-ok="{t['copy_phone_ok']}">{t['copy_phone_btn']}</button>
+  <a class="contact-line" href="mailto:{CONTACT_EMAIL}" dir="ltr">{CONTACT_EMAIL}</a>
+  <button type="button" class="btn-copy" data-copy="{CONTACT_EMAIL}" data-copy-ok="{t['copy_email_ok']}">{t['copy_email_btn']}</button>
+</div>'''
 import copy_v9  # merges the v9 copy into T
 A11Y_ICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg>'
 def a11y_html(t):
@@ -107,7 +114,7 @@ def how3_html(t):
 def body(l):
     t=T[l]; S=SIT[l]; W=wa(l); arr='←' if l=='he' else '→'
     tabs=''.join(f'<button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}" style="--h:{h}"><span class="tg">{tg}</span><span class="tt">{tt}</span></button>' for i,(k,v,h,tg,tt,ch) in enumerate(S))
-    cards=''.join(f'''<div class="sit-card{" on" if i==0 else ""}" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}" data-v="{v}" style="--h:{h}">
+    cards=''.join(f'''<div class="sit-card rv{" d"+str(min(i,3)) if i else ""}{" on" if i==0 else ""}" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}" data-v="{v}" style="--h:{h}">
       <div class="tag">{tg}</div><h3>{tt}</h3>
       <div class="mini"><div class="mbar"><span class="mt"></span></div><div class="view"></div></div>
       <p class="chg">{ch}</p>
@@ -177,6 +184,7 @@ def body(l):
 
 <!-- 5 -->
 <section class="sec" id="how"><div class="wrap">
+  <div class="how-scroll-prog" aria-hidden="true"><span></span></div>
   <div class="sec-head rv"><div class="kicker">{t['howk']}</div><h2>{t['howh']}</h2><p class="lead">{t['howl']}</p></div>
   <div class="steps steps3 rvs" id="steps"><div class="prog"></div>
 {how3_html(t)}  </div>
@@ -223,6 +231,7 @@ def body(l):
       <h3>{t['wa_t']}</h3><p>{t['wa_p']}</p>
       <div class="cbtns"><a class="btn btn-wa" href="{W}" target="_blank" rel="noopener">{{{{WA}}}}{t['wa_cta']}{nw(l)}</a>{tel_btn(t)}</div>
       <p class="pline">{t['response_time']}</p>
+      {contact_channels(t)}
       <a class="btn btn-ghost btn-details js-open-contact" href="#cform">{leave_cta}</a>
     </div>
     <div class="card ccard quiet rv">
@@ -258,6 +267,7 @@ def body(l):
   </div>
 </div></section>
 </main>
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite" hidden></div>
 <dialog id="cmodal" class="cmodal" aria-labelledby="cmodal-title" aria-modal="true">
   <button type="button" class="cmodal-close" id="cmodal-close" aria-label="{close_aria}"><span aria-hidden="true">✕</span></button>
   <h2 id="cmodal-title">{t['ch']}</h2>
@@ -267,5 +277,5 @@ def body(l):
 
 
 {footer(t)}
-<script>const I18N={{lang:'{l}',sending:{t['f_sending']!r},submit:{t['f_submit']!r},ok:{t['ok']!r},okc:{t['ok_conf']!r},err:{t['err']!r},econtact:{t['err_contact']!r},ename:{t['err_name']!r},emsg:{t['err_msg']!r},dside:{('תפריט ההדגמה' if l=='he' else 'Demo menu')!r},sit:{t['tabs_label']!r}}};</script>
+<script>const I18N={{lang:'{l}',sending:{t['f_sending']!r},submit:{t['f_submit']!r},ok:{t['ok']!r},okc:{t['ok_conf']!r},err:{t['err']!r},econtact:{t['err_contact']!r},ename:{t['err_name']!r},emsg:{t['err_msg']!r},copyOk:{t['copy_ok']!r},dside:{('תפריט ההדגמה' if l=='he' else 'Demo menu')!r},sit:{t['tabs_label']!r}}};</script>
 '''

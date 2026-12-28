@@ -267,7 +267,7 @@
     if(h===hidden) return;
     hidden=h;
     if(h){
-      root.classList.add('floats-hide');
+      root.classList.add('floats-hide','floats-hide-from-scroll');
       floats.forEach(el=>el.setAttribute('inert',''));
       clearTimeout(goneT);
       goneT=setTimeout(()=>{ if(hidden) floats.forEach(el=>el.classList.add('floats-gone')); }, HIDE_MS+40);
@@ -275,7 +275,7 @@
       setGone(false); /* visible again before the show transition starts */
       floats.forEach(el=>el.removeAttribute('inert'));
       void root.offsetWidth;
-      root.classList.remove('floats-hide');
+      root.classList.remove('floats-hide','floats-hide-from-scroll');
     }
   };
   /* decide from non-scroll conditions; dirMove: -1 up, +1 down, 0 none */

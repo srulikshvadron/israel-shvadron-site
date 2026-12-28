@@ -1,0 +1,230 @@
+/* ---------- v116: B2B UX polish (motion, focus, footer safe zone, FAQ, chaos, how progress) ---------- */
+:root{
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  --spring:cubic-bezier(0.34, 1.25, 0.48, 1);
+  --focus-color:#0B6F84;
+  --focus-offset:3px;
+  --footer-float-pad:max(88px, calc(var(--float-gap, 16px) + 44px + 16px));
+}
+@supports (interpolate-size: allow-keywords){
+  :root{interpolate-size:allow-keywords}
+}
+
+/* Adaptive focus rings (3px, offset 3px) */
+:focus{outline:none}
+:focus-visible{
+  outline:3px solid var(--focus-color);
+  outline-offset:var(--focus-offset);
+  border-radius:6px;
+}
+.site-header,:is(.site-header,.mmenu,footer,.a11y-panel) :focus-visible,
+html[data-build] footer :focus-visible{
+  --focus-color:#fff;
+}
+.btn-wa:focus-visible,.btn-wa.magnetic:focus-visible,
+.site-header .nav-cta:focus-visible{
+  --focus-color:#fff;
+}
+html.a11y-hc :focus-visible{
+  --focus-color:#fff;
+}
+
+/* FAQ: smooth open, fine-pointer hover only, touch active */
+.qa{interpolate-size:allow-keywords}
+.qa summary{
+  transition:background var(--ease) .35s,border-color var(--ease) .35s,transform .2s var(--ease);
+}
+.qa summary i{transition:transform .45s var(--ease)}
+.qa summary i::before,.qa summary i::after{transition:transform .45s var(--ease)}
+.qa[open] summary i{transform:rotate(90deg)}
+.qa .qa-a{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .48s var(--spring),padding .48s var(--ease);
+  padding-block:0;
+}
+.qa[open] .qa-a{
+  grid-template-rows:1fr;
+  padding-bottom:22px;
+}
+.qa .qa-a > *{overflow:hidden;min-height:0}
+@media (hover:hover) and (pointer:fine){
+  .qa:hover{border-color:var(--line2)}
+  .qa:hover::before{opacity:1}
+}
+@media not all and (hover:hover) and (pointer:fine){
+  .qa::before{display:none!important}
+  .qa:hover{border-color:var(--line)}
+}
+.qa summary:active{transform:scale(0.992)}
+.qa summary:focus-visible{
+  outline:3px solid var(--focus-color);
+  outline-offset:3px;
+  border-radius:16px;
+}
+
+/* Reveal: always visible when reduced motion, print, or a11y stop */
+@media (prefers-reduced-motion: reduce), print{
+  .rv{opacity:1!important;transform:none!important}
+}
+html.a11y-st .rv.sit-card{opacity:1!important;transform:none!important}
+
+/* Chaos illustration: paused micro-motion until in view / fine hover */
+@keyframes chaos-float{
+  0%,100%{transform:var(--chaos-t,rotate(-3deg)) translateY(0)}
+  50%{transform:var(--chaos-t,rotate(-3deg)) translateY(-3px)}
+}
+.chaos-ill .c-xl{--chaos-t:rotate(-3deg);animation:chaos-float 5.5s var(--ease) infinite;animation-play-state:paused}
+.chaos-ill .c-ask{--chaos-t:rotate(5deg);animation:chaos-float 6s var(--ease) .4s infinite;animation-play-state:paused}
+.chaos-ill .c-wa{--chaos-t:rotate(1.5deg);animation:chaos-float 7s var(--ease) .8s infinite;animation-play-state:paused}
+.chaos-ill.is-live .cc{animation-play-state:running}
+@media (hover:hover) and (pointer:fine){
+  .chaos-ill:hover.is-live .cc{animation-play-state:running}
+}
+@media (prefers-reduced-motion: reduce){
+  .chaos-ill .cc{animation:none!important}
+}
+
+/* Footer float safe zone + mid-width side breathing room */
+footer .wrap{
+  padding-inline-end:max(20px, var(--footer-float-pad));
+  box-sizing:border-box;
+}
+@media (min-width:601px) and (max-width:900px){
+  footer .wrap{
+    padding-inline:max(20px, var(--footer-float-pad)) max(20px, var(--footer-float-pad));
+  }
+}
+@media (max-width:600px){
+  footer{
+    padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px) + var(--float-gap, 16px))!important;
+  }
+}
+.legal-page footer .wrap{padding-inline-end:max(24px, 56px)}
+
+/* How we work: quiet scroll progress */
+#how{position:relative}
+.how-scroll-prog{
+  position:absolute;
+  inset-inline:max(40px, calc((100% - 1280px) / 2 + 40px));
+  top:0;
+  height:2px;
+  background:rgba(14,27,51,.08);
+  border-radius:999px;
+  pointer-events:none;
+  z-index:1;
+}
+.how-scroll-prog span{
+  display:block;
+  height:100%;
+  width:calc(100% * var(--how-p, 0));
+  background:linear-gradient(90deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
+  border-radius:inherit;
+  transition:width .12s linear;
+}
+html[dir="rtl"] .how-scroll-prog span{
+  margin-inline-start:auto;
+  background:linear-gradient(270deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
+}
+.steps3 .prog{
+  width:calc((100% - 56px) * var(--how-p, 0));
+  box-shadow:none;
+  background:linear-gradient(90deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+  transition:width .12s linear;
+}
+html[dir="rtl"] .steps3 .prog{
+  inset-inline-start:28px;
+  inset-inline-end:auto;
+  background:linear-gradient(270deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+}
+.steps3.in .prog{width:calc((100% - 56px) * var(--how-p, 0))}
+@media (max-width:900px){
+  .how-scroll-prog{display:none}
+  .steps3::after{
+    background:rgba(11,111,132,.45);
+    box-shadow:none;
+    width:2px;
+    right:27px;
+  }
+  html[dir="ltr"] .steps3::after{right:auto;left:27px}
+}
+@media (prefers-reduced-motion: reduce){
+  .how-scroll-prog span,.steps3 .prog{transition:none}
+}
+
+/* Contact copy row + toast */
+.contact-channels{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  margin-top:14px;
+  font-size:15px;
+}
+.contact-channels .contact-line{
+  font-weight:700;
+  color:var(--ink);
+  text-decoration:none;
+  padding:6px 0;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
+.contact-channels .contact-line:hover{text-decoration:underline;text-underline-offset:3px}
+.btn-copy{
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink2);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 12px;
+  min-height:44px;
+  cursor:pointer;
+  transition:border-color .25s var(--ease),color .25s var(--ease),transform .15s var(--ease);
+}
+.btn-copy:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn-copy:hover{border-color:var(--line2);color:var(--ink)}
+}
+.copy-toast{
+  position:fixed;
+  bottom:calc(var(--float-gap, 16px) + env(safe-area-inset-bottom, 0px) + 60px);
+  inset-inline-start:50%;
+  transform:translateX(-50%) translateY(12px);
+  padding:10px 16px;
+  border-radius:12px;
+  background:rgba(14,27,51,.92);
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:var(--shadow-sm);
+  opacity:0;
+  pointer-events:none;
+  z-index:80;
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+html[dir="rtl"] .copy-toast{transform:translate(-50%, 12px)}
+.copy-toast.is-on{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+html[dir="rtl"] .copy-toast.is-on{transform:translate(-50%, 0)}
+html.floats-hide .copy-toast,
+html.cmodal-open .copy-toast,
+html.menu-open .copy-toast{
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+}
+@media (prefers-reduced-motion: reduce){
+  .copy-toast{transition:opacity .15s linear}
+}
+
+/* Float hides when overlapping keyboard-focused content (class from JS) */
+html[data-build].floats-focus-clash .a11y,
+html[data-build].floats-focus-clash aside.fab-lm{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:opacity .2s var(--ease),visibility .2s var(--ease);
+}
