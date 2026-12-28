@@ -5,6 +5,15 @@ const $=id=>document.getElementById(id);
 /* ---------- v8: contact form, same flow as the live site (POST /api/contact) ---------- */
 (()=>{ const f=$('cform'); if(!f) return; const err=$('ferr'), btn=$('fsend');
   const fld={name:$('c-name'),phone:$('c-phone'),email:$('c-email'),message:$('c-msg')};
+  const DRAFT_KEY='srulik-contact-draft-'+(I18N.lang||document.documentElement.lang||'he');
+  const draftSave=()=>{ try{ sessionStorage.setItem(DRAFT_KEY,JSON.stringify({name:fld.name.value,phone:fld.phone.value,email:fld.email.value,message:fld.message.value,marketing:!!f.querySelector('#c-tips')?.checked})); }catch(_){} };
+  const draftLoad=()=>{ try{ const raw=sessionStorage.getItem(DRAFT_KEY); if(!raw) return; const d=JSON.parse(raw);
+    if(d.name!=null) fld.name.value=d.name; if(d.phone!=null) fld.phone.value=d.phone; if(d.email!=null) fld.email.value=d.email; if(d.message!=null) fld.message.value=d.message;
+    const tips=f.querySelector('#c-tips'); if(tips&&d.marketing) tips.checked=true; }catch(_){} };
+  let draftT=0; const draftSchedule=()=>{ clearTimeout(draftT); draftT=setTimeout(draftSave,320); };
+  draftLoad();
+  Object.values(fld).forEach(x=>x.addEventListener('input',draftSchedule));
+  f.querySelector('#c-tips')?.addEventListener('change',draftSave);
   const clear=()=>{ Object.values(fld).forEach(x=>{ x.removeAttribute('aria-invalid'); const d=(x.getAttribute('aria-describedby')||'').split(' ').filter(i=>i&&i!=='ferr').join(' '); if(d) x.setAttribute('aria-describedby',d); else x.removeAttribute('aria-describedby'); }); };
   const show=(m,bad)=>{ clear(); err.textContent=m; err.hidden=!m;
     if(m&&bad&&bad.length){ bad.forEach(x=>{ x.setAttribute('aria-invalid','true'); x.setAttribute('aria-describedby',((x.getAttribute('aria-describedby')||'')+' ferr').trim()); }); bad[0].focus(); } };
@@ -22,7 +31,7 @@ const $=id=>document.getElementById(id);
     try{ const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
       const j=await r.json().catch(()=>null);
       if(!r.ok){ show((j&&j.error)||I18N.err); }
-      else { $('fokp').textContent=j&&j.confirmationSent?I18N.okc:I18N.ok; $('fbody').hidden=true; $('fok').hidden=false; f.reset(); }
+      else { $('fokp').textContent=j&&j.confirmationSent?I18N.okc:I18N.ok; $('fbody').hidden=true; $('fok').hidden=false; f.reset(); try{ sessionStorage.removeItem(DRAFT_KEY); }catch(_){} }
     }catch(_){ show(I18N.err); }
     btn.disabled=false; btn.textContent=I18N.submit; f.removeAttribute('aria-busy'); });
 })();

@@ -1,6 +1,6 @@
 # v8 copy: Hebrew + English, one dict per language. Plural address. No durations.
 import urllib.parse
-PHONE='053-5271942'; TEL='+972535271942'
+PHONE='053-5271942'; TEL='+972535271942'; CONTACT_EMAIL='hi@srulikshvadron.com'
 PREFILL={'he':'היי שרוליק, הגעתי מהאתר. יש משהו בארגון שיושב לי על הראש. אפשר לדבר?',
          'en':'Hi Srulik, I found you through the website. There is something in our organization on my mind. Can we talk?'}
 def wa(l): return 'https://wa.me/972535271942?text='+urllib.parse.quote(PREFILL[l])
@@ -76,6 +76,7 @@ T={
  'ck':'08 · יצירת קשר','ch':'ספרו לי מה מעכב את הארגון. <span class="g">משם זה עליי.</span>','csub':'וואטסאפ או טופס, מה שנוח לכם. כל פנייה מגיעה ישירות אליי.',
  'ctrust':[('מענה אישי','כשאתם כותבים, אני זה שעונה. לא מוקד ולא בוט.'),('בלי שלשלאות','המערכת, הקוד והנתונים שלכם, מוצפנים, מגובים ומוגנים בהרשאות לפי תפקיד. בלי חוזה שתוקע ובלי אותיות קטנות.'),('בלי הפתעות','מה שמסכמים בהתחלה הוא מה שיש בסוף. שום דבר לא מתחיל לפני שאמרתם כן.')],
  'wa_t':'וואטסאפ','wa_p':'הדרך הקצרה ביותר. כותבים שורה, ואני חוזר אליכם.','wa_cta':'נדבר בוואטסאפ','call_cta':'להתקשר','phone_line':'או בטלפון:',
+ 'copy_phone_btn':'העתקת מספר','copy_email_btn':'העתקת אימייל','copy_phone_ok':'מספר הטלפון הועתק','copy_email_ok':'כתובת האימייל הועתקה','copy_ok':'הועתק',
  'brief_t':'מה קורה בשיחה הראשונה','brief':['אתם מספרים מה מעכב את הארגון','אני אומר בפשטות איזו מערכת הייתי בונה','מחליטים יחד אם ומתי מתחילים'],
  'after_t':'אחרי השליחה','after':'הפנייה מגיעה ישירות אליי, ואני חוזר אליכם. מעדיפים לדבר עכשיו? הוואטסאפ פתוח.',
  'f_name':'שם','f_name_ph':'איך לפנות אליכם?','f_hint':'איך חוזרים אליכם? מספיק טלפון או אימייל, אחד מהם.','f_phone':'טלפון','f_phone_ph':'מספר לחזרה','f_email':'אימייל','f_email_ph':'כתובת לחזרה',
@@ -138,6 +139,7 @@ T={
  'ck':'08 · Contact','ch':'Tell me what holds your organization back. <span class="g">I will take it from there.</span>','csub':'WhatsApp or the form, whichever suits you. Every message comes straight to me.',
  'ctrust':[('A personal answer','When you write, I am the one who answers. Not a call center and not a bot.'),('No lock-in','The system, the code and the data are yours, encrypted, backed up and protected by role-based permissions. No contract that traps you, and no fine print.'),('No surprises','What we agree at the start is what you get at the end. Nothing begins before you say yes.')],
  'wa_t':'WhatsApp','wa_p':'The shortest way. Write a line, and I will get back to you.','wa_cta':'Let’s talk on WhatsApp','call_cta':'Call','phone_line':'Or by phone:',
+ 'copy_phone_btn':'Copy number','copy_email_btn':'Copy email','copy_phone_ok':'Phone number copied','copy_email_ok':'Email address copied','copy_ok':'Copied',
  'brief_t':'What happens in the first conversation','brief':['You describe what holds the organization back','I explain plainly which system I would build','We decide together whether and when to start'],
  'after_t':'After you send','after':'Your message comes straight to me, and I will get back to you. Prefer to talk now? WhatsApp is open.',
  'f_name':'Name','f_name_ph':'How should I address you?','f_hint':'How do I reach you? A phone number or an email is enough, either one.','f_phone':'Phone','f_phone_ph':'Number to call back','f_email':'Email','f_email_ph':'Address to reply to',

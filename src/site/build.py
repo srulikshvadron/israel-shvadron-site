@@ -37,7 +37,7 @@ rep={'LOGO_B64':base64.b64encode(open('assets/srulik-en-transparent.png','rb').r
 import tr_en, body_v8, legal_content
 from copy_v8 import T
 import badge_src, json as _json
-css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()+'\n'+open('parts_v9.css').read()+'\n'+open('parts_v92.css').read()+'\n'+open('parts_v93.css').read()+'\n'+open('parts_v95.css').read()+'\n'+open('parts_v96.css').read()+'\n'+open('parts_v97.css').read()+'\n'+open('parts_v98.css').read()+'\n'+open('parts_v99.css').read()+'\n'+open('parts_v100.css').read()+'\n'+open('parts_v102.css').read()+'\n'+open('parts_v103.css').read()+'\n'+open('parts_v105.css').read()+'\n'+open('parts_v106.css').read()+'\n'+open('parts_v107.css').read()+'\n'+open('parts_v108.css').read()+'\n'+open('parts_v109.css').read()+'\n'+open('parts_v110.css').read()+'\n'+open('parts_v111.css').read()+'\n'+open('parts_v112.css').read()+'\n'+open('parts_v114.css').read()+'\n'+open('parts_v115.css').read()
+css+='\n'+badge_src.CSS+'\n'+open('parts_v8.css').read()+'\n'+open('parts_v9.css').read()+'\n'+open('parts_v92.css').read()+'\n'+open('parts_v93.css').read()+'\n'+open('parts_v95.css').read()+'\n'+open('parts_v96.css').read()+'\n'+open('parts_v97.css').read()+'\n'+open('parts_v98.css').read()+'\n'+open('parts_v99.css').read()+'\n'+open('parts_v100.css').read()+'\n'+open('parts_v102.css').read()+'\n'+open('parts_v103.css').read()+'\n'+open('parts_v105.css').read()+'\n'+open('parts_v106.css').read()+'\n'+open('parts_v107.css').read()+'\n'+open('parts_v108.css').read()+'\n'+open('parts_v109.css').read()+'\n'+open('parts_v110.css').read()+'\n'+open('parts_v111.css').read()+'\n'+open('parts_v112.css').read()+'\n'+open('parts_v114.css').read()+'\n'+open('parts_v115.css').read()+'\n'+open('parts_v116.css').read()
 # v9.2 light theme: translucent whites become theme tint (dark zones reset --tint to white)
 css=css.replace('rgba(255,255,255,','rgba(var(--tint),'); head=head.replace('rgba(255,255,255,','rgba(var(--tint),')
 FAV=('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">\n'
@@ -46,12 +46,12 @@ FAV=('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="
  '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n')
 ALT='<link rel="alternate" hreflang="he" href="'+SITE+'/">\n<link rel="alternate" hreflang="en" href="'+SITE+'/en">\n'
 def mkhead(l):
-    h=head.replace('<html lang="he" dir="rtl">','<html lang="he" dir="rtl" data-build="v114">',1).replace('<head>',('<head>\n<!-- preview-build v10.14 -->\n<meta name="preview-build" content="v114">' if os.environ.get('PREVIEW') else '<head>'),1).replace('<link rel="icon" href="data:,">',ALT+FAV)
+    h=head.replace('<html lang="he" dir="rtl">','<html lang="he" dir="rtl" data-build="v116">',1).replace('<head>',('<head>\n<!-- preview-build v10.14 -->\n<meta name="preview-build" content="v116">' if os.environ.get('PREVIEW') else '<head>'),1).replace('<link rel="icon" href="data:,">',ALT+FAV)
     h=re.sub(r'<title>.*?</title>',f'<title>{T[l]["title"]}</title>',h,count=1)
     h=re.sub(r'(<meta name="description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*"',lambda m:m.group(1)+T[l]['title']+'"',h,count=1)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*"',lambda m:m.group(1)+T[l]['desc'].replace('"','&quot;')+'"',h,count=1)
-    if l=='en': h=h.replace('<html lang="he" dir="rtl" data-build="v114">','<html lang="en" dir="ltr" data-build="v114">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
+    if l=='en': h=h.replace('<html lang="he" dir="rtl" data-build="v116">','<html lang="en" dir="ltr" data-build="v116">').replace('he_IL','en_US').replace('"הנתונים המובנים יופיעו כאן"','"Structured data will appear here"')
     if not os.environ.get('PREVIEW'):
         h+='<script defer src="/_vercel/insights/script.js"></script>\n'
     assert 'data:,' not in h
@@ -89,12 +89,13 @@ work_en=anon(tr_js(workjs),ANON_EN)
 os.makedirs(os.path.join(PUB,'js'),exist_ok=True)
 open(os.path.join(PUB,'js','work-he.js'),'w').write(work_he); print('work-he',len(work_he))
 open(os.path.join(PUB,'js','work-en.js'),'w').write(work_en); print('work-en',len(work_en))
-out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()+open('parts_v114.js').read()
+_v116js=open('parts_v116.js').read()
+out=mkhead('he')+css+'\n</style>\n'+fill(body_v8.body('he'))+js+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()+open('parts_v114.js').read()+_v116js
 assert 'אופס' not in out and 'logo-gears' not in out
 out=out.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1) if os.environ.get('PREVIEW') else out
 open(os.path.join(PUB,'index.html'),'w').write(out); print('he',len(out))
 jE=tr_js(js_he_raw)
-outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()+open('parts_v114.js').read()
+outE=mkhead('en')+css+'\n'+open('parts_ltr.css').read()+'\n</style>\n'+fill(body_v8.body('en'))+jE+open('parts_v9.js').read()+open('parts_v92.js').read()+open('parts_v102.js').read()+open('parts_v103.js').read()+open('parts_v107.js').read()+open('parts_v109.js').read()+open('parts_v112.js').read()+open('parts_v114.js').read()+_v116js
 chk=outE.replace('content:"היום"','').replace(T['en']['lang_aria'],'').replace(f'>{T["en"]["lang_short"]}<','').replace(f'<span>{T["en"]["lang_long"]}</span>','').replace('<b>עב</b>','')
 left=sorted(set(re.findall(r'[^<>"\'`]{0,40}[\u0590-\u05FF]+[^<>"\'`]{0,40}',chk)))
 assert not left, left[:20]
@@ -126,7 +127,7 @@ for lang in ('he','en'):
         lt=lt[:lt.index('/* v114n legal')]+'/* v114n legal: same float scroll hide as the home pages */\n'+open('parts_v114.js').read().split('<script>')[-1]  # V114N-SYNC
         lt=hl+css+'\n'+open('parts_legal.css').read()+'\n</style>\n'+lt
         assert '{{' not in lt and 'אופס' not in lt
-        assert f'<html lang="{lang}" dir="{"ltr" if en else "rtl"}" data-build="v114">' in lt and 'hidden>' not in lt.split('<main')[1].split('</main>')[0]
+        assert f'<html lang="{lang}" dir="{"ltr" if en else "rtl"}" data-build="v116">' in lt and 'hidden>' not in lt.split('<main')[1].split('</main>')[0]
         open(os.path.join(PUB,'legal',f'{lang}-{k}.html'),'w').write(lt); print('legal',lang,k,len(lt))
 
 # v10.5: conventional /apple-touch-icon.png from the approved 180px icon, as-is (no redraw)
@@ -151,6 +152,38 @@ _sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.site
 open(os.path.join(PUB,'sitemap.xml'),'w').write(_sitemap)
 print('sitemap.xml',len(_sitemap_entries))
 
+# sync CSP script-src hashes for every inline <script> in built HTML
+def sync_csp_hashes():
+    import hashlib, base64, json as _j
+    legal_dir=os.path.join(PUB,'legal')
+    pages=[os.path.join(PUB,x) for x in ('index.html','en.html') if os.path.exists(os.path.join(PUB,x))]
+    if os.path.isdir(legal_dir):
+        pages+=[os.path.join(legal_dir,x) for x in os.listdir(legal_dir) if x.endswith('.html')]
+    hashes=set()
+    pat=re.compile(r'<script(?![^>]*\bsrc=)(?:[^>]*)>(.*?)</script>', re.DOTALL|re.I)
+    for p in pages:
+        for body in pat.findall(open(p,encoding='utf-8').read()):
+            if not body or not body.strip(): continue
+            dig=base64.b64encode(hashlib.sha256(body.encode('utf-8')).digest()).decode('ascii')
+            hashes.add(f"'sha256-{dig}'")
+    vpath=os.path.join(ROOT,'vercel.json')
+    with open(vpath,encoding='utf-8') as f: v=_j.load(f)
+    for block in v.get('headers',[]):
+        if block.get('source')!='/(.*)': continue
+        for hdr in block.get('headers',[]):
+            if hdr.get('key')!='Content-Security-Policy': continue
+            bits=[b.strip() for b in hdr['value'].split(';') if b.strip()]
+            out=[]
+            for bit in bits:
+                if bit.startswith('script-src'):
+                    keep=[t for t in bit.split() if t!='script-src' and not (t.startswith("'sha256-") and t.endswith("'"))]
+                    out.append('script-src '+' '.join(keep+sorted(hashes)))
+                else: out.append(bit)
+            hdr['value']='; '.join(out)
+    with open(vpath,'w',encoding='utf-8') as f:
+        _j.dump(v,f,indent=2); f.write('\n')
+    print('vercel.json CSP hashes',len(hashes))
+
 # preview-only diagnostic badge (shows only with ?diag=1)
 if os.environ.get('PREVIEW'):
     _diag=open('parts_diag.js').read()
@@ -159,3 +192,5 @@ if os.environ.get('PREVIEW'):
         _s=_s.rstrip('\n')+'\n'+_diag
         open(_p,'w').write(_s)
     print('diag script added (preview)')
+
+sync_csp_hashes()
