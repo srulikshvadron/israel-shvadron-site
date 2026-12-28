@@ -1,5 +1,5 @@
 <script>
-/* v116: copy toast, chaos in-view motion, float/focus overlap, modal float sync */
+/* v116: copy toast, chaos in-view motion, smooth how progress */
 (()=>{
   const root=document.documentElement;
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('a11y-st');
@@ -53,33 +53,38 @@
     }
   }else if(chaos) chaos.classList.remove('is-live');
 
-  /* --- floats: hide when modal/menu; clash with focused non-float controls --- */
-  const floats=[document.getElementById('a11y'),document.querySelector('aside.fab-lm')].filter(Boolean);
-  const inFloat=el=>!!(el&&el.closest&&el.closest('.a11y,.fab-lm,.fab'));
-  const modalOpen=()=>root.classList.contains('cmodal-open')||!!document.getElementById('cmodal')?.open;
-
-  const rectsOverlap=(a,b,m=8)=>{
-    return !(a.right+m<b.left||a.left-m>b.right||a.bottom+m<b.top||a.top-m>b.bottom);
-  };
-  const clashFocus=()=>{
-    const ae=document.activeElement;
-    if(!ae||ae===document.body||inFloat(ae)){ root.classList.remove('floats-focus-clash'); return; }
-    if(!ae.matches(':focus-visible')&&!root.classList.contains('a11y-st')){ root.classList.remove('floats-focus-clash'); return; }
-    const fr=ae.getBoundingClientRect();
-    if(!fr.width&&!fr.height){ root.classList.remove('floats-focus-clash'); return; }
-    const clash=floats.some(el=>{
-      const n=el.querySelector('.fab')||el;
-      return rectsOverlap(fr, n.getBoundingClientRect(), 4);
-    });
-    root.classList.toggle('floats-focus-clash',clash);
-    if(clash){ if(!root.classList.contains('floats-hide')) root.classList.add('floats-hide'); }
-    else if(root.classList.contains('floats-hide')&&!root.classList.contains('floats-hide-from-scroll')&&!modalOpen()&&!root.classList.contains('menu-open')){
-      root.classList.remove('floats-hide');
-    }
-  };
-  addEventListener('focusin',clashFocus,true);
-  addEventListener('focusout',()=>setTimeout(clashFocus,0));
-
-  /* remember scroll-driven hide from v114 (class set in parts_v114.js) */
+  /* --- smooth how-we-work progress (GPU scale, rAF lerp — syncs with work-he/en.js target) --- */
+  const howEl=document.getElementById('steps');
+  if(howEl){
+    let target=0,shown=0,tick=0,scrollBusy=0,scrollT=0;
+    const readTarget=()=>{
+      const v=parseFloat(getComputedStyle(howEl).getPropertyValue('--how-p-target'));
+      return Number.isFinite(v)?v:parseFloat(getComputedStyle(howEl).getPropertyValue('--how-p'))||0;
+    };
+    const paint=v=>{
+      const s=Math.min(1,Math.max(0,v)).toFixed(4);
+      howEl.style.setProperty('--how-scale',s);
+      howEl.style.setProperty('--how-p',s);
+      howEl.style.setProperty('--sp',s);
+      root.style.setProperty('--how-scale',s);
+    };
+    const loop=()=>{
+      tick=0;
+      target=readTarget();
+      const rm=reduce();
+      if(rm){ shown=target; paint(shown); return; }
+      const damp=scrollBusy?0.26:0.18;
+      shown+=(target-shown)*damp;
+      const done=Math.abs(target-shown)<=0.0006;
+      if(!done||scrollBusy) tick=requestAnimationFrame(loop);
+      else shown=target;
+      paint(shown);
+    };
+    const kick=()=>{ if(!tick) tick=requestAnimationFrame(loop); };
+    new MutationObserver(kick).observe(howEl,{attributes:true,attributeFilter:['style']});
+    addEventListener('scroll',()=>{ scrollBusy=1; clearTimeout(scrollT); scrollT=setTimeout(()=>{ scrollBusy=0; kick(); },100); kick(); },{passive:true});
+    addEventListener('resize',kick,{passive:true});
+    kick();
+  }
 })();
 </script>

@@ -3680,13 +3680,12 @@ html.a11y-hc .chaos-ill .c-xl .fn svg,html.a11y-hc .chaos-ill .c-wa .wh span{col
 .chaos-ill .c-xl .fname{white-space:nowrap}
 html[dir="rtl"] .chaos-ill .c-xl .fname{font-family:inherit;font-size:14px;font-weight:600}
 
-/* ---------- v116: B2B UX polish (motion, focus, footer safe zone, FAQ, chaos, how progress) ---------- */
+/* ---------- v116: B2B UX polish (motion, focus, FAQ, chaos, how progress, sticky steps) ---------- */
 :root{
   --ease:cubic-bezier(0.22, 1, 0.36, 1);
   --spring:cubic-bezier(0.34, 1.25, 0.48, 1);
   --focus-color:#0B6F84;
   --focus-offset:3px;
-  --footer-float-pad:max(88px, calc(var(--float-gap, 16px) + 44px + 16px));
 }
 @supports (interpolate-size: allow-keywords){
   :root{interpolate-size:allow-keywords}
@@ -3767,23 +3766,6 @@ html.a11y-st .rv.sit-card{opacity:1!important;transform:none!important}
   .chaos-ill .cc{animation:none!important}
 }
 
-/* Footer float safe zone + mid-width side breathing room */
-footer .wrap{
-  padding-inline-end:max(20px, var(--footer-float-pad));
-  box-sizing:border-box;
-}
-@media (min-width:601px) and (max-width:900px){
-  footer .wrap{
-    padding-inline:max(20px, var(--footer-float-pad)) max(20px, var(--footer-float-pad));
-  }
-}
-@media (max-width:600px){
-  footer{
-    padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px) + var(--float-gap, 16px))!important;
-  }
-}
-.legal-page footer .wrap{padding-inline-end:max(24px, 56px)}
-
 /* How we work: quiet scroll progress */
 #how{position:relative}
 .how-scroll-prog{
@@ -3799,39 +3781,101 @@ footer .wrap{
 .how-scroll-prog span{
   display:block;
   height:100%;
-  width:calc(100% * var(--how-p, 0));
+  width:100%;
+  transform:scaleX(var(--how-scale,0));
+  transform-origin:left center;
   background:linear-gradient(90deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
   border-radius:inherit;
-  transition:width .12s linear;
+  will-change:transform;
 }
 html[dir="rtl"] .how-scroll-prog span{
-  margin-inline-start:auto;
+  transform-origin:right center;
   background:linear-gradient(270deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
 }
 .steps3 .prog{
-  width:calc((100% - 56px) * var(--how-p, 0));
+  width:calc(100% - 56px);
+  transform:scaleX(var(--how-scale,0));
+  transform-origin:right center;
   box-shadow:none;
-  background:linear-gradient(90deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
-  transition:width .12s linear;
-}
-html[dir="rtl"] .steps3 .prog{
-  inset-inline-start:28px;
-  inset-inline-end:auto;
   background:linear-gradient(270deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+  will-change:transform;
+  transition:none;
 }
-.steps3.in .prog{width:calc((100% - 56px) * var(--how-p, 0))}
+html[dir="ltr"] .steps3 .prog{
+  transform-origin:left center;
+  background:linear-gradient(90deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+}
+.steps3.in .prog{transform:scaleX(var(--how-scale,var(--how-p,0)))}
 @media (max-width:900px){
   .how-scroll-prog{display:none}
-  .steps3::after{
-    background:rgba(11,111,132,.45);
-    box-shadow:none;
+  #how #steps.steps3::after{
+    content:"";
+    position:absolute;
+    inset-inline-end:27px;
+    top:28px;
+    bottom:28px;
     width:2px;
-    right:27px;
+    height:auto;
+    background:rgba(11,111,132,.18);
+    border-radius:999px;
+    pointer-events:none;
+    z-index:0;
+    box-shadow:none;
   }
-  html[dir="ltr"] .steps3::after{right:auto;left:27px}
+  html[dir="ltr"] #how #steps.steps3::after{inset-inline-end:auto;inset-inline-start:27px}
+  #how #steps.steps3::before{
+    content:"";
+    position:absolute;
+    inset-inline-end:27px;
+    top:28px;
+    width:2px;
+    height:calc(100% - 56px);
+    transform:scaleY(var(--how-scale,0));
+    transform-origin:top center;
+    background:rgba(11,111,132,.5);
+    border-radius:999px;
+    pointer-events:none;
+    z-index:1;
+    box-shadow:none;
+    transition:none;
+  }
+  html[dir="ltr"] #how #steps.steps3::before{inset-inline-end:auto;inset-inline-start:27px}
 }
 @media (prefers-reduced-motion: reduce){
-  .how-scroll-prog span,.steps3 .prog{transition:none}
+  .how-scroll-prog span,.steps3 .prog,#how #steps.steps3::before{transition:none}
+}
+
+/* Sticky stacking capability cards (#tech — 4 cards) */
+#tech .bento.bento-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding-bottom:min(22vh,180px);
+  max-width:min(720px,100%);
+}
+#tech .bento.bento-stack .card{
+  position:sticky;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  z-index:1;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px -18px rgba(14,27,51,.35);
+}
+#tech .bento.bento-stack .card:nth-child(1){top:calc(var(--hdr) + 8px);z-index:1}
+#tech .bento.bento-stack .card:nth-child(2){top:calc(var(--hdr) + 20px);z-index:2;box-shadow:0 14px 32px -16px rgba(14,27,51,.4)}
+#tech .bento.bento-stack .card:nth-child(3){top:calc(var(--hdr) + 32px);z-index:3;box-shadow:0 16px 36px -14px rgba(14,27,51,.42)}
+#tech .bento.bento-stack .card:nth-child(4){top:calc(var(--hdr) + 44px);z-index:4;box-shadow:0 18px 40px -12px rgba(14,27,51,.45)}
+@media (min-width:901px){
+  #tech .bento.bento-stack{gap:18px;padding-bottom:min(18vh,160px)}
+}
+@media (max-height:620px),(prefers-reduced-motion:reduce){
+  #tech .bento.bento-stack{padding-bottom:0}
+  #tech .bento.bento-stack .card{
+    position:relative;
+    top:auto!important;
+    box-shadow:var(--shadow-sm);
+  }
 }
 
 /* Contact copy row + toast */
@@ -3902,14 +3946,6 @@ html.menu-open .copy-toast{
   .copy-toast{transition:opacity .15s linear}
 }
 
-/* Float hides when overlapping keyboard-focused content (class from JS) */
-html[data-build].floats-focus-clash .a11y,
-html[data-build].floats-focus-clash aside.fab-lm{
-  opacity:0!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-  transition:opacity .2s var(--ease),visibility .2s var(--ease);
-}
 </style>
 </head>
 <body>
@@ -4083,7 +4119,7 @@ html[data-build].floats-focus-clash aside.fab-lm{
 <section class="sec" id="how"><div class="wrap">
   <div class="how-scroll-prog" aria-hidden="true"><span></span></div>
   <div class="sec-head rv"><div class="kicker">03 · התחלה</div><h2>איך מתחילים</h2><p class="lead">המערכת מתחילה ממה שכבר עובד אצלכם, ומתרחבת כשהארגון גדל.</p></div>
-  <div class="steps steps3 rvs" id="steps"><div class="prog"></div>
+  <div class="steps steps3 rvs" id="steps"><div class="prog" aria-hidden="true"></div>
     <div class="step rv"><div class="n">01</div><span class="who">אתם</span><h3>מספרים איך העבודה מתנהלת</h3><p>מה עובד היום, איפה זה נתקע ומי צריך להשתמש בזה. מזה יוצאים אפיון וסקיצה, ואתם מאשרים אותם לפני שנכתבת שורת קוד.</p></div>
     <div class="step rv d1"><div class="n">02</div><span class="who">אני</span><h3>בונה ומטמיע</h3><p>אני בונה את המערכת סביב התהליכים שלכם, מחבר אותה לכלים שכבר בשימוש, ומעביר את הצוות לעבוד איתה בהדרגה, לצד העבודה השוטפת.</p></div>
     <div class="step rv d2"><div class="n">03</div><span class="who">אתם מקבלים</span><h3>מערכת מוכנה לעבודה</h3><p>הצוות עובד איתה ביום-יום, ואחרי ההטמעה אני ממשיך ללוות: תחזוקה, תיקונים ושיפורים לפי הצורך.</p></div>
@@ -4093,7 +4129,7 @@ html[data-build].floats-focus-clash aside.fab-lm{
 <!-- 6 -->
 <section class="sec" id="tech"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">04 · המערכת</div><h2>מה אפשר לכלול</h2><p class="lead">אלה היכולות שאפשר להוסיף, לפי מה שהעבודה אצלכם דורשת. אתם עובדים עם מסך אחד פשוט, וההרשאות והחיבורים באחריותי.</p></div>
-  <div class="bento">
+  <div class="bento bento-stack">
     <div class="card wide aicard rv" style="--h:188"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M2 13h3M19 13h3"/></svg></div><h3>בינה מלאכותית בתוך המערכת</h3><p>היא עובדת על הנתונים שבמערכת, וההחלטות נשארות אצלכם.</p>
       <ul class="aicaps"><li><b>חיפוש בשפה חופשית</b><span>שואלים "מי עוד לא שילם החודש?" ומקבלים תשובה מתוך הנתונים.</span></li><li><b>מהודעה לפעולה</b><span>פנייה בוואטסאפ או במייל נרשמת כהזמנה, תשלום או משימה, ומועברת למי שמטפל בה.</span></li><li><b>קליטת מסמכים</b><span>חשבוניות וקבלות נקראות אוטומטית, והנתונים נכנסים למערכת בלי הקלדה.</span></li></ul></div>
     <div class="card rv d1 lockscan" style="--h:150"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>משתמשים והרשאות</h3><p>מגדירים מי מנהל, מי עובד ומי צופה בלבד, וכל תפקיד רואה את המסכים שמתאימים לו.</p></div>
@@ -5258,7 +5294,7 @@ document.documentElement.classList.add('js-floats');
     if(h===hidden) return;
     hidden=h;
     if(h){
-      root.classList.add('floats-hide','floats-hide-from-scroll');
+      root.classList.add('floats-hide');
       floats.forEach(el=>el.setAttribute('inert',''));
       clearTimeout(goneT);
       goneT=setTimeout(()=>{ if(hidden) floats.forEach(el=>el.classList.add('floats-gone')); }, HIDE_MS+40);
@@ -5266,7 +5302,7 @@ document.documentElement.classList.add('js-floats');
       setGone(false); /* visible again before the show transition starts */
       floats.forEach(el=>el.removeAttribute('inert'));
       void root.offsetWidth;
-      root.classList.remove('floats-hide','floats-hide-from-scroll');
+      root.classList.remove('floats-hide');
     }
   };
   /* decide from non-scroll conditions; dirMove: -1 up, +1 down, 0 none */
@@ -5314,7 +5350,7 @@ document.documentElement.classList.add('js-floats');
 })();
 </script>
 <script>
-/* v116: copy toast, chaos in-view motion, float/focus overlap, modal float sync */
+/* v116: copy toast, chaos in-view motion, smooth how progress */
 (()=>{
   const root=document.documentElement;
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('a11y-st');
@@ -5368,32 +5404,39 @@ document.documentElement.classList.add('js-floats');
     }
   }else if(chaos) chaos.classList.remove('is-live');
 
-  /* --- floats: hide when modal/menu; clash with focused non-float controls --- */
-  const floats=[document.getElementById('a11y'),document.querySelector('aside.fab-lm')].filter(Boolean);
-  const inFloat=el=>!!(el&&el.closest&&el.closest('.a11y,.fab-lm,.fab'));
-  const modalOpen=()=>root.classList.contains('cmodal-open')||!!document.getElementById('cmodal')?.open;
-
-  const rectsOverlap=(a,b,m=8)=>{
-    return !(a.right+m<b.left||a.left-m>b.right||a.bottom+m<b.top||a.top-m>b.bottom);
-  };
-  const clashFocus=()=>{
-    const ae=document.activeElement;
-    if(!ae||ae===document.body||inFloat(ae)){ root.classList.remove('floats-focus-clash'); return; }
-    if(!ae.matches(':focus-visible')&&!root.classList.contains('a11y-st')){ root.classList.remove('floats-focus-clash'); return; }
-    const fr=ae.getBoundingClientRect();
-    if(!fr.width&&!fr.height){ root.classList.remove('floats-focus-clash'); return; }
-    const clash=floats.some(el=>{
-      const n=el.querySelector('.fab')||el;
-      return rectsOverlap(fr, n.getBoundingClientRect(), 4);
-    });
-    root.classList.toggle('floats-focus-clash',clash);
-    if(clash) root.classList.add('floats-hide');
-    else if(!root.classList.contains('floats-hide-from-scroll')&&!modalOpen()&&!root.classList.contains('menu-open')) root.classList.remove('floats-hide');
-  };
-  addEventListener('focusin',clashFocus,true);
-  addEventListener('focusout',()=>setTimeout(clashFocus,0));
-
-  /* remember scroll-driven hide from v114 (class set in parts_v114.js) */
+  /* --- smooth how-we-work progress (GPU scale, rAF lerp — syncs with work-he/en.js target) --- */
+  const howEl=document.getElementById('steps');
+  if(howEl){
+    let target=0,shown=0,tick=0,scrollBusy=0,scrollT=0;
+    const readTarget=()=>{
+      const v=parseFloat(getComputedStyle(howEl).getPropertyValue('--how-p-target'));
+      return Number.isFinite(v)?v:parseFloat(getComputedStyle(howEl).getPropertyValue('--how-p'))||0;
+    };
+    const paint=v=>{
+      const s=Math.min(1,Math.max(0,v)).toFixed(4);
+      howEl.style.setProperty('--how-scale',s);
+      howEl.style.setProperty('--how-p',s);
+      howEl.style.setProperty('--sp',s);
+      root.style.setProperty('--how-scale',s);
+    };
+    const loop=()=>{
+      tick=0;
+      target=readTarget();
+      const rm=reduce();
+      if(rm){ shown=target; paint(shown); return; }
+      const damp=scrollBusy?0.26:0.18;
+      shown+=(target-shown)*damp;
+      const done=Math.abs(target-shown)<=0.0006;
+      if(!done||scrollBusy) tick=requestAnimationFrame(loop);
+      else shown=target;
+      paint(shown);
+    };
+    const kick=()=>{ if(!tick) tick=requestAnimationFrame(loop); };
+    new MutationObserver(kick).observe(howEl,{attributes:true,attributeFilter:['style']});
+    addEventListener('scroll',()=>{ scrollBusy=1; clearTimeout(scrollT); scrollT=setTimeout(()=>{ scrollBusy=0; kick(); },100); kick(); },{passive:true});
+    addEventListener('resize',kick,{passive:true});
+    kick();
+  }
 })();
 </script>
 <script>

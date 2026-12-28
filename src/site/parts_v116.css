@@ -1,10 +1,9 @@
-/* ---------- v116: B2B UX polish (motion, focus, footer safe zone, FAQ, chaos, how progress) ---------- */
+/* ---------- v116: B2B UX polish (motion, focus, FAQ, chaos, how progress, sticky steps) ---------- */
 :root{
   --ease:cubic-bezier(0.22, 1, 0.36, 1);
   --spring:cubic-bezier(0.34, 1.25, 0.48, 1);
   --focus-color:#0B6F84;
   --focus-offset:3px;
-  --footer-float-pad:max(88px, calc(var(--float-gap, 16px) + 44px + 16px));
 }
 @supports (interpolate-size: allow-keywords){
   :root{interpolate-size:allow-keywords}
@@ -85,23 +84,6 @@ html.a11y-st .rv.sit-card{opacity:1!important;transform:none!important}
   .chaos-ill .cc{animation:none!important}
 }
 
-/* Footer float safe zone + mid-width side breathing room */
-footer .wrap{
-  padding-inline-end:max(20px, var(--footer-float-pad));
-  box-sizing:border-box;
-}
-@media (min-width:601px) and (max-width:900px){
-  footer .wrap{
-    padding-inline:max(20px, var(--footer-float-pad)) max(20px, var(--footer-float-pad));
-  }
-}
-@media (max-width:600px){
-  footer{
-    padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px) + var(--float-gap, 16px))!important;
-  }
-}
-.legal-page footer .wrap{padding-inline-end:max(24px, 56px)}
-
 /* How we work: quiet scroll progress */
 #how{position:relative}
 .how-scroll-prog{
@@ -117,39 +99,101 @@ footer .wrap{
 .how-scroll-prog span{
   display:block;
   height:100%;
-  width:calc(100% * var(--how-p, 0));
+  width:100%;
+  transform:scaleX(var(--how-scale,0));
+  transform-origin:left center;
   background:linear-gradient(90deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
   border-radius:inherit;
-  transition:width .12s linear;
+  will-change:transform;
 }
 html[dir="rtl"] .how-scroll-prog span{
-  margin-inline-start:auto;
+  transform-origin:right center;
   background:linear-gradient(270deg, rgba(11,111,132,.35), rgba(158,67,38,.45));
 }
 .steps3 .prog{
-  width:calc((100% - 56px) * var(--how-p, 0));
+  width:calc(100% - 56px);
+  transform:scaleX(var(--how-scale,0));
+  transform-origin:right center;
   box-shadow:none;
-  background:linear-gradient(90deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
-  transition:width .12s linear;
-}
-html[dir="rtl"] .steps3 .prog{
-  inset-inline-start:28px;
-  inset-inline-end:auto;
   background:linear-gradient(270deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+  will-change:transform;
+  transition:none;
 }
-.steps3.in .prog{width:calc((100% - 56px) * var(--how-p, 0))}
+html[dir="ltr"] .steps3 .prog{
+  transform-origin:left center;
+  background:linear-gradient(90deg, rgba(11,111,132,.5), rgba(158,67,38,.55));
+}
+.steps3.in .prog{transform:scaleX(var(--how-scale,var(--how-p,0)))}
 @media (max-width:900px){
   .how-scroll-prog{display:none}
-  .steps3::after{
-    background:rgba(11,111,132,.45);
-    box-shadow:none;
+  #how #steps.steps3::after{
+    content:"";
+    position:absolute;
+    inset-inline-end:27px;
+    top:28px;
+    bottom:28px;
     width:2px;
-    right:27px;
+    height:auto;
+    background:rgba(11,111,132,.18);
+    border-radius:999px;
+    pointer-events:none;
+    z-index:0;
+    box-shadow:none;
   }
-  html[dir="ltr"] .steps3::after{right:auto;left:27px}
+  html[dir="ltr"] #how #steps.steps3::after{inset-inline-end:auto;inset-inline-start:27px}
+  #how #steps.steps3::before{
+    content:"";
+    position:absolute;
+    inset-inline-end:27px;
+    top:28px;
+    width:2px;
+    height:calc(100% - 56px);
+    transform:scaleY(var(--how-scale,0));
+    transform-origin:top center;
+    background:rgba(11,111,132,.5);
+    border-radius:999px;
+    pointer-events:none;
+    z-index:1;
+    box-shadow:none;
+    transition:none;
+  }
+  html[dir="ltr"] #how #steps.steps3::before{inset-inline-end:auto;inset-inline-start:27px}
 }
 @media (prefers-reduced-motion: reduce){
-  .how-scroll-prog span,.steps3 .prog{transition:none}
+  .how-scroll-prog span,.steps3 .prog,#how #steps.steps3::before{transition:none}
+}
+
+/* Sticky stacking capability cards (#tech — 4 cards) */
+#tech .bento.bento-stack{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding-bottom:min(22vh,180px);
+  max-width:min(720px,100%);
+}
+#tech .bento.bento-stack .card{
+  position:sticky;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  z-index:1;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px -18px rgba(14,27,51,.35);
+}
+#tech .bento.bento-stack .card:nth-child(1){top:calc(var(--hdr) + 8px);z-index:1}
+#tech .bento.bento-stack .card:nth-child(2){top:calc(var(--hdr) + 20px);z-index:2;box-shadow:0 14px 32px -16px rgba(14,27,51,.4)}
+#tech .bento.bento-stack .card:nth-child(3){top:calc(var(--hdr) + 32px);z-index:3;box-shadow:0 16px 36px -14px rgba(14,27,51,.42)}
+#tech .bento.bento-stack .card:nth-child(4){top:calc(var(--hdr) + 44px);z-index:4;box-shadow:0 18px 40px -12px rgba(14,27,51,.45)}
+@media (min-width:901px){
+  #tech .bento.bento-stack{gap:18px;padding-bottom:min(18vh,160px)}
+}
+@media (max-height:620px),(prefers-reduced-motion:reduce){
+  #tech .bento.bento-stack{padding-bottom:0}
+  #tech .bento.bento-stack .card{
+    position:relative;
+    top:auto!important;
+    box-shadow:var(--shadow-sm);
+  }
 }
 
 /* Contact copy row + toast */
@@ -218,13 +262,4 @@ html.menu-open .copy-toast{
 }
 @media (prefers-reduced-motion: reduce){
   .copy-toast{transition:opacity .15s linear}
-}
-
-/* Float hides when overlapping keyboard-focused content (class from JS) */
-html[data-build].floats-focus-clash .a11y,
-html[data-build].floats-focus-clash aside.fab-lm{
-  opacity:0!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-  transition:opacity .2s var(--ease),visibility .2s var(--ease);
 }

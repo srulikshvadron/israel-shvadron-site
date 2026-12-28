@@ -186,14 +186,14 @@ def body(l):
 <section class="sec" id="how"><div class="wrap">
   <div class="how-scroll-prog" aria-hidden="true"><span></span></div>
   <div class="sec-head rv"><div class="kicker">{t['howk']}</div><h2>{t['howh']}</h2><p class="lead">{t['howl']}</p></div>
-  <div class="steps steps3 rvs" id="steps"><div class="prog"></div>
+  <div class="steps steps3 rvs" id="steps"><div class="prog" aria-hidden="true"></div>
 {how3_html(t)}  </div>
 </div></section>
 
 <!-- 6 -->
 <section class="sec" id="tech"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">{t['techk']}</div><h2>{t['techh']}</h2><p class="lead">{t['techl']}</p></div>
-  <div class="bento">
+  <div class="bento bento-stack">
     <div class="card wide aicard rv" style="--h:188"><div class="ic">{{{{I_AI}}}}</div><h3>{t['ai_t']}</h3><p>{t['ai_p']}</p>
       <ul class="aicaps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in t['ai_caps'])}</ul></div>
     <div class="card rv d1 lockscan" style="--h:150"><div class="ic">{{{{I_LOCK}}}}</div><h3>{t['sec_t']}</h3><p>{t['sec_p']}</p></div>

@@ -159,10 +159,10 @@ function stepsProg(){
   if(!steps) return;
   const r=steps.getBoundingClientRect(), H=innerHeight;
   const p=Math.min(1,Math.max(0,(H*0.82-r.top)/(r.height+H*0.18)));
-  const ps=p.toFixed(3);
+  const ps=p.toFixed(4);
   steps.style.setProperty('--sp',ps);
-  steps.style.setProperty('--how-p',ps);
-  root.style.setProperty('--how-p',ps);
+  steps.style.setProperty('--how-p-target',ps);
+  if(reduce) steps.style.setProperty('--how-p',ps);
   stepEls.forEach((s,i)=>s.classList.toggle('lit', mq.matches ? p>(i+0.35)/stepEls.length : p>i*0.22));
 }
 // AI flow pulse
