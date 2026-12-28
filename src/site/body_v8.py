@@ -62,7 +62,7 @@ def footer(t):
   <span>{t['foot_copy']}{(' · ' + t['foot_preview']) if os.environ.get('PREVIEW') else ''}</span>
   <nav class="legal" aria-label="{t['foot_nav']}">{''.join(f'<a href="{h}">{x}</a>' for h,x in t['legal'])}</nav>
   <div class="fbadge"><img class="flogo-plain" id="flogo" src="data:image/png;base64,{{{{LOGO_B64}}}}" width="769" height="443" alt="Srulik" decoding="async"></div>
-</div></footer>'''.replace('<footer>','<footer class="stack-sheet">',1)
+</div></footer>'''
 
 DI={ # tiny line icons for the demo sidebar
  'ov':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -130,7 +130,8 @@ def body(l):
 <div class="cursor-glow" id="glow"></div>
 
 <main id="main" tabindex="-1">
-  <section class="hero stack-sheet stack-hero" id="hero"><div class="wrap">
+<div class="wrap">
+  <section class="hero">
     <div class="copy">
       <span class="eyebrow">{t['h1k']}</span>
       <h1><span class="l1"><span class="g">{t['h1m']}</span> {t['h1r']}</span></h1>
@@ -145,10 +146,11 @@ def body(l):
       {dash(t)}
       <div class="sample">{t['sample']}</div>
     </div>
-  </div></section>
+  </section>
+</div>
 
 <!-- 2 -->
-<section class="sec sitsec stack-sheet" id="services"><div class="wrap">
+<section class="sec sitsec" id="services"><div class="wrap">
   <div class="sit-intro">
   <div class="sec-head rv"><div class="kicker">{t['s2k']}</div><h2>{t['s2h']}</h2>{'<p class="lead">'+t['s2l']+'</p>' if t.get('s2l') else ''}</div>
   <div class="chaos-ill rv" aria-hidden="true">
@@ -181,15 +183,15 @@ def body(l):
 </div></section>
 
 <!-- 5 -->
-<section class="sec stack-sheet" id="how"><div class="wrap">
+<section class="sec" id="how"><div class="wrap">
   <div class="how-scroll-prog" aria-hidden="true"><span></span></div>
   <div class="sec-head rv"><div class="kicker">{t['howk']}</div><h2>{t['howh']}</h2><p class="lead">{t['howl']}</p></div>
-  <div class="steps steps3 rvs" id="steps"><div class="prog" aria-hidden="true"></div>
+  <div class="steps steps3 steps-stack rvs" id="steps"><div class="prog" aria-hidden="true"></div>
 {how3_html(t)}  </div>
 </div></section>
 
 <!-- 6 -->
-<section class="sec stack-sheet" id="tech"><div class="wrap">
+<section class="sec" id="tech"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">{t['techk']}</div><h2>{t['techh']}</h2><p class="lead">{t['techl']}</p></div>
   <div class="bento">
     <div class="card wide aicard rv" style="--h:188"><div class="ic">{{{{I_AI}}}}</div><h3>{t['ai_t']}</h3><p>{t['ai_p']}</p>
@@ -201,7 +203,7 @@ def body(l):
 </div></section>
 
 <!-- 7 -->
-<section class="sec stack-sheet" id="about"><div class="wrap about about-short">
+<section class="sec" id="about"><div class="wrap about about-short">
   <div class="rv">
     <div class="kicker">{t['abk']}</div>
     <h2>{t['abh']}</h2>
@@ -211,13 +213,13 @@ def body(l):
 </div></section>
 
 <!-- faq -->
-<section class="sec faqsec stack-sheet" id="faq"><div class="wrap faqwrap">
+<section class="sec faqsec" id="faq"><div class="wrap faqwrap">
   <div class="sec-head rv"><div class="kicker">{t['faqk']}</div><h2>{t['faqh']}</h2></div>
   <div class="faq">{faq_html(t)}</div>
 </div></section>
 
 <!-- 8 -->
-<section class="sec csec stack-sheet" id="contact"><div class="wrap">
+<section class="sec csec" id="contact"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">{t['ck']}</div><h2>{t['ch']}</h2><p class="lead">{t['csub']}</p></div>
   <ul class="ctrust">
     <li class="rv"><span class="ic" style="--h:150">{{{{I_USER}}}}</span><div><h3>{ct[0][0]}</h3><p>{ct[0][1]}</p></div></li>

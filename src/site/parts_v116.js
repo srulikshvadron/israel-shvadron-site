@@ -1,11 +1,10 @@
 <script>
-/* v116: copy toast, chaos in-view, outer stack sheets, single-writer how progress */
+/* v116: copy toast, chaos in-view, #how sticky steps + single-writer progress */
 (()=>{
   const root=document.documentElement;
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('a11y-st');
   const mqMobile=matchMedia('(max-width: 900px)');
   const I18N=window.I18N||{};
-  const hdrPx=()=>parseFloat(getComputedStyle(root).getPropertyValue('--hdr'))||64;
 
   /* --- copy phone / email --- */
   const toast=document.getElementById('copyToast');
@@ -54,37 +53,6 @@
       });
     }
   }else if(chaos) chaos.classList.remove('is-live');
-
-  /* --- outer section stack sheets --- */
-  const sheetEls=[...document.querySelectorAll('.stack-sheet')];
-  const syncSheetTops=()=>{
-    if(reduce()||!sheetEls.length){
-      root.classList.remove('stack-sheets');
-      sheetEls.forEach(el=>{ el.style.top=''; });
-      return;
-    }
-    root.classList.add('stack-sheets');
-    const H=innerHeight;
-    sheetEls.forEach((el,i)=>{
-      el.style.setProperty('--sheet-z',String(i+1));
-      const h=el.offsetHeight;
-      let top=Math.min(0,H-h);
-      if(top===0&&h<H) top=hdrPx();
-      el.style.top=top+'px';
-    });
-  };
-  if(sheetEls.length){
-    sheetEls.forEach((el,i)=>el.style.setProperty('--sheet-z',String(i+1)));
-    if('ResizeObserver' in window){
-      const ro=new ResizeObserver(()=>syncSheetTops());
-      sheetEls.forEach(el=>ro.observe(el));
-    }
-    document.querySelectorAll('#faq .qa').forEach(el=>el.addEventListener('toggle',syncSheetTops));
-    addEventListener('resize',syncSheetTops,{passive:true});
-    addEventListener('load',syncSheetTops);
-    syncSheetTops();
-    window.srulikSyncSheets=syncSheetTops;
-  }
 
   /* --- how progress: one writer, rect → rAF lerp → --how-fill + transform only --- */
   const steps=document.getElementById('steps');

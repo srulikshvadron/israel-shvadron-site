@@ -3767,8 +3767,7 @@ html.a11y-st .rv.sit-card{opacity:1!important;transform:none!important}
 }
 
 /* How we work: quiet scroll progress */
-#how > .wrap{position:relative}
-html.stack-sheets #how.stack-sheet{position:sticky}
+#how{position:relative}
 .how-scroll-prog{
   position:absolute;
   inset-inline:max(40px, calc((100% - 1280px) / 2 + 40px));
@@ -3808,7 +3807,7 @@ html[dir="ltr"] .steps3 .prog{
 }
 @media (max-width:900px){
   .how-scroll-prog{display:none}
-  #how #steps.steps3::after{
+  #how #steps.steps3.steps-stack::after{
     content:"";
     position:absolute;
     inset-inline-end:27px;
@@ -3822,8 +3821,8 @@ html[dir="ltr"] .steps3 .prog{
     z-index:0;
     box-shadow:none;
   }
-  html[dir="ltr"] #how #steps.steps3::after{inset-inline-end:auto;inset-inline-start:27px}
-  #how #steps.steps3::before{
+  html[dir="ltr"] #how #steps.steps3.steps-stack::after{inset-inline-end:auto;inset-inline-start:27px}
+  #how #steps.steps3.steps-stack::before{
     content:"";
     position:absolute;
     inset-inline-end:27px;
@@ -3839,56 +3838,75 @@ html[dir="ltr"] .steps3 .prog{
     box-shadow:none;
     transition:none;
   }
-  html[dir="ltr"] #how #steps.steps3::before{inset-inline-end:auto;inset-inline-start:27px}
+  html[dir="ltr"] #how #steps.steps3.steps-stack::before{inset-inline-end:auto;inset-inline-start:27px}
 }
 @media (prefers-reduced-motion: reduce){
-  .how-scroll-prog span,.steps3 .prog,#how #steps.steps3::before{transition:none}
+  .how-scroll-prog span,.steps3 .prog,#how #steps.steps3.steps-stack::before{transition:none}
 }
 
-/* Hero grid lives on inner .wrap after stack-sheet restructure */
-.hero > .wrap{
-  display:grid;
-  grid-template-columns:1.04fr 1fr;
-  gap:56px;
-  align-items:center;
+/* #how — sticky stacking deck (3 step cards only) */
+#how #steps.steps3.steps-stack{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  padding-bottom:min(22vh,180px);
+  max-width:min(680px,100%);
+  margin-inline:auto;
+}
+@media (min-width:901px){
+  #how #steps.steps3.steps-stack{gap:22px;padding-bottom:min(18vh,160px)}
+}
+#how #steps.steps3.steps-stack .step{
+  position:sticky;
+  z-index:1;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px 26px 26px;
+  box-shadow:0 12px 32px -20px rgba(14,27,51,.38);
+}
+#how #steps.steps3.steps-stack .step:nth-child(2){
+  top:calc(var(--hdr) + 16px);
+  z-index:2;
+  box-shadow:0 14px 36px -18px rgba(14,27,51,.42);
+}
+#how #steps.steps3.steps-stack .step:nth-child(3){
+  top:calc(var(--hdr) + 32px);
+  z-index:3;
+  box-shadow:0 16px 40px -16px rgba(14,27,51,.44);
+}
+#how #steps.steps3.steps-stack .step:nth-child(4){
+  top:calc(var(--hdr) + 48px);
+  z-index:4;
+  box-shadow:0 18px 44px -14px rgba(14,27,51,.46);
+}
+#how #steps.steps3.steps-stack .step .n{
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.02em;
 }
 @media (max-width:900px){
-  .hero > .wrap{grid-template-columns:1fr;gap:26px}
-  .hero .stage{max-width:100%;overflow-x:clip}
-}
-html.stack-sheets .stack-hero{overflow-x:clip}
-
-/* Outer section stack sheets (hero → sections → footer) */
-html.stack-sheets .stack-sheet{
-  position:sticky!important;
-  z-index:var(--sheet-z,1);
-  background:var(--bg);
-  isolation:isolate;
-  width:100%;
-}
-html.stack-sheets .stack-sheet:not(.stack-hero){
-  border-radius:24px 24px 0 0;
-  box-shadow:0 -16px 40px -16px rgba(14,27,51,.22);
-}
-html.stack-sheets .stack-hero{
-  box-shadow:none;
-  border-radius:0;
-  background:var(--bg);
-}
-html.stack-sheets #how,
-html.stack-sheets #about,
-html.stack-sheets #tech,
-html.stack-sheets #faq{background:var(--bg)}
-html.stack-sheets #contact.csec{background:var(--bg)}
-html.stack-sheets footer.stack-sheet{background:var(--bg)}
-@media (prefers-reduced-motion:reduce){
-  html.stack-sheets .stack-sheet,
-  html.a11y-st .stack-sheet{
-    position:relative!important;
-    top:auto!important;
-    box-shadow:none!important;
-    border-radius:0!important;
+  #how #steps.steps3.steps-stack .step{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    column-gap:18px;
+    padding:20px 20px 22px;
+    border-radius:18px;
   }
+  #how #steps.steps3.steps-stack .step .n{grid-row:span 3}
+}
+@media (max-height:620px),(prefers-reduced-motion:reduce){
+  #how #steps.steps3.steps-stack{padding-bottom:0}
+  #how #steps.steps3.steps-stack .step{
+    position:relative;
+    top:auto!important;
+    box-shadow:var(--shadow-sm);
+  }
+}
+html.a11y-st #how #steps.steps3.steps-stack .step{
+  position:relative;
+  top:auto!important;
 }
 
 /* Contact copy row + toast */
@@ -3999,7 +4017,8 @@ html.menu-open .copy-toast{
 <div class="cursor-glow" id="glow"></div>
 
 <main id="main" tabindex="-1">
-  <section class="hero stack-sheet stack-hero" id="hero"><div class="wrap">
+<div class="wrap">
+  <section class="hero">
     <div class="copy">
       <span class="eyebrow">מערכות תוכנה מותאמות לעסקים, לעמותות וליזמים</span>
       <h1><span class="l1"><span class="g">מערכת אחת</span> במקום האקסלים, הפתקים וקבוצות הוואטסאפ.</span></h1>
@@ -4059,10 +4078,11 @@ html.menu-open .copy-toast{
 </div>
       <div class="sample">תצוגת דמו. נתוני דוגמה.</div>
     </div>
-  </div></section>
+  </section>
+</div>
 
 <!-- 2 -->
-<section class="sec sitsec stack-sheet" id="services"><div class="wrap">
+<section class="sec sitsec" id="services"><div class="wrap">
   <div class="sit-intro">
   <div class="sec-head rv"><div class="kicker">02 · תחומי פעילות</div><h2>איפה <span class="g">העבודה נתקעת.</span></h2></div>
   <div class="chaos-ill rv" aria-hidden="true">
@@ -4127,10 +4147,10 @@ html.menu-open .copy-toast{
 </div></section>
 
 <!-- 5 -->
-<section class="sec stack-sheet" id="how"><div class="wrap">
+<section class="sec" id="how"><div class="wrap">
   <div class="how-scroll-prog" aria-hidden="true"><span></span></div>
   <div class="sec-head rv"><div class="kicker">03 · התחלה</div><h2>איך מתחילים</h2><p class="lead">המערכת מתחילה ממה שכבר עובד אצלכם, ומתרחבת כשהארגון גדל.</p></div>
-  <div class="steps steps3 rvs" id="steps"><div class="prog" aria-hidden="true"></div>
+  <div class="steps steps3 steps-stack rvs" id="steps"><div class="prog" aria-hidden="true"></div>
     <div class="step rv"><div class="n">01</div><span class="who">אתם</span><h3>מספרים איך העבודה מתנהלת</h3><p>מה עובד היום, איפה זה נתקע ומי צריך להשתמש בזה. מזה יוצאים אפיון וסקיצה, ואתם מאשרים אותם לפני שנכתבת שורת קוד.</p></div>
     <div class="step rv d1"><div class="n">02</div><span class="who">אני</span><h3>בונה ומטמיע</h3><p>אני בונה את המערכת סביב התהליכים שלכם, מחבר אותה לכלים שכבר בשימוש, ומעביר את הצוות לעבוד איתה בהדרגה, לצד העבודה השוטפת.</p></div>
     <div class="step rv d2"><div class="n">03</div><span class="who">אתם מקבלים</span><h3>מערכת מוכנה לעבודה</h3><p>הצוות עובד איתה ביום-יום, ואחרי ההטמעה אני ממשיך ללוות: תחזוקה, תיקונים ושיפורים לפי הצורך.</p></div>
@@ -4138,7 +4158,7 @@ html.menu-open .copy-toast{
 </div></section>
 
 <!-- 6 -->
-<section class="sec stack-sheet" id="tech"><div class="wrap">
+<section class="sec" id="tech"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">04 · המערכת</div><h2>מה אפשר לכלול</h2><p class="lead">אלה היכולות שאפשר להוסיף, לפי מה שהעבודה אצלכם דורשת. אתם עובדים עם מסך אחד פשוט, וההרשאות והחיבורים באחריותי.</p></div>
   <div class="bento">
     <div class="card wide aicard rv" style="--h:188"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M2 13h3M19 13h3"/></svg></div><h3>בינה מלאכותית בתוך המערכת</h3><p>היא עובדת על הנתונים שבמערכת, וההחלטות נשארות אצלכם.</p>
@@ -4150,7 +4170,7 @@ html.menu-open .copy-toast{
 </div></section>
 
 <!-- 7 -->
-<section class="sec stack-sheet" id="about"><div class="wrap about about-short">
+<section class="sec" id="about"><div class="wrap about about-short">
   <div class="rv">
     <div class="kicker">05 · שרוליק שוודרון</div>
     <h2>הגעתי לתוכנה מהשטח.</h2>
@@ -4160,13 +4180,13 @@ html.menu-open .copy-toast{
 </div></section>
 
 <!-- faq -->
-<section class="sec faqsec stack-sheet" id="faq"><div class="wrap faqwrap">
+<section class="sec faqsec" id="faq"><div class="wrap faqwrap">
   <div class="sec-head rv"><div class="kicker">06 · שאלות ותשובות</div><h2>שאלות שכדאי לשאול <span class="g">לפני שמתחילים.</span></h2></div>
   <div class="faq"><details class="qa rv" name="faq" open><summary><span>האם תמיד צריך לבנות מערכת חדשה?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>לא תמיד. לפעמים נכון לחבר את הכלים שכבר בשימוש, לבצע אוטומציה לשלב אחד, או לשפר מערכת קיימת — ואת זה מחליטים יחד בשיחה הראשונה.</p></div></details><details class="qa rv d1" name="faq"><summary><span>למה לא לבנות את זה לבד, עם Claude או כלי בינה מלאכותית אחר?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>אפשר, ובתוך שעות מקבלים אב-טיפוס שנראה טוב. אבל מערכת שהעסק רץ עליה היא עניין אחר. צריך להבין מה לבנות מלכתחילה, להעלות אותה נכון (הרשאות, אבטחת מידע, חיבור לכלים הקיימים), לגרום לעובדים להשתמש בה, ושיהיה מי שאחראי כשמשהו נשבר.</p><p>אני לא מוכר קוד. אני לוקח אחריות על מערכת שעובדת בעסק שלכם.</p></div></details><details class="qa rv d2" name="faq"><summary><span>כמה זה עולה?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>אין מחירון קבוע, כי כל פרויקט שונה. המחיר נקבע לפי היקף העבודה: מספר המסכים, החיבורים והמשתמשים. אחרי שיחת היכרות תקבלו הצעת מחיר כתובה, ושום דבר לא מתחיל לפני שאישרתם.</p></div></details><details class="qa rv d3" name="faq"><summary><span>אנחנו עובדים עם אקסל ווואטסאפ. למה לשנות?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>אם זה עובד לכם, אין סיבה למהר. כדאי לחשוב על מערכת כשהמידע מתפזר, כשטעויות חוזרות, או כשרק אדם אחד יודע איפה הכול. בשיחת ההיכרות אגיד לכם אם זה כבר שווה את זה.</p></div></details><details class="qa rv d3" name="faq"><summary><span>ומה אם הצרכים משתנים?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>זה צפוי. אפשר להוסיף מסכים, שדות, משתמשים וחיבורים, ואחרי ההטמעה אני ממשיך ללוות את המערכת.</p></div></details><details class="qa rv d3" name="faq"><summary><span>מה קורה עם הנתונים שלנו?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>הנתונים של הארגון הם שלכם, ואפשר לקבל אותם בייצוא. הגישה אליהם נקבעת לפי תפקיד.</p></div></details><details class="qa rv d3" name="faq"><summary><span>צריך ידע טכני?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>לא. אתם מכירים את העבודה שלכם, ואת הצד הטכני אני לוקח עליי. הצוות מקבל הדרכה בהטמעה.</p></div></details></div>
 </div></section>
 
 <!-- 8 -->
-<section class="sec csec stack-sheet" id="contact"><div class="wrap">
+<section class="sec csec" id="contact"><div class="wrap">
   <div class="sec-head rv"><div class="kicker">07 · יצירת קשר</div><h2>ספרו לי <span class="g">מה מעכב אתכם.</span></h2><p class="lead">וואטסאפ, טלפון או טופס, מה שנוח לכם.</p></div>
   <ul class="ctrust">
     <li class="rv"><span class="ic" style="--h:150"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3>מענה אישי</h3><p>כשאתם כותבים, אני זה שעונה.</p></div></li>
@@ -4228,7 +4248,7 @@ html.menu-open .copy-toast{
 </dialog>
 
 
-<footer class="stack-sheet"><div class="wrap">
+<footer><div class="wrap">
   <span class="ftag">השותף הטכנולוגי שלכם. אפיון, פיתוח, הטמעה וליווי.</span>
   <span>© שרוליק שוודרון · גרסת תצוגה מקדימה</span>
   <nav class="legal" aria-label="מידע"><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">מדיניות פרטיות</a><a href="/terms">תנאי שימוש</a></nav>
@@ -5202,10 +5222,9 @@ document.documentElement.classList.add('js-floats');
     e.stopPropagation();
     const fromMenu=!!a.closest('#mmenu');
     if(fromMenu && window.srulikMenu) window.srulikMenu.close();
-    document.querySelectorAll('#services,#how,#tech,#about,#faq,#contact,.photo').forEach(n=>{n.style.contentVisibility='visible'});
+    document.querySelectorAll('#services,#how,#tech,#about,.photo').forEach(n=>{n.style.contentVisibility='visible'});
     if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
     const go=()=>{
-      if(typeof window.srulikSyncSheets==='function') window.srulikSyncSheets();
       const hdr=parseFloat(getComputedStyle(root).getPropertyValue('--hdr'))||0;
       // #top is the fixed header itself: its rect is viewport-relative, so go to the very top
       const tgt=()=> id==='top' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top+scrollY-hdr));
@@ -5362,13 +5381,12 @@ document.documentElement.classList.add('js-floats');
 })();
 </script>
 <script>
-/* v116: copy toast, chaos in-view, outer stack sheets, single-writer how progress */
+/* v116: copy toast, chaos in-view, #how sticky steps + single-writer progress */
 (()=>{
   const root=document.documentElement;
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('a11y-st');
   const mqMobile=matchMedia('(max-width: 900px)');
   const I18N=window.I18N||{};
-  const hdrPx=()=>parseFloat(getComputedStyle(root).getPropertyValue('--hdr'))||64;
 
   /* --- copy phone / email --- */
   const toast=document.getElementById('copyToast');
@@ -5417,37 +5435,6 @@ document.documentElement.classList.add('js-floats');
       });
     }
   }else if(chaos) chaos.classList.remove('is-live');
-
-  /* --- outer section stack sheets --- */
-  const sheetEls=[...document.querySelectorAll('.stack-sheet')];
-  const syncSheetTops=()=>{
-    if(reduce()||!sheetEls.length){
-      root.classList.remove('stack-sheets');
-      sheetEls.forEach(el=>{ el.style.top=''; });
-      return;
-    }
-    root.classList.add('stack-sheets');
-    const H=innerHeight;
-    sheetEls.forEach((el,i)=>{
-      el.style.setProperty('--sheet-z',String(i+1));
-      const h=el.offsetHeight;
-      let top=Math.min(0,H-h);
-      if(top===0&&h<H) top=hdrPx();
-      el.style.top=top+'px';
-    });
-  };
-  if(sheetEls.length){
-    sheetEls.forEach((el,i)=>el.style.setProperty('--sheet-z',String(i+1)));
-    if('ResizeObserver' in window){
-      const ro=new ResizeObserver(()=>syncSheetTops());
-      sheetEls.forEach(el=>ro.observe(el));
-    }
-    document.querySelectorAll('#faq .qa').forEach(el=>el.addEventListener('toggle',syncSheetTops));
-    addEventListener('resize',syncSheetTops,{passive:true});
-    addEventListener('load',syncSheetTops);
-    syncSheetTops();
-    window.srulikSyncSheets=syncSheetTops;
-  }
 
   /* --- how progress: one writer, rect → rAF lerp → --how-fill + transform only --- */
   const steps=document.getElementById('steps');
